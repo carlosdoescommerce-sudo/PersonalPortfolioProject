@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A crime analysis project by Carlos Gomez showing how counting incidents three ways changes which jail unit needs attention.">
+  <title>Jail Incident Rates | Carlos Gomez</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="case-study.css">
+  <link rel="stylesheet" href="intel-projects.css">
+  <script src="script.js" defer></script>
+  <script src="project-data.js" defer></script>
+  <script src="tools.js" defer></script>
+  <script src="incident-rates.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <a class="wordmark" href="index.html" aria-label="Carlos Gomez home">
+      <span class="wordmark-mark" aria-hidden="true">CG</span>
+      <span class="wordmark-text">Carlos Gomez</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="index.html" data-nav="home">Home</a>
+      <a href="projects.html" data-nav="projects">Projects</a>
+      <a href="about.html" data-nav="about">About</a>
+      <a href="resume.html" data-nav="resume">Resume</a>
+    </nav>
+
+    <button class="theme-button" id="theme-button" type="button" aria-label="Switch to dark theme">
+      <span class="theme-dot" aria-hidden="true"></span>
+      <span id="theme-label">Dark</span>
+    </button>
+  </header>
+
+  <main id="main-content">
+    <article class="case-study">
+      <header class="case-hero">
+        <a class="case-back" href="projects.html?skill=intelligence">← Back to Intelligence</a>
+        <p class="eyebrow">Intelligence project · Fictional data</p>
+        <div class="case-hero-grid"><div>
+          <h1>Jail Incident Rates</h1>
+          <p class="case-intro">One housing unit writes far more incident reports than the others. Before sending extra staff there, this project counts the same 12 weeks three ways and gets a different answer.</p>
+        </div></div>
+        <dl class="case-meta">
+          <div><dt>Project type</dt><dd>Crime and incident analysis</dd></div>
+          <div><dt>Setting</dt><dd>North River Center, fictional</dd></div>
+          <div><dt>Tools</dt><dd>JavaScript, SVG, CSV</dd></div>
+          <div><dt>Status</dt><dd><span class="case-status-dot" aria-hidden="true"></span> Complete</dd></div>
+        </dl>
+        <div class="case-actions">
+          <a class="button button-primary" href="#workspace">Open the workspace <span aria-hidden="true">↓</span></a>
+          <a class="text-link" href="#finding">Read the finding <span aria-hidden="true">↓</span></a>
+        </div>
+      </header>
+
+      <section class="case-section" id="question" aria-labelledby="question-title">
+        <div class="case-section-label"><span>1</span><p>Question</p></div>
+        <div class="case-section-content">
+          <h2 id="question-title">What the captain asked</h2>
+          <p class="case-lead">“Unit C has twice as many incident reports as anybody else. I have two extra officers for evenings. Do they go to Unit C?”</p>
+          <p>The file has 117 reports from six units, July 6 to September 27, 2026. Each report has an event number, so two officers writing about the same fight can be matched. Everything in it is invented.</p>
+        </div>
+      </section>
+
+      <section class="workspace-section" id="workspace" aria-labelledby="workspace-title">
+        <div class="workspace-heading">
+          <p class="section-kicker">2 / Workspace</p>
+          <h2 id="workspace-title">Count it three ways</h2>
+          <p>Go through the three buttons in order and watch the answer move.</p>
+        </div>
+
+        <div class="control-bar">
+          <div class="mode-group" role="group" aria-label="How to count">
+            <button type="button" class="filter-chip" data-mode="reports" aria-pressed="true">1. Count reports</button>
+            <button type="button" class="filter-chip" data-mode="events" aria-pressed="false">2. Count events once</button>
+            <button type="button" class="filter-chip" data-mode="rate" aria-pressed="false">3. Adjust for people housed</button>
+          </div>
+          <label for="type">Type <select id="type"><option>All</option><option>Fight</option><option>Contraband</option><option>Refusal</option><option>Property damage</option><option>Threat</option></select></label>
+        </div>
+        <p class="answer-line" id="answer" aria-live="polite"></p>
+        <div class="workspace-grid">
+          <section class="tool-panel" aria-labelledby="chart-title">
+            <h3 id="chart-title">Reports written</h3>
+            <p class="panel-note"><span id="stat-total">117</span> counted. In the third view, the line through each dot is the likely range. Small units have wide ones.</p>
+            <div class="chart" id="unit-chart"></div>
+          </section>
+          <section class="tool-panel" aria-labelledby="table-title">
+            <h3 id="table-title">The numbers</h3>
+            <p class="panel-note">Rate is per 1,000 people per day, using the average number housed.</p>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Unit numbers, scrollable table"><table class="data-table"><thead><tr><th scope="col">Unit</th><th scope="col">People</th><th scope="col">Count</th><th scope="col">Rate</th><th scope="col">Likely range</th></tr></thead><tbody id="unit-rows"></tbody></table></div>
+          </section>
+          <section class="tool-panel panel-wide" aria-labelledby="time-title">
+            <h3 id="time-title">When it happens</h3>
+            <p class="panel-note">Hours of the day, 24 hour clock. Darker means more. These are counts, so compare across a row.</p>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Incidents by unit and time, scrollable table"><table class="data-table heat-table"><thead id="time-head"></thead><tbody id="time-rows"></tbody></table></div>
+          </section>
+        </div>
+        <noscript><p class="noscript-note">The workspace needs JavaScript.</p></noscript>
+      </section>
+
+      <section class="case-section" id="finding" aria-labelledby="finding-title">
+        <div class="case-section-label"><span>3</span><p>Finding</p></div>
+        <div class="case-section-content">
+          <h2 id="finding-title">Brief to the captain</h2>
+          <p class="case-lead">Send the extra officers to Unit E from 5 to 8 p.m., not to Unit C.</p>
+          <p><strong>Confidence: moderate.</strong> Unit E stands out clearly, but it rests on 18 events in one 12 week period.</p>
+          <h3 class="brief-heading">What supports it</h3>
+          <ul class="brief-list">
+            <li>Unit C wrote 46 reports about 28 events. Several officers often report the same event there, which is good practice and not a warning sign.</li>
+            <li>Unit C also houses 118 people, about twice as many as Units A, B and D. Its rate is 2.8, just under the jail average of 3.0.</li>
+            <li>Unit E houses 34 people and had 18 events. Its rate is 6.3, and even the low end of its likely range (3.7) is above the average.</li>
+            <li>In Unit E, 12 of the 18 events were between 5 and 8 p.m.</li>
+          </ul>
+          <h3 class="brief-heading">What else I would check</h3>
+          <ul class="brief-list">
+            <li>Who lives in Unit E. A unit that holds people moved there after fights would be expected to have a higher rate.</li>
+            <li>What changes at 5 p.m. there: meals, medication, shift change or dayroom time.</li>
+            <li>Unit D’s evenings. Its overall rate is normal, but 10 of its 14 events fall in the same three hours.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="case-section" id="method" aria-labelledby="method-title">
+        <div class="case-section-label"><span>4</span><p>Method</p></div>
+        <div class="case-section-content">
+          <h2 id="method-title">How the numbers work</h2>
+          <p><strong>Events.</strong> Reports with the same event number are counted once, using the first report.</p>
+          <p><strong>Rate.</strong> Events divided by the people housed times 84 days, then multiplied by 1,000. For Unit E that is 18 ÷ (34 × 84) × 1,000 = 6.3.</p>
+          <p><strong>Likely range.</strong> A 95% range for a count, using Byar’s approximation. It answers this question: if nothing about the unit changed, how much could the number move by luck?</p>
+          <h3 class="brief-heading">Limits</h3>
+          <ul class="brief-list">
+            <li>Reports show what officers saw and wrote down. A unit with better cameras can look worse.</li>
+            <li>A rate says where to look. It does not say why, and it says nothing about any one person.</li>
+            <li>The data is invented and the pattern was built in, so this shows the method and not a real jail.</li>
+          </ul>
+          <div class="case-actions"><a class="button button-primary" href="incident-reports.csv" download>Download the reports <span aria-hidden="true">↓</span></a></div>
+          <p class="made-note"><strong>How it was made.</strong> The page is plain HTML, CSS and JavaScript. I used Claude to help write the code, generate the fictional records and draft the text.</p>
+        </div>
+      </section>
+
+      <aside class="case-next" aria-label="Next project">
+        <div><p class="section-kicker">Next project</p><h2>Competing Hypotheses</h2></div>
+        <a class="button button-light" href="competing-hypotheses.html">Open the tool <span aria-hidden="true">→</span></a>
+      </aside>
+    </article>
+    <div class="chart-tip" id="chart-tip" role="status" hidden></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-identity">
+      <p>Carlos Gomez <span>/</span> Jail Incident Rates</p>
+      <div class="footer-contact">
+        <a href="mailto:carlosdoescommerce@gmail.com">carlosdoescommerce@gmail.com</a>
+      </div>
+    </div>
+    <a href="#main-content">Back to top <span aria-hidden="true">↑</span></a>
+  </footer>
+</body>
+</html>

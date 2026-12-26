@@ -55,6 +55,9 @@ const pageNames = {
   "project-plans.html": "projects",
   "contact-analysis.html": "projects",
   "dallas-ransomware-brief.html": "projects",
+  "incident-rates.html": "projects",
+  "competing-hypotheses.html": "projects",
+  "signin-triage.html": "projects",
   "about.html": "about",
   "resume.html": "resume"
 };
