@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="How the DNS Packet Lab project by Carlos Gomez works: the data path, the key code, the checks and the trade-offs.">
+  <title>How DNS Packet Lab is built | Carlos Gomez</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../case-study.css">
+  <link rel="stylesheet" href="../intel-projects.css">
+  <script src="../script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <a class="wordmark" href="../index.html" aria-label="Carlos Gomez home">
+      <span class="wordmark-mark" aria-hidden="true">CG</span>
+      <span class="wordmark-text">Carlos Gomez</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="../index.html" data-nav="home">Home</a>
+      <a href="../projects.html" data-nav="projects">Projects</a>
+      <a href="../about.html" data-nav="about">About</a>
+      <a href="../resume.html" data-nav="resume">Resume</a>
+    </nav>
+
+    <button class="theme-button" id="theme-button" type="button" aria-label="Switch to dark theme">
+      <span class="theme-dot" aria-hidden="true"></span>
+      <span id="theme-label">Dark</span>
+    </button>
+  </header>
+
+  <main id="main-content">
+    <article class="case-study">
+      <header class="case-hero">
+        <a class="case-back" href="../dns-packet-lab.html">← Back to the project</a>
+        <p class="eyebrow">How it’s built · Binary parsing</p>
+        <div class="case-hero-grid"><div>
+          <h1>DNS Packet Lab</h1>
+          <p class="case-intro">A capture file is just bytes. This page explains how about 200 lines of JavaScript turn those bytes into DNS lookups, and how the lookups give away a stolen file.</p>
+        </div></div>
+      </header>
+
+      <section class="case-section" id="path" aria-labelledby="path-title">
+        <div class="case-section-label"><span>1</span><p>Path</p></div>
+        <div class="case-section-content">
+          <h2 id="path-title">From input to answer</h2>
+          <ol class="pipeline">
+            <li><strong>Read the file</strong><span>The browser loads the .pcap as raw bytes. The first four bytes say which byte order it uses.</span></li>
+            <li><strong>Peel the layers</strong><span>Each packet is unwrapped in turn: Ethernet, then IP, then UDP, then DNS.</span></li>
+            <li><strong>Decode the names</strong><span>DNS names are stored as length and label pairs, often with pointers back to earlier bytes.</span></li>
+            <li><strong>Group and measure</strong><span>Lookups are grouped by client and domain. Each group gets a name count, label length, entropy, record type share and timing.</span></li>
+            <li><strong>Test and rebuild</strong><span>Groups that pass all three tests are flagged. Their labels are sorted by sequence number and decoded from base32.</span></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="case-section" id="code" aria-labelledby="code-title">
+        <div class="case-section-label"><span>2</span><p>Code</p></div>
+        <div class="case-section-content">
+          <h2 id="code-title">The parts that matter</h2>
+          <h3 class="brief-heading">Following name pointers safely</h3>
+          <p>To save space, DNS lets a name say “the rest is at byte 12.” A hostile packet can point a name at itself and trap a careless parser in an endless loop. This one counts its jumps and checks every read against the packet’s length.</p>
+          <pre class="code-block" tabindex="0"><code>function readName(view, start, message) {
+  const labels = [];
+  let at = start;
+  let end = -1;
+  let hops = 0;
+  for (;;) {
+    if (at &gt;= view.byteLength) throw new Error("name runs past the packet");
+    const length = view.getUint8(at);
+    if (length === 0) { if (end &lt; 0) end = at + 1; break; }
+    if ((length &amp; 0xc0) === 0xc0) {
+      if (at + 1 &gt;= view.byteLength) throw new Error("cut-off pointer");
+      if (end &lt; 0) end = at + 2;
+      hops += 1;
+      if (hops &gt; 32) throw new Error("pointer loop");
+      at = message + (((length &amp; 0x3f) &lt;&lt; 8) | view.getUint8(at + 1));
+      continue;
+    }
+    if (length &gt; 63 || at + 1 + length &gt; view.byteLength) throw new Error("bad label");
+    let label = "";
+    for (let i = 0; i &lt; length; i += 1) label += String.fromCharCode(view.getUint8(at + 1 + i));
+    labels.push(label);
+    at += 1 + length;
+  }
+  return { name: labels.join("."), end };
+}</code></pre>
+          <p class="code-from">From <a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/pcap.js" target="_blank" rel="noopener">js/pcap.js</a></p>
+          <h3 class="brief-heading">Measuring randomness</h3>
+          <p>Shannon entropy asks how evenly the characters are used. Repeating one letter scores 0. Base32 tops out at 5 bits because it has 32 symbols, and hex at 4.</p>
+          <pre class="code-block" tabindex="0"><code>function entropy(text) {
+  const counts = {};
+  for (const ch of text) counts[ch] = (counts[ch] || 0) + 1;
+  return Object.values(counts).reduce((sum, n) =&gt; sum - (n / text.length) * Math.log2(n / text.length), 0);
+}</code></pre>
+          <p class="code-from">From <a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/pcap.js" target="_blank" rel="noopener">js/pcap.js</a></p>
+          <h3 class="brief-heading">Turning labels back into bytes</h3>
+          <p>Each base32 character carries 5 bits and a byte needs 8. The loop collects bits until it has enough for a byte.</p>
+          <pre class="code-block" tabindex="0"><code>function base32Bytes(text) {
+  const alphabet = "abcdefghijklmnopqrstuvwxyz234567";
+  const out = [];
+  let bits = 0;
+  let value = 0;
+  for (const ch of text.toLowerCase()) {
+    const digit = alphabet.indexOf(ch);
+    if (digit &lt; 0) return null;
+    value = (value &lt;&lt; 5) | digit;
+    bits += 5;
+    if (bits &gt;= 8) { bits -= 8; out.push((value &gt;&gt;&gt; bits) &amp; 255); value &amp;= (1 &lt;&lt; bits) - 1; }
+  }
+  return out;
+}</code></pre>
+          <p class="code-from">From <a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/pcap.js" target="_blank" rel="noopener">js/pcap.js</a></p>
+        </div>
+      </section>
+
+      <section class="case-section" id="checks" aria-labelledby="checks-title">
+        <div class="case-section-label"><span>3</span><p>Checks</p></div>
+        <div class="case-section-content">
+          <h2 id="checks-title">How it was checked</h2>
+          <ul class="brief-list">
+            <li>A separate Python script reads the same file with Scapy, a well known packet library. The packet count, name counts, label lengths, entropy, failure rate and timing all match.</li>
+            <li>The rebuilt file has 130 pieces with none missing, 3,880 bytes and 111 lines, the same as the file that was hidden.</li>
+            <li>Tests feed the parser a pointer loop, a cut-off file and a capture with bytes flipped throughout. It has to fail cleanly on all of them.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="case-section" id="choices" aria-labelledby="choices-title">
+        <div class="case-section-label"><span>4</span><p>Choices</p></div>
+        <div class="case-section-content">
+          <h2 id="choices-title">Choices and trade-offs</h2>
+          <ul class="brief-list">
+            <li>Written without a packet library, because the point is to show the format.</li>
+            <li>Three plain tests in place of a trained model. An analyst can explain each one, and change it.</li>
+            <li>The base domain is the last two labels. That is right for these names and wrong for ones like example.co.uk, which need the Public Suffix List.</li>
+            <li>Only classic .pcap over Ethernet, with DNS on UDP port 53. For pcapng, Wireshark can save a copy as pcap.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="case-section" id="files" aria-labelledby="files-title">
+        <div class="case-section-label"><span>5</span><p>Files</p></div>
+        <div class="case-section-content">
+          <h2 id="files-title">Read it or run it</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Files, scrollable table"><table class="data-table text-table"><thead><tr><th scope="col">File</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/pcap.js" target="_blank" rel="noopener">js/pcap.js</a></th><td>The parser, the measurements and the decoder</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/dns-lab.js" target="_blank" rel="noopener">js/dns-lab.js</a></th><td>The page: table, chart, hex view</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/make_dns_capture.py" target="_blank" rel="noopener">analysis/make_dns_capture.py</a></th><td>Builds the capture</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/verify_dns.py" target="_blank" rel="noopener">analysis/verify_dns.py</a></th><td>Checks it with Scapy</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/tests/pcap.test.js" target="_blank" rel="noopener">tests/pcap.test.js</a></th><td>Automated tests</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/data/dns-lab.pcap" target="_blank" rel="noopener">data/dns-lab.pcap</a></th><td>The capture</td></tr></tbody></table></div>
+          <h3 class="brief-heading">Run it</h3>
+          <pre class="code-block" tabindex="0"><code>git clone https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject
+cd PersonalPortfolioProject
+node --test tests/pcap.test.js
+pip install scapy
+python analysis/verify_dns.py</code></pre>
+        </div>
+      </section>
+
+      <aside class="case-next" aria-label="Back to">
+        <div><p class="section-kicker">Back to</p><h2>DNS Packet Lab</h2></div>
+        <a class="button button-light" href="../dns-packet-lab.html">Open the project <span aria-hidden="true">→</span></a>
+      </aside>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-identity">
+      <p>Carlos Gomez <span>/</span> DNS Packet Lab, how it’s built</p>
+      <div class="footer-contact">
+        <a href="mailto:carlosdoescommerce@gmail.com">carlosdoescommerce@gmail.com</a>
+      </div>
+    </div>
+    <a href="#main-content">Back to top <span aria-hidden="true">↑</span></a>
+  </footer>
+</body>
+</html>

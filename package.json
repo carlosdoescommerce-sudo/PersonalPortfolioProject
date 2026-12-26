@@ -1,0 +1,10 @@
+{
+  "name": "personal-portfolio-project",
+  "private": true,
+  "description": "Portfolio of intelligence, corrections and cybersecurity projects",
+  "scripts": {
+    "test": "node --test",
+    "start": "python3 -m http.server 8000"
+  },
+  "engines": { "node": ">=20" }
+}

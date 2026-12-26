@@ -47,6 +47,44 @@ function results() {
   return { total, best, hinge, same };
 }
 
+// Monte Carlo check: what if some of the marks and trust levels are wrong?
+// Each run moves every mark one step with the chosen chance, and trust by one level 20% of the time.
+const RUNS = 4000;
+function robustness(errorRate) {
+  const random = Stats.seeded(8);
+  const wins = board.hypotheses.map(() => 0);
+  const steps = ["C", "N", "I"];
+  for (let run = 0; run < RUNS; run += 1) {
+    const totals = board.hypotheses.map(() => 0);
+    board.evidence.forEach((e) => {
+      let trust = Number(e.trust);
+      if (random() < 0.2) trust = Math.min(3, Math.max(1, trust + (random() < 0.5 ? -1 : 1)));
+      e.marks.forEach((mark, h) => {
+        let at = steps.indexOf(mark);
+        if (random() < errorRate) at = at === 1 ? (random() < 0.5 ? 0 : 2) : 1;
+        if (at === 2) totals[h] += trust;
+      });
+    });
+    const best = leaders(totals);
+    best.forEach((h) => { wins[h] += 1 / best.length; });
+  }
+  return wins.map((w) => w / RUNS);
+}
+let errorRate = 0.1;
+function drawRobust() {
+  const shares = robustness(errorRate);
+  byId("error-value").textContent = `${Math.round(errorRate * 100)}%`;
+  byId("robust").replaceChildren(...shares.map((s, h) => [s, h]).sort((a, b) => b[0] - a[0]).map(([share, h], i) => {
+    const li = make("li", null, i === 0 ? "is-best" : "");
+    const track = make("span", null, "rank-track");
+    const bar = make("span", null, "rank-bar");
+    bar.style.width = `${share * 100}%`;
+    track.append(bar);
+    li.append(make("strong", nameOf(h)), track, make("span", `${Math.round(share * 100)}%`, "rank-score"));
+    return li;
+  }));
+}
+
 function choose(options, value, label, onChange) {
   const select = make("select");
   select.setAttribute("aria-label", label);
@@ -130,10 +168,31 @@ function drawResult() {
   byId("same").textContent = same.length
     ? `${same.length} ${same.length === 1 ? "item is" : "items are"} marked the same for every explanation, so ${same.length === 1 ? "it does" : "they do"} not help you choose.`
     : "Every item helps separate at least two explanations.";
+  drawRobust();
 }
 
 function drawAll() { drawBoard(); drawResult(); }
 
+byId("error-rate").addEventListener("input", (e) => { errorRate = Number(e.target.value) / 100; drawRobust(); });
+byId("export").addEventListener("click", () => {
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob([JSON.stringify(board, null, 2)], { type: "application/json" }));
+  link.download = "hypotheses.json";
+  link.click();
+  URL.revokeObjectURL(link.href);
+});
+byId("import").addEventListener("change", async (e) => {
+  const status = byId("copy-status");
+  try {
+    const next = JSON.parse(await e.target.files[0].text());
+    const good = Array.isArray(next.hypotheses) && next.hypotheses.length >= 2 && next.hypotheses.length <= 6 && Array.isArray(next.evidence) && next.evidence.length
+      && next.evidence.every((x) => typeof x.text === "string" && [1, 2, 3].includes(x.trust) && Array.isArray(x.marks) && x.marks.length === next.hypotheses.length && x.marks.every((m) => "CNI".includes(m)));
+    if (!good) throw new Error();
+    board = { question: String(next.question || ""), hypotheses: next.hypotheses.map(String), evidence: next.evidence };
+    save(); drawAll(); status.textContent = "Opened.";
+  } catch (error) { status.textContent = "That file is not a saved board."; }
+  e.target.value = "";
+});
 byId("question").addEventListener("input", (e) => { board.question = e.target.value; save(); });
 byId("add-hypothesis").addEventListener("click", () => {
   board.hypotheses.push("");

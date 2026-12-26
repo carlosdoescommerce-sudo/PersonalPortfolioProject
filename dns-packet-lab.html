@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A browser tool by Carlos Gomez that decodes a raw packet capture, finds data hidden in DNS lookups and rebuilds the stolen file.">
+  <title>DNS Packet Lab | Carlos Gomez</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="case-study.css">
+  <link rel="stylesheet" href="intel-projects.css">
+  <script src="script.js" defer></script>
+  <script src="js/tools.js" defer></script>
+  <script src="js/pcap.js" defer></script>
+  <script src="js/dns-lab.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <a class="wordmark" href="index.html" aria-label="Carlos Gomez home">
+      <span class="wordmark-mark" aria-hidden="true">CG</span>
+      <span class="wordmark-text">Carlos Gomez</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="index.html" data-nav="home">Home</a>
+      <a href="projects.html" data-nav="projects">Projects</a>
+      <a href="about.html" data-nav="about">About</a>
+      <a href="resume.html" data-nav="resume">Resume</a>
+    </nav>
+
+    <button class="theme-button" id="theme-button" type="button" aria-label="Switch to dark theme">
+      <span class="theme-dot" aria-hidden="true"></span>
+      <span id="theme-label">Dark</span>
+    </button>
+  </header>
+
+  <main id="main-content">
+    <article class="case-study">
+      <header class="case-hero">
+        <a class="case-back" href="projects.html?skill=security">← Back to Security Operations</a>
+        <p class="eyebrow">Security project · Fictional capture, real packets</p>
+        <div class="case-hero-grid"><div>
+          <h1>DNS Packet Lab</h1>
+          <p class="case-intro">A PC at a small company is leaking a file one DNS lookup at a time. This page opens the raw packet capture in your browser, finds the leak and puts the stolen file back together.</p>
+        </div></div>
+        <dl class="case-meta">
+          <div><dt>Project type</dt><dd>Packet analysis</dd></div>
+          <div><dt>Input</dt><dd>Binary .pcap file</dd></div>
+          <div><dt>Standard</dt><dd>RFC 1035</dd></div>
+          <div><dt>Technique</dt><dd><a class="inline-link" href="https://attack.mitre.org/techniques/T1071/004/" target="_blank" rel="noopener">T1071.004</a></dd></div>
+        </dl>
+        <div class="case-actions">
+          <a class="button button-primary" href="#workspace">Open the workspace <span aria-hidden="true">↓</span></a>
+          <a class="text-link" href="#finding">Read the finding <span aria-hidden="true">↓</span></a>
+          <a class="text-link" href="notes/dns-packet-lab.html">How it’s built <span aria-hidden="true">→</span></a>
+        </div>
+      </header>
+
+      <section class="case-section" id="question" aria-labelledby="question-title">
+        <div class="case-section-label"><span>1</span><p>Question</p></div>
+        <div class="case-section-content">
+          <h2 id="question-title">What the network team asked</h2>
+          <p class="case-lead">“n.grady’s account was broken into on Thursday night. Here are 40 minutes of DNS traffic from Friday morning. Is anything leaving?”</p>
+          <p>DNS turns names into addresses, and almost every network lets it through. Malware can hide data in the names it asks about. The hard part is that plenty of harmless software also asks for long, strange names.</p>
+          <p>This is part 2 of the Red River case. Part 1 is the <a class="inline-link" href="signin-triage.html">sign-in log</a> and part 3 is the <a class="inline-link" href="detection-lab.html">detection lab</a>. The company and traffic are invented, but the packets are real bytes. The same file opens in Wireshark.</p>
+        </div>
+      </section>
+
+      <section class="workspace-section" id="workspace" aria-labelledby="workspace-title">
+        <div class="workspace-heading">
+          <p class="section-kicker">2 / Workspace</p>
+          <h2 id="workspace-title">Open the capture</h2>
+          <p>The lab file loads by itself. You can also open your own .pcap. It is read on your computer and never uploaded.</p>
+        </div>
+
+        <div class="control-bar" role="group" aria-label="Capture and detection settings">
+          <label class="file-button">Open a capture<input type="file" id="file" accept=".pcap,.cap"></label>
+          <button type="button" class="filter-chip" id="lab-file">Reload the lab file</button>
+          <label class="range" for="label-limit"><span>Label length at least</span><input type="range" id="label-limit" min="10" max="60" value="40"><output id="label-value" for="label-limit">40</output></label>
+          <label class="range" for="unique-limit"><span>Different names at least</span><input type="range" id="unique-limit" min="5" max="130" value="40"><output id="unique-value" for="unique-limit">40</output></label>
+          <label class="check"><input type="checkbox" id="txt-limit" checked> Mostly TXT records</label>
+        </div>
+        <p class="run-status" id="load-status" role="status"></p>
+        <dl class="stat-row">
+          <div><dt>Packets</dt><dd id="stat-packets">–</dd></div>
+          <div><dt>DNS packets decoded</dt><dd id="stat-dns">–</dd></div>
+          <div><dt>Client and domain pairs</dt><dd id="stat-pairs">–</dd></div>
+          <div><dt>Flagged as a tunnel</dt><dd id="stat-flagged">–</dd></div>
+        </dl>
+        <div class="workspace-stack">
+          <section class="tool-panel" aria-labelledby="groups-title">
+            <h3 id="groups-title">Who is asking about what</h3>
+            <p class="panel-note">Entropy measures how random the characters look, in bits. English words sit near 2 to 3.</p>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Clients and domains, scrollable table"><table class="data-table"><thead><tr><th scope="col">Domain and client</th><th scope="col">Queries</th><th scope="col">Names</th><th scope="col">Label length</th><th scope="col">Entropy</th><th scope="col">TXT</th><th scope="col">Failed</th><th scope="col">Typical gap</th><th scope="col">Reading</th></tr></thead><tbody id="group-rows"></tbody></table></div>
+            <label class="check after-table"><input type="checkbox" id="show-all"> Show every pair</label>
+          </section>
+          <div class="workspace-grid flush">
+            <section class="tool-panel" aria-labelledby="scatter-title">
+              <h3 id="scatter-title">Long and random is not enough</h3>
+              <p class="panel-note">Bigger dots asked for more different names. The dashed line is your label length setting.</p>
+              <div class="chart" id="scatter"></div>
+            </section>
+            <section class="tool-panel" aria-labelledby="rebuild-title">
+              <h3 id="rebuild-title">Rebuild the data</h3>
+              <p class="panel-note" id="rebuild-note"></p>
+              <pre class="code-block short" id="rebuilt" tabindex="0" hidden></pre>
+            </section>
+          </div>
+          <section class="tool-panel" aria-labelledby="chosen-title">
+            <h3 id="chosen-title">Selected traffic</h3>
+            <p class="panel-note" id="chosen-why"></p>
+            <label class="pick" for="packet-pick">Packet <select id="packet-pick"></select></label>
+            <div class="packet-grid">
+              <div class="hex-box" id="hex" tabindex="0" role="region" aria-label="Packet bytes in hexadecimal"></div>
+              <dl class="packet-facts" id="packet-facts"></dl>
+            </div>
+            <ul class="unit-key part-key" aria-label="Byte colors"><li class="part-eth">Ethernet</li><li class="part-ip">IP</li><li class="part-udp">UDP</li><li class="part-dns">DNS header</li><li class="part-question">Question</li><li class="part-answer">Answer</li></ul>
+            <h4 class="mini-heading">See the same packets in Wireshark</h4>
+            <pre class="code-block short" id="filters" tabindex="0"></pre>
+          </section>
+        </div>
+        <noscript><p class="noscript-note">The workspace needs JavaScript.</p></noscript>
+      </section>
+
+      <section class="case-section" id="finding" aria-labelledby="finding-title">
+        <div class="case-section-label"><span>3</span><p>Finding</p></div>
+        <div class="case-section-content">
+          <h2 id="finding-title">Report to the network team</h2>
+          <p class="case-lead">Yes. n.grady’s PC sent a customer list of 110 companies out through DNS between 10:12 and 10:28 on Friday.</p>
+          <p><strong>Confidence: high.</strong> The file can be rebuilt from the packets, with no pieces missing.</p>
+          <h3 class="brief-heading">What the packets show</h3>
+          <ul class="brief-list">
+            <li>192.0.2.34 asked for 130 names under sync-cdn.example, and never the same one twice.</li>
+            <li>Each first label is about 52 characters: a 4 digit sequence number, then base32 text. DNS allows 63.</li>
+            <li>Sorted and decoded, the labels give 3,880 bytes of readable CSV: customer number, company, region and credit limit.</li>
+            <li>Every request was for a TXT record, which can carry replies back to the PC.</li>
+          </ul>
+          <h3 class="brief-heading">What to do</h3>
+          <ol class="brief-list">
+            <li>Take the PC off the network, but leave it on so its memory can be captured.</li>
+            <li>Block sync-cdn.example and look for other PCs that asked about it.</li>
+            <li>Tell whoever handles customer notices. The list held credit limits.</li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="case-section" id="traps" aria-labelledby="traps-title">
+        <div class="case-section-label"><span>4</span><p>Judgment</p></div>
+        <div class="case-section-content">
+          <h2 id="traps-title">Three things that look worse than they are</h2>
+          <div class="process-list">
+            <div class="process-step"><span>1</span><div><h3>The antivirus lookups</h3><p>192.0.2.41 asked for 96 long, unique, random looking names. They are file hashes sent to an antivirus service. They are 32 characters of plain hex and ask for A records, so they miss two of the three tests. Turn off the TXT setting and drop the length to 30 to see the false alarm appear.</p></div></div>
+            <div class="process-step"><span>2</span><div><h3>The failing PC</h3><p>88% of 192.0.2.36’s redriver.example lookups failed. A wrong search setting is adding the company name twice. It is a help desk ticket, not an attack.</p></div></div>
+            <div class="process-step"><span>3</span><div><h3>The clockwork check-in</h3><p>192.0.2.27 asks for the same name every 60 seconds. Steady timing is a classic sign of malware, and also of printers.</p></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-section" id="limits" aria-labelledby="limits-title">
+        <div class="case-section-label"><span>5</span><p>Limits</p></div>
+        <div class="case-section-content">
+          <h2 id="limits-title">What this cannot tell you</h2>
+          <ul class="brief-list">
+            <li>How the attacker got from a cloud account to the PC. Nothing in this capture explains it, and it is the most important open question.</li>
+            <li>Whether anything left before 10:00 or after 10:40.</li>
+            <li>A slower tunnel, or one spread over many domains, would pass under these settings.</li>
+            <li>DNS over HTTPS would hide the names from this method completely.</li>
+          </ul>
+          <div class="case-actions"><a class="button button-primary" href="data/dns-lab.pcap" download>Download the .pcap <span aria-hidden="true">↓</span></a><a class="text-link" href="notes/dns-packet-lab.html">How it’s built <span aria-hidden="true">→</span></a></div>
+        </div>
+      </section>
+
+      <aside class="case-next" aria-label="Red River case, part 3">
+        <div><p class="section-kicker">Red River case, part 3</p><h2>Detection Lab</h2></div>
+        <a class="button button-light" href="detection-lab.html">Open the lab <span aria-hidden="true">→</span></a>
+      </aside>
+    </article>
+    <div class="chart-tip" id="chart-tip" role="status" hidden></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-identity">
+      <p>Carlos Gomez <span>/</span> DNS Packet Lab</p>
+      <div class="footer-contact">
+        <a href="mailto:carlosdoescommerce@gmail.com">carlosdoescommerce@gmail.com</a>
+      </div>
+    </div>
+    <a href="#main-content">Back to top <span aria-hidden="true">↑</span></a>
+  </footer>
+</body>
+</html>

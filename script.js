@@ -52,12 +52,13 @@ const pageNames = {
   "index.html": "home",
   "projects.html": "projects",
   "knowledge-base-case-study.html": "projects",
-  "project-plans.html": "projects",
   "contact-analysis.html": "projects",
   "dallas-ransomware-brief.html": "projects",
   "incident-rates.html": "projects",
   "competing-hypotheses.html": "projects",
   "signin-triage.html": "projects",
+  "dns-packet-lab.html": "projects",
+  "detection-lab.html": "projects",
   "about.html": "about",
   "resume.html": "resume"
 };

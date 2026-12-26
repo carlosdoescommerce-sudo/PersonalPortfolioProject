@@ -1,53 +1,53 @@
-# Carlos Gomez | Personal Portfolio
+# Carlos Gomez | Portfolio
 
-[Visit the live portfolio](https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/) · [View the source](https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject)
+[Live site](https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/) · [![Tests](https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/actions/workflows/test.yml/badge.svg)](https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/actions/workflows/test.yml)
 
-## What is this?
+Intelligence, corrections and cybersecurity projects that run in the browser. Each one has its data, a written finding and a short page on how it's built.
 
-My portfolio for intelligence analysis, corrections and cybersecurity. It has Home, Projects, About and Resume pages, plus the projects below. Visitors can filter projects by area and save a light or dark theme.
+## Security: the Red River case
 
-## Intelligence projects
+One fictional break-in, followed through three kinds of evidence.
 
-| Project | What it shows |
+| Project | What it does |
 | --- | --- |
-| [Corrections Intelligence Workbench](https://carlosgomezmurillo15-bit.github.io/Corrections-Intelligence-Workbench/) | My capstone. Four fictional jail cases, 36 source records, source ratings, timelines and written briefs. |
-| [Contact Pattern Analysis](https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/contact-analysis.html) | Four weeks of fictional jail call records, a link chart, a check against coincidence and a finding with its limits. |
-| [Dallas Ransomware Brief](https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/dallas-ransomware-brief.html) | An open source brief on the 2023 City of Dallas attack, with confidence levels, source conflicts and 13 public sources. |
-| [Jail Incident Rates](https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/incident-rates.html) | Twelve weeks of fictional incidents counted three ways, with rates and likely ranges. |
-| [Competing Hypotheses](https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/competing-hypotheses.html) | A working tool for testing explanations against evidence, with a worked example. |
+| [Sign-in Log Triage](https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/signin-triage.html) | Two alert rules and a sweep of every threshold. Shows why counting failures per account cannot find a password spray. |
+| [DNS Packet Lab](https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/dns-packet-lab.html) | Parses a raw `.pcap` in JavaScript, finds a DNS tunnel and rebuilds the stolen file. |
+| [Detection Lab](https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/detection-lab.html) | A KQL subset with its own tokenizer, parser and evaluator, plus six tested detection rules. |
 
-## Security project
+## Intelligence
 
-| Project | What it shows |
+| Project | What it does |
 | --- | --- |
-| [Sign-in Log Triage](https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/signin-triage.html) | Finding a password spray in a week of fictional sign-ins, and why the usual rule misses it. |
+| [Contact Pattern Analysis](https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/contact-analysis.html) | Jail call records: permutation test, Holm correction and betweenness centrality. |
+| [Jail Incident Rates](https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/incident-rates.html) | Exact Poisson tests and empirical Bayes rates for small counts. |
+| [Dallas Ransomware Brief](https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/dallas-ransomware-brief.html) | Open source brief from 13 public sources, mapped to ATT&CK, with a STIX 2.1 bundle. |
+| [Competing Hypotheses](https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/competing-hypotheses.html) | A structured analysis tool with leave-one-out and Monte Carlo checks. |
 
-All case data is fictional or public. Nothing here comes from any agency system, and nothing here is an official product of any agency.
+## Run it
 
-## What is not finished
+```
+git clone https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject
+cd PersonalPortfolioProject
+node --test                      # 32 tests, nothing to install
+python3 -m http.server 8000      # then open http://localhost:8000
+```
 
-Two security labs are still plans: Microsoft Sentinel Mini SOC and Wireshark DNS Investigation. They are marked Coming Soon on the site and described on the Project Plans page.
+The independent checks use Python:
 
-## Files
+```
+pip install -r requirements.txt
+python analysis/verify_signins.py
+python analysis/verify_dns.py
+python analysis/verify_incidents.py
+python analysis/verify_contacts.py
+```
 
-- `index.html`, `projects.html`, `about.html`, `resume.html`: the main pages
-- `project-plans.html`, `knowledge-base-case-study.html`: lab plans and the 5K case study
-- `contact-analysis.html`, `contact-analysis.js`, `contact-data.js`, `contact-records.csv`: the call record project and its data
-- `dallas-ransomware-brief.html`, `brief.js`: the ransomware brief
-- `incident-rates.html`, `incident-rates.js`, `incident-reports.csv`: the incident rate project
-- `competing-hypotheses.html`, `hypotheses.js`: the hypotheses tool
-- `signin-triage.html`, `signin-triage.js`, `signin-log.csv`: the sign-in log project
-- `project-data.js`, `tools.js`: data and helpers shared by the last three
-- `style.css`, `case-study.css`, `intel-projects.css`: shared styles
-- `script.js`: theme, navigation, project filter and scroll effects
+## Layout
 
-## Tools
+- `*.html`: the pages. `notes/` holds one "How it's built" page per project.
+- `js/`: `pcap.js`, `kql.js` and `stats.js` are standalone and tested. The rest run the pages.
+- `analysis/`: Python that builds the data and checks the results separately.
+- `tests/`: automated tests, run by GitHub on every change.
+- `data/`: call log, incident reports, sign-in log, packet capture and STIX bundle.
 
-HTML, CSS and vanilla JavaScript, written in VS Code, tracked with Git and published with GitHub Pages. I used ChatGPT/Codex for earlier versions and Claude for this one, to help with code, research, the fictional records and drafting.
-
-## What changed in December 2026
-
-- Added Contact Pattern Analysis, the Dallas Ransomware Brief, Jail Incident Rates, Competing Hypotheses and Sign-in Log Triage
-- Added the finished capstone, the LE Intel Readiness prototype and the finished Army Technology Career Guide
-- Updated my education, work history and skills
-- Moved the incident brief and the log triage lab from planned to finished
+No JavaScript libraries are used. All case data is fictional or public. Nothing here comes from any agency's systems, and nothing here is an official product of any agency.

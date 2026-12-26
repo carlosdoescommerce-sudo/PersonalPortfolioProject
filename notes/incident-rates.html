@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="How the Jail Incident Rates project by Carlos Gomez works: the data path, the key code, the checks and the trade-offs.">
+  <title>How Jail Incident Rates is built | Carlos Gomez</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../case-study.css">
+  <link rel="stylesheet" href="../intel-projects.css">
+  <script src="../script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <a class="wordmark" href="../index.html" aria-label="Carlos Gomez home">
+      <span class="wordmark-mark" aria-hidden="true">CG</span>
+      <span class="wordmark-text">Carlos Gomez</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="../index.html" data-nav="home">Home</a>
+      <a href="../projects.html" data-nav="projects">Projects</a>
+      <a href="../about.html" data-nav="about">About</a>
+      <a href="../resume.html" data-nav="resume">Resume</a>
+    </nav>
+
+    <button class="theme-button" id="theme-button" type="button" aria-label="Switch to dark theme">
+      <span class="theme-dot" aria-hidden="true"></span>
+      <span id="theme-label">Dark</span>
+    </button>
+  </header>
+
+  <main id="main-content">
+    <article class="case-study">
+      <header class="case-hero">
+        <a class="case-back" href="../incident-rates.html">← Back to the project</a>
+        <p class="eyebrow">How it’s built · Statistics for small counts</p>
+        <div class="case-hero-grid"><div>
+          <h1>Jail Incident Rates</h1>
+          <p class="case-intro">Eighteen events is not many. This page explains how the project decides whether a small unit is really different or just unlucky.</p>
+        </div></div>
+      </header>
+
+      <section class="case-section" id="path" aria-labelledby="path-title">
+        <div class="case-section-label"><span>1</span><p>Path</p></div>
+        <div class="case-section-content">
+          <h2 id="path-title">From input to answer</h2>
+          <ol class="pipeline">
+            <li><strong>Match reports to events</strong><span>Reports that share an event number are counted once.</span></li>
+            <li><strong>Turn counts into rates</strong><span>Events are divided by people housed times days.</span></li>
+            <li><strong>Put a range on it</strong><span>Each count gets a 95% range, so a unit with three events is not treated like one with thirty.</span></li>
+            <li><strong>Test it</strong><span>Each unit is compared with the rest of the jail using an exact test, then corrected for six comparisons.</span></li>
+            <li><strong>Steady it</strong><span>Rates are pulled toward the average, small units the most.</span></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="case-section" id="code" aria-labelledby="code-title">
+        <div class="case-section-label"><span>2</span><p>Code</p></div>
+        <div class="case-section-content">
+          <h2 id="code-title">The parts that matter</h2>
+          <h3 class="brief-heading">An exact test for two rates</h3>
+          <p>Given 91 events in total, the number that land in one unit follows a binomial distribution. The code adds up the chance of every split at least as unlikely as the real one. No normal curve is assumed, which matters with counts this small.</p>
+          <pre class="code-block" tabindex="0"><code>function poissonRateTest(countA, exposureA, countB, exposureB) {
+  const n = countA + countB;
+  const p = exposureA / (exposureA + exposureB);
+  if (!n) return 1;
+  const prob = (i) =&gt; Math.exp(logChoose(n, i) + i * Math.log(p) + (n - i) * Math.log(1 - p));
+  const seen = prob(countA);
+  let total = 0;
+  for (let i = 0; i &lt;= n; i += 1) if (prob(i) &lt;= seen * (1 + 1e-7)) total += prob(i);
+  return Math.min(1, total);
+}</code></pre>
+          <p class="code-from">From <a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/stats.js" target="_blank" rel="noopener">js/stats.js</a></p>
+          <h3 class="brief-heading">Steadying small units</h3>
+          <p>The spread between units is measured first, and the part that luck would cause is taken out. What remains sets how hard each rate is pulled in.</p>
+          <pre class="code-block" tabindex="0"><code>function shrinkRates(counts, exposures) {
+  const events = counts.reduce((a, b) =&gt; a + b, 0);
+  const exposure = exposures.reduce((a, b) =&gt; a + b, 0);
+  const overall = events / exposure;
+  const spread = counts.reduce((s, c, i) =&gt; s + exposures[i] * (c / exposures[i] - overall) ** 2, 0) / exposure;
+  const between = Math.max(0, spread - overall / (exposure / counts.length));
+  if (!between) return { overall, between, rates: counts.map(() =&gt; overall) };
+  const beta = overall / between;
+  const alpha = overall * beta;
+  return { overall, between, alpha, beta, rates: counts.map((c, i) =&gt; (c + alpha) / (exposures[i] + beta)) };
+}</code></pre>
+          <p class="code-from">From <a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/stats.js" target="_blank" rel="noopener">js/stats.js</a></p>
+        </div>
+      </section>
+
+      <section class="case-section" id="checks" aria-labelledby="checks-title">
+        <div class="case-section-label"><span>3</span><p>Checks</p></div>
+        <div class="case-section-content">
+          <h2 id="checks-title">How it was checked</h2>
+          <ul class="brief-list">
+            <li>SciPy’s exact binomial test gives the same p-value for all six units, to five decimal places.</li>
+            <li>The range formula is tested against known values for a count of 18.</li>
+            <li>A test confirms that steadying moves a small unit more than a large one, and never past the average.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="case-section" id="choices" aria-labelledby="choices-title">
+        <div class="case-section-label"><span>4</span><p>Choices</p></div>
+        <div class="case-section-content">
+          <h2 id="choices-title">Choices and trade-offs</h2>
+          <ul class="brief-list">
+            <li>A two-sided test, because nobody said in advance that Unit E would be high.</li>
+            <li>Comparing with the rest of the jail, and not with an average that includes the unit itself.</li>
+            <li>The steadied rate is the better number for planning. The plain rate is the better number for explaining what happened.</li>
+            <li>Average population is used for each unit. Daily counts would be better if the jail had them.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="case-section" id="files" aria-labelledby="files-title">
+        <div class="case-section-label"><span>5</span><p>Files</p></div>
+        <div class="case-section-content">
+          <h2 id="files-title">Read it or run it</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Files, scrollable table"><table class="data-table text-table"><thead><tr><th scope="col">File</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/stats.js" target="_blank" rel="noopener">js/stats.js</a></th><td>The statistics</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/incident-rates.js" target="_blank" rel="noopener">js/incident-rates.js</a></th><td>Counting, tables and charts</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/verify_incidents.py" target="_blank" rel="noopener">analysis/verify_incidents.py</a></th><td>Independent check with SciPy</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/data/incident-reports.csv" target="_blank" rel="noopener">data/incident-reports.csv</a></th><td>The reports</td></tr></tbody></table></div>
+          <h3 class="brief-heading">Run it</h3>
+          <pre class="code-block" tabindex="0"><code>git clone https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject
+cd PersonalPortfolioProject
+node --test tests/stats.test.js
+pip install scipy
+python analysis/verify_incidents.py</code></pre>
+        </div>
+      </section>
+
+      <aside class="case-next" aria-label="Back to">
+        <div><p class="section-kicker">Back to</p><h2>Jail Incident Rates</h2></div>
+        <a class="button button-light" href="../incident-rates.html">Open the project <span aria-hidden="true">→</span></a>
+      </aside>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-identity">
+      <p>Carlos Gomez <span>/</span> Jail Incident Rates, how it’s built</p>
+      <div class="footer-contact">
+        <a href="mailto:carlosdoescommerce@gmail.com">carlosdoescommerce@gmail.com</a>
+      </div>
+    </div>
+    <a href="#main-content">Back to top <span aria-hidden="true">↑</span></a>
+  </footer>
+</body>
+</html>

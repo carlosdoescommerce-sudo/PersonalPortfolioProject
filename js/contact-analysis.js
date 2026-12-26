@@ -10,7 +10,7 @@ const NUMBER_NOTES = {
   "555-0188": "Voicemail box"
 };
 const ATTORNEY = "555-0117";
-const RUNS = 1000;
+const RUNS = 2000;
 
 const settings = { dedupe: true, setAsideAttorney: true, minutes: 10, number: "555-0142" };
 
@@ -63,20 +63,10 @@ function closePairs(calls, minutes) {
   return pairs;
 }
 
-// Small repeatable random generator, so every visitor sees the same result.
-function seededRandom(seed) {
-  let state = seed;
-  return () => {
-    state = (state + 0x6d2b79f5) | 0;
-    let t = Math.imul(state ^ (state >>> 15), 1 | state);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
-// The chance check: keep each caller and time of day, shuffle only the dates, and count again.
-function chanceCheck(calls, minutes) {
-  const random = seededRandom(35);
+// Permutation test. Under the null hypothesis, the dates people call are unrelated to each other.
+// So keep each caller and time of day, shuffle only the dates, and count again.
+function chanceCheck(calls, minutes, seen) {
+  const random = Stats.seeded(35);
   const days = calls.map((call) => call.day);
   const counts = [];
   for (let run = 0; run < RUNS; run += 1) {
@@ -91,6 +81,8 @@ function chanceCheck(calls, minutes) {
   return {
     counts,
     average: counts.reduce((sum, n) => sum + n, 0) / RUNS,
+    // Adding one to both counts keeps an estimated p-value from ever being zero.
+    p: (1 + counts.filter((n) => n >= seen).length) / (RUNS + 1),
     high: sorted[Math.floor(RUNS * 0.95) - 1]
   };
 }
@@ -106,10 +98,16 @@ function summarize() {
     const callers = new Set(calls.map((c) => c.booking));
     const units = [...new Set(calls.map((c) => c.unit))].sort();
     const shared = callers.size > 1;
-    const check = shared ? chanceCheck(calls, settings.minutes) : null;
     const pairs = shared ? closePairs(calls, settings.minutes) : [];
-    return { number, calls, callers: callers.size, units, shared, pairs, check, stands: shared && pairs.length > check.high };
-  }).sort((a, b) => b.calls.length - a.calls.length || a.number.localeCompare(b.number));
+    const check = shared ? chanceCheck(calls, settings.minutes, pairs.length) : null;
+    return { number, calls, callers: callers.size, units, shared, pairs, check, stands: false };
+  });
+  const tested = numbers.filter((item) => item.shared);
+  Stats.holm(tested.map((item) => item.check.p)).forEach((p, i) => {
+    tested[i].check.adjusted = p;
+    tested[i].stands = p < 0.05;
+  });
+  numbers.sort((a, b) => b.calls.length - a.calls.length || a.number.localeCompare(b.number));
   return { rows, numbers };
 }
 
@@ -160,6 +158,8 @@ function hover(node, lines) {
   node.addEventListener("pointerleave", hideTip);
 }
 
+const showP = (p) => (p < 0.01 ? p.toFixed(4) : p.toFixed(2));
+
 function drawTable(summary) {
   const body = $("number-rows");
   body.replaceChildren();
@@ -177,6 +177,7 @@ function drawTable(summary) {
     tr.append(nameCell, html("td", item.calls.length), html("td", item.callers), html("td", item.units.join(", ")));
     tr.append(html("td", item.shared ? item.pairs.length : "–"));
     tr.append(html("td", item.shared ? item.check.average.toFixed(1) : "–"));
+    tr.append(html("td", item.shared ? showP(item.check.adjusted) : "–"));
     const result = html("td");
     if (item.stands) result.append(html("span", "Stands out", "flag"));
     else result.append(html("span", item.shared ? "Within chance" : "One caller", "quiet"));
@@ -306,8 +307,8 @@ function drawChance(item) {
   svg.append(el("text", { x: width / 2, y: height - 6, "text-anchor": "middle", class: "chart-axis" }, "Close pairs per shuffle"));
   box.replaceChildren(svg);
   text.textContent = item.stands
-    ? `The log has ${seen} close pairs. Shuffled dates averaged ${item.check.average.toFixed(1)}, and 95% of shuffles had ${item.check.high} or fewer. Coincidence alone is a poor explanation.`
-    : `The log has ${seen} close pairs. Shuffled dates averaged ${item.check.average.toFixed(1)}, and 95% of shuffles had ${item.check.high} or fewer. This looks like ordinary traffic.`;
+    ? `The log has ${seen} close pairs. Shuffled dates averaged ${item.check.average.toFixed(1)}, and 95% of shuffles had ${item.check.high} or fewer. Adjusted p = ${showP(item.check.adjusted)}. Coincidence alone is a poor explanation.`
+    : `The log has ${seen} close pairs. Shuffled dates averaged ${item.check.average.toFixed(1)}, and 95% of shuffles had ${item.check.high} or fewer. Adjusted p = ${showP(item.check.adjusted)}. This looks like ordinary traffic.`;
 }
 
 function drawPairs(item) {
@@ -324,6 +325,45 @@ function drawPairs(item) {
   $("pair-summary").textContent = item.pairs.length
     ? `Show the ${item.pairs.length} close ${item.pairs.length === 1 ? "pair" : "pairs"} for ${item.number}`
     : `No close pairs for ${item.number}`;
+}
+
+// Who calls first, and who follows.
+function drawOrder(item) {
+  const people = [...new Map(item.calls.map((c) => [c.pin_holder, c.unit]))].sort((a, b) => a[1].localeCompare(b[1]) || a[0].localeCompare(b[0]));
+  const head = document.createElement("tr");
+  head.append(html("th", "First caller"), ...people.map(([name]) => { const th = html("th", name.split(" ")[1]); th.scope = "col"; return th; }));
+  $("order-head").replaceChildren(head);
+  const count = (a, b) => item.pairs.filter((p) => p.first.pin_holder === a && p.second.pin_holder === b).length;
+  const most = Math.max(1, ...people.flatMap(([a]) => people.map(([b]) => count(a, b))));
+  $("order-rows").replaceChildren(...people.map(([a, unit]) => {
+    const tr = document.createElement("tr");
+    const th = html("th", `${a} (${unit})`); th.scope = "row"; tr.append(th);
+    people.forEach(([b]) => {
+      const n = count(a, b);
+      const td = html("td", a === b ? "" : n || "·");
+      td.style.setProperty("--fill", `${Math.round((n / most) * 85)}%`);
+      if (n / most > 0.55) td.className = "is-strong";
+      tr.append(td);
+    });
+    return tr;
+  }));
+}
+
+function drawCentrality(summary) {
+  const neighbors = new Map();
+  const join = (a, b) => { if (!neighbors.has(a)) neighbors.set(a, new Set()); neighbors.get(a).add(b); };
+  summary.rows.forEach((r) => { join(r.pin_holder, r.number); join(r.number, r.pin_holder); });
+  const scores = [...Stats.betweenness(new Map([...neighbors].map(([k, v]) => [k, [...v]])))].sort((a, b) => b[1] - a[1]).slice(0, 7);
+  const most = scores[0][1] || 1;
+  $("centrality").replaceChildren(...scores.map(([name, value]) => {
+    const li = html("li", undefined, name === settings.number ? "is-best" : "");
+    const track = html("span", undefined, "rank-track");
+    const bar = html("span", undefined, "rank-bar");
+    bar.style.width = `${(value / most) * 100}%`;
+    track.append(bar);
+    li.append(html("strong", NUMBER_NOTES[name] ? `${name}, ${NUMBER_NOTES[name].toLowerCase()}` : name), track, html("span", value.toFixed(3), "rank-score"));
+    return li;
+  }));
 }
 
 let current;
@@ -345,6 +385,8 @@ function paint() {
   drawLinks(current);
   drawTimeline(item);
   drawChance(item);
+  drawOrder(item);
+  drawCentrality(current);
   drawPairs(item);
 }
 function selectNumber(number) {

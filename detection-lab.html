@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A detection engineering project by Carlos Gomez with a working KQL query engine, six tested rules and one connected attack.">
+  <title>Detection Lab | Carlos Gomez</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="case-study.css">
+  <link rel="stylesheet" href="intel-projects.css">
+  <script src="script.js" defer></script>
+  <script src="js/tools.js" defer></script>
+  <script src="js/kql.js" defer></script>
+  <script src="js/soc-data.js" defer></script>
+  <script src="js/detections.js" defer></script>
+  <script src="js/kql-lab.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <a class="wordmark" href="index.html" aria-label="Carlos Gomez home">
+      <span class="wordmark-mark" aria-hidden="true">CG</span>
+      <span class="wordmark-text">Carlos Gomez</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="index.html" data-nav="home">Home</a>
+      <a href="projects.html" data-nav="projects">Projects</a>
+      <a href="about.html" data-nav="about">About</a>
+      <a href="resume.html" data-nav="resume">Resume</a>
+    </nav>
+
+    <button class="theme-button" id="theme-button" type="button" aria-label="Switch to dark theme">
+      <span class="theme-dot" aria-hidden="true"></span>
+      <span id="theme-label">Dark</span>
+    </button>
+  </header>
+
+  <main id="main-content">
+    <article class="case-study">
+      <header class="case-hero">
+        <a class="case-back" href="projects.html?skill=security">← Back to Security Operations</a>
+        <p class="eyebrow">Security project · Fictional logs, working query engine</p>
+        <div class="case-hero-grid"><div>
+          <h1>Detection Lab</h1>
+          <p class="case-intro">Write and run KQL, the query language security teams use in Microsoft Sentinel, against four log tables. Six detection rules follow one break-in from the first guess to the stolen file.</p>
+        </div></div>
+        <dl class="case-meta">
+          <div><dt>Project type</dt><dd>Detection engineering</dd></div>
+          <div><dt>Language</dt><dd>KQL subset</dd></div>
+          <div><dt>Engine</dt><dd>Runs in your browser</dd></div>
+          <div><dt>Rules passing</dt><dd><span id="stat-pass">6 of 6</span></dd></div>
+        </dl>
+        <div class="case-actions">
+          <a class="button button-primary" href="#workspace">Open the lab <span aria-hidden="true">↓</span></a>
+          <a class="text-link" href="#timeline">See the whole attack <span aria-hidden="true">↓</span></a>
+          <a class="text-link" href="notes/detection-lab.html">How it’s built <span aria-hidden="true">→</span></a>
+        </div>
+      </header>
+
+      <section class="case-section" id="question" aria-labelledby="question-title">
+        <div class="case-section-label"><span>1</span><p>Question</p></div>
+        <div class="case-section-content">
+          <h2 id="question-title">Can the rules catch it without crying wolf?</h2>
+          <p class="case-lead">A detection rule has two jobs: find the attack, and leave everybody else alone.</p>
+          <p>The logs hold one break-in and several things that look like one: a man who forgot his password, a manager downloading 24 statements, a newsletter filter and an antivirus tool with odd DNS habits. Each rule states what it should find, and the page checks every rule against that answer when it loads.</p>
+          <p>This is part 3 of the Red River case, after the <a class="inline-link" href="signin-triage.html">sign-in log</a> and the <a class="inline-link" href="dns-packet-lab.html">packet capture</a>. All of it is invented.</p>
+        </div>
+      </section>
+
+      <section class="workspace-section" id="workspace" aria-labelledby="workspace-title">
+        <div class="workspace-heading">
+          <p class="section-kicker">2 / Workspace</p>
+          <h2 id="workspace-title">Run the rules</h2>
+          <p>Pick a rule or write your own query. Ctrl + Enter runs it.</p>
+        </div>
+
+        <dl class="stat-row three">
+          <div><dt>Log rows</dt><dd id="stat-rows">–</dd></div>
+          <div><dt>Rules</dt><dd id="stat-rules">6</dd></div>
+          <div><dt>Tables</dt><dd>4</dd></div>
+        </dl>
+        <div class="workspace-stack">
+          <section class="tool-panel" id="editor-panel" aria-labelledby="editor-title">
+            <h3 id="editor-title">Query</h3>
+            <div class="mode-group" id="rule-buttons" role="group" aria-label="Detection rules"></div>
+            <p class="panel-note rule-why" id="rule-why"></p>
+            <div class="editor-grid">
+              <div>
+                <label class="visually-hidden" for="editor">KQL query</label>
+                <textarea class="editor" id="editor" rows="12" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+                <div class="copy-line"><button type="button" class="button button-primary run-button" id="run">Run</button><button type="button" class="reset-button" id="restore">Undo my changes</button><span class="run-status" id="run-status" role="status"></span></div>
+              </div>
+              <div><h4 class="mini-heading">Tables</h4><ul class="schema" id="schema"></ul></div>
+            </div>
+            <div class="table-scroll results" tabindex="0" role="region" aria-label="Query results, scrollable table"><table class="data-table"><thead id="result-head"></thead><tbody id="result-rows"></tbody></table></div>
+          </section>
+          <section class="tool-panel" aria-labelledby="tests-title">
+            <h3 id="tests-title">Rule tests</h3>
+            <p class="panel-note">Run just now in your browser. “Extra” counts false alarms and “missed” counts attacks not found.</p>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Rule tests, scrollable table"><table class="data-table text-table"><thead><tr><th scope="col">Rule</th><th scope="col">ATT&amp;CK</th><th scope="col">Stage</th><th scope="col">Found</th><th scope="col">Extra</th><th scope="col">Missed</th><th scope="col">Result</th></tr></thead><tbody id="test-rows"></tbody></table></div>
+          </section>
+        </div>
+        <noscript><p class="noscript-note">The workspace needs JavaScript.</p></noscript>
+      </section>
+
+      <section class="case-section" id="timeline" aria-labelledby="timeline-title">
+        <div class="case-section-label"><span>3</span><p>Case</p></div>
+        <div class="case-section-content">
+          <h2 id="timeline-title">The whole attack</h2>
+          <p class="case-lead">One guessed password became a stolen customer list in under 12 hours.</p>
+          <ol class="event-list">
+            <li><p class="when">Thu 23:06</p><div><h3>Password spray</h3><p>203.0.113.44 tries one password on each of 19 accounts.</p></div></li>
+            <li><p class="when">Thu 23:22</p><div><h3>It works on n.grady</h3><p>The account has no MFA, so the password is enough.</p></div></li>
+            <li><p class="when">Thu 23:27</p><div><h3>Mail starts forwarding</h3><p>A new inbox rule sends mail to an outside address and deletes the original.</p></div></li>
+            <li><p class="when">Thu 23:38</p><div><h3>31 files downloaded</h3><p>The same address pulls contracts and customers.csv in about nine minutes.</p></div></li>
+            <li><p class="when">Fri 10:12</p><div><h3>Data leaves through DNS</h3><p>n.grady’s own PC starts sending the customer list out in DNS lookups. How the attacker reached that PC is still unknown.</p></div></li>
+          </ol>
+          <p>Resetting the password on Friday would not have ended this. The forwarding rule and whatever is on the PC would both still be there.</p>
+        </div>
+      </section>
+
+      <section class="case-section" id="tuning" aria-labelledby="tuning-title">
+        <div class="case-section-label"><span>4</span><p>Tuning</p></div>
+        <div class="case-section-content">
+          <h2 id="tuning-title">Why each rule is shaped the way it is</h2>
+          <ul class="brief-list">
+            <li><strong>Count the right thing.</strong> The spray rule counts accounts per address. Counting failures per account finds a forgotten password and misses the attack.</li>
+            <li><strong>Add context, not just a higher threshold.</strong> A manager downloaded 24 files and the attacker took 31. A threshold between them would work today and fail next month. Checking whether the user has signed in from that address before is the better test.</li>
+            <li><strong>Use two weak signals together.</strong> Long DNS names are common. Long names that never repeat and ask for TXT records are not.</li>
+            <li><strong>Clear the noise.</strong> One rule finds a backup account with an expired password. Fixing it removes 42 failures a week.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="case-section" id="limits" aria-labelledby="limits-title">
+        <div class="case-section-label"><span>5</span><p>Limits</p></div>
+        <div class="case-section-content">
+          <h2 id="limits-title">What this is and is not</h2>
+          <ul class="brief-list">
+            <li>The engine runs a subset of KQL. It is not Microsoft Sentinel, and the Assets table was made up for this lab. The other table and column names follow Microsoft’s, so the queries should need little change.</li>
+            <li>Six rules passing on data built to test them is a start. Real logs are messier, and every threshold would need tuning again.</li>
+            <li>In Sentinel, dcount() is an estimate on large data. Here it is exact.</li>
+          </ul>
+          <div class="case-actions"><a class="text-link" href="notes/detection-lab.html">How it’s built <span aria-hidden="true">→</span></a></div>
+        </div>
+      </section>
+
+      <aside class="case-next" aria-label="Next project">
+        <div><p class="section-kicker">Next project</p><h2>Contact Pattern Analysis</h2></div>
+        <a class="button button-light" href="contact-analysis.html">Open the project <span aria-hidden="true">→</span></a>
+      </aside>
+    </article>
+    <div class="chart-tip" id="chart-tip" role="status" hidden></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-identity">
+      <p>Carlos Gomez <span>/</span> Detection Lab</p>
+      <div class="footer-contact">
+        <a href="mailto:carlosdoescommerce@gmail.com">carlosdoescommerce@gmail.com</a>
+      </div>
+    </div>
+    <a href="#main-content">Back to top <span aria-hidden="true">↑</span></a>
+  </footer>
+</body>
+</html>

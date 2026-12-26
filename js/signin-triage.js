@@ -133,6 +133,23 @@ function drawAlerts() {
   if (alerts.length) drawEvents();
 }
 
+// Try every threshold at once: how many alerts, and is the attacker among them?
+function drawSweep() {
+  const saved = { ...rules };
+  const row = (label, values) => { const tr = document.createElement("tr"); const th = make("th", label); th.scope = "row"; tr.append(th, ...values); return tr; };
+  const cell = (text, hot) => make("td", text, hot ? "is-hit" : "");
+  const build = (key, find, levels, id) => {
+    const results = levels.map((n) => { rules[key] = n; const alerts = find(); return { n, alerts: alerts.length, hit: alerts.some((a) => a.id === "source:203.0.113.44") }; });
+    byId(id).replaceChildren(row("Threshold", results.map((r) => cell(r.n))), row("Alerts", results.map((r) => cell(r.alerts))),
+      row("Attacker found", results.map((r) => cell(r.hit ? "Yes" : "No", r.hit))),
+      row("Precision", results.map((r) => cell(r.alerts ? `${Math.round((r.hit / r.alerts) * 100)}%` : "–", r.hit && r.alerts === 1))));
+  };
+  build("perAccount", accountAlerts, [2, 3, 4, 5, 8, 10, 12, 13], "sweep-account");
+  build("perSource", sourceAlerts, [2, 3, 4, 5, 8, 12, 18, 19], "sweep-source");
+  Object.assign(rules, saved);
+}
+drawSweep();
+
 byId("stat-events").textContent = signins.length;
 byId("stat-failures").textContent = failures.length;
 byId("per-account").addEventListener("input", (e) => { rules.perAccount = Number(e.target.value); drawAlerts(); });

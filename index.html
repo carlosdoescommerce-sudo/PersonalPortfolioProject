@@ -6,7 +6,7 @@
 
   <meta
     name="description"
-    content="Carlos Gomez's portfolio in intelligence analysis and cybersecurity, with finished projects on link analysis, open source research and corrections intelligence."
+    content="Carlos Gomez's portfolio in intelligence analysis and cybersecurity, with working tools for packet analysis, detection rules, link analysis and incident statistics."
   >
 
   <title>Carlos Gomez | Intelligence &amp; Cybersecurity</title>
@@ -63,9 +63,9 @@
         </p>
 
         <p class="hero-summary">
-          I turn scattered records into findings that someone else can check.
-          Start with the intelligence projects, where you can open the sources
-          and test the reasoning yourself.
+          I turn records into findings that someone else can check. The
+          projects run in your browser, show their data and explain how they
+          work.
         </p>
 
         <div class="hero-actions">
@@ -124,8 +124,7 @@
           <h2>Technical Focus</h2>
 
           <p>
-            Three connected areas. Intelligence is where most of my finished
-            work is.
+            Three connected areas, all with finished work you can open.
           </p>
         </div>
       </div>
@@ -149,8 +148,8 @@
           </div>
 
           <p>
-            Link analysis, incident rates, open source research, competing
-            hypotheses and written briefs.
+            Link analysis, crime statistics, open source research and
+            structured analysis, each ending in a written brief.
           </p>
 
           <span class="path-arrow" aria-hidden="true">↗</span>
@@ -174,8 +173,8 @@
           </div>
 
           <p>
-            A finished sign-in log investigation, with Microsoft Sentinel and
-            Wireshark labs planned.
+            Packet decoding, detection rules in KQL and sign-in log triage,
+            built around one connected case.
           </p>
 
           <span class="path-arrow" aria-hidden="true">↗</span>
@@ -216,51 +215,75 @@
           <h2>Finished Work</h2>
 
           <p>
-            Three to start with. All case data is fictional or public.
+            Six to start with. All case data is fictional or public. The labs
+            and newer projects each have a page on how they’re built.
           </p>
         </div>
       </div>
 
-      <div class="work-grid">
+      <div class="work-grid six">
         <article class="work-card featured reveal">
           <div class="work-card-top">
-            <span>Capstone</span>
-            <span>Corrections intelligence</span>
+            <span>Security</span>
+            <span>Packet analysis</span>
           </div>
 
-          <h3>Corrections Intelligence Workbench</h3>
+          <h3>DNS Packet Lab</h3>
 
           <p>
-            Four fictional jail cases and 36 source records. Compare reports, rate sources, build a timeline and write a brief with citations.
+            Opens a raw packet capture in the browser, finds a file being smuggled out through DNS and rebuilds it byte by byte.
           </p>
 
-          <ul class="tag-list" aria-label="Skills used">
-            <li>Source evaluation</li>
-            <li>Timelines</li>
-            <li>JavaScript</li>
+          <ul class="tag-list" aria-label="Methods">
+            <li>Binary parsing</li>
+            <li>RFC 1035</li>
+            <li>T1071.004</li>
           </ul>
 
-          <a class="card-link" href="https://carlosgomezmurillo15-bit.github.io/Corrections-Intelligence-Workbench/" target="_blank" rel="noopener">
-            Open the workbench <span aria-hidden="true">↗</span>
+          <a class="card-link" href="dns-packet-lab.html">
+            Open the lab <span aria-hidden="true">→</span>
           </a>
         </article>
 
         <article class="work-card reveal">
           <div class="work-card-top">
-            <span>Interactive</span>
+            <span>Security</span>
+            <span>Detection engineering</span>
+          </div>
+
+          <h3>Detection Lab</h3>
+
+          <p>
+            A working KQL engine, four log tables and six tested rules that follow one break-in from first guess to stolen data.
+          </p>
+
+          <ul class="tag-list" aria-label="Methods">
+            <li>KQL</li>
+            <li>ATT&amp;CK</li>
+            <li>Rule testing</li>
+          </ul>
+
+          <a class="card-link" href="detection-lab.html">
+            Open the lab <span aria-hidden="true">→</span>
+          </a>
+        </article>
+
+        <article class="work-card reveal">
+          <div class="work-card-top">
+            <span>Intelligence</span>
             <span>Link analysis</span>
           </div>
 
           <h3>Contact Pattern Analysis</h3>
 
           <p>
-            Is one phone number passing messages between housing units? Work through fictional jail call records and test the answer against chance.
+            Is one phone number passing messages between jail units? A permutation test checks the pattern against chance.
           </p>
 
-          <ul class="tag-list" aria-label="Skills used">
-            <li>Link analysis</li>
+          <ul class="tag-list" aria-label="Methods">
+            <li>Permutation test</li>
+            <li>Graph centrality</li>
             <li>Call records</li>
-            <li>Data checks</li>
           </ul>
 
           <a class="card-link" href="contact-analysis.html">
@@ -270,24 +293,70 @@
 
         <article class="work-card reveal">
           <div class="work-card-top">
-            <span>Written brief</span>
-            <span>Open source intelligence</span>
+            <span>Intelligence</span>
+            <span>Crime analysis</span>
+          </div>
+
+          <h3>Jail Incident Rates</h3>
+
+          <p>
+            The unit with the most reports is not the one with the problem. Exact tests show which difference is real.
+          </p>
+
+          <ul class="tag-list" aria-label="Methods">
+            <li>Poisson test</li>
+            <li>Empirical Bayes</li>
+            <li>Rates</li>
+          </ul>
+
+          <a class="card-link" href="incident-rates.html">
+            Open the project <span aria-hidden="true">→</span>
+          </a>
+        </article>
+
+        <article class="work-card reveal">
+          <div class="work-card-top">
+            <span>Intelligence</span>
+            <span>Open source</span>
           </div>
 
           <h3>Dallas Ransomware Brief</h3>
 
           <p>
-            What the 2023 attack on the City of Dallas means for a sheriff’s office, from 13 public sources, with confidence levels and conflicts shown.
+            The 2023 Dallas attack from 13 public sources, mapped to ATT&amp;CK and packaged as a STIX 2.1 file.
           </p>
 
-          <ul class="tag-list" aria-label="Skills used">
+          <ul class="tag-list" aria-label="Methods">
             <li>OSINT</li>
-            <li>Source conflicts</li>
-            <li>Briefing</li>
+            <li>STIX 2.1</li>
+            <li>ATT&amp;CK</li>
           </ul>
 
           <a class="card-link" href="dallas-ransomware-brief.html">
             Read the brief <span aria-hidden="true">→</span>
+          </a>
+        </article>
+
+        <article class="work-card reveal">
+          <div class="work-card-top">
+            <span>Capstone</span>
+            <span>Corrections intelligence</span>
+          </div>
+
+          <h3>Corrections Intelligence Workbench</h3>
+
+          <p>
+            Four fictional jail cases and 36 source records. Rate sources, build a timeline and write a cited brief.
+          </p>
+
+          <ul class="tag-list" aria-label="Methods">
+            <li>Source rating</li>
+            <li>Timelines</li>
+            <li>Briefing</li>
+          </ul>
+
+          <a class="card-link" href="https://carlosgomezmurillo15-bit.github.io/Corrections-Intelligence-Workbench/" target="_blank" rel="noopener">
+            Open the workbench <span aria-hidden="true">↗</span>
           </a>
         </article>
       </div>
@@ -297,15 +366,41 @@
       </a>
     </section>
 
+    <section class="section proof-section">
+      <div class="section-heading compact reveal">
+        <p class="section-kicker">3 / Checks</p>
+
+        <div>
+          <h2>Built to be checked</h2>
+
+          <p>
+            The numbers on this site are tested by code, not only by eye. The
+            tests run again every time the site changes.
+          </p>
+        </div>
+      </div>
+
+      <dl class="proof-row reveal">
+        <div><dt>Automated tests</dt><dd>32</dd></div>
+        <div><dt>Python checks</dt><dd>4</dd></div>
+        <div><dt>JavaScript libraries used</dt><dd>0</dd></div>
+        <div><dt>Packets decoded</dt><dd>1,152</dd></div>
+      </dl>
+
+      <a class="wide-link reveal" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject" target="_blank" rel="noopener">
+        Read the code and tests on GitHub <span aria-hidden="true">↗</span>
+      </a>
+    </section>
+
     <section class="section capabilities-section">
       <div class="section-heading reveal">
-        <p class="section-kicker">3 / Capabilities</p>
+        <p class="section-kicker">4 / Capabilities</p>
 
         <div>
           <h2>Skills</h2>
 
           <p>
-            What the finished projects show, and what I am still learning.
+            What the projects use, and where to see it.
           </p>
         </div>
       </div>
@@ -316,8 +411,8 @@
           <h3>Security</h3>
 
           <p>
-            Sign-in log triage and alert tuning. Still learning Microsoft
-            Sentinel, KQL and packet analysis.
+            Log triage, KQL detection rules, DNS and packet structure, and
+            ATT&amp;CK mapping.
           </p>
         </div>
 
@@ -326,8 +421,8 @@
           <h3>Intelligence</h3>
 
           <p>
-            Source evaluation, link analysis, incident rates, confidence
-            levels and written briefs.
+            Source evaluation, link analysis, competing hypotheses, STIX and
+            written briefs.
           </p>
         </div>
 
@@ -336,8 +431,8 @@
           <h3>Technical</h3>
 
           <p>
-            HTML, CSS, JavaScript, Git, GitHub Pages, responsive design, and
-            documentation.
+            JavaScript, HTML, CSS, Python checks, automated tests, Git and
+            GitHub Pages.
           </p>
         </div>
 
@@ -354,7 +449,7 @@
     </section>
 
     <section class="contact-band reveal">
-      <p class="section-kicker">4 / Next step</p>
+      <p class="section-kicker">5 / Next step</p>
 
       <div>
         <h2>Background and Experience</h2>

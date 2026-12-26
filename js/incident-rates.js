@@ -10,12 +10,15 @@ function firstPerEvent(rows) {
 }
 const events = firstPerEvent(reports);
 
-// Byar's approximation: a 95% range for a small count.
-function countRange(n) {
-  if (n === 0) return [0, 3.7];
-  const low = n * (1 - 1 / (9 * n) - 1.96 / (3 * Math.sqrt(n))) ** 3;
-  const high = (n + 1) * (1 - 1 / (9 * (n + 1)) + 1.96 / (3 * Math.sqrt(n + 1))) ** 3;
-  return [low, high];
+// Each unit against the rest of the jail, corrected for making six comparisons.
+function compareUnits(units) {
+  const total = units.reduce((s, u) => s + u.count, 0);
+  const exposure = units.reduce((s, u) => s + u.base, 0);
+  const p = units.map((u) => Stats.poissonRateTest(u.count, u.base, total - u.count, exposure - u.base));
+  const adjusted = Stats.holm(p);
+  const shrunk = Stats.shrinkRates(units.map((u) => u.count), units.map((u) => u.base));
+  return units.map((u, i) => ({ ...u, p: p[i], adjusted: adjusted[i], steady: shrunk.rates[i],
+    ratio: total === u.count ? null : u.rate / ((total - u.count) / (exposure - u.base)) }));
 }
 
 function measure() {
@@ -26,10 +29,10 @@ function measure() {
   const units = unitNames.map((unit) => {
     const count = rows.filter((row) => row.unit === unit).length;
     const base = (UNIT_POPULATION[unit] * DAYS) / 1000;
-    const [low, high] = countRange(count).map((n) => n / base);
-    return { unit, count, rate: count / base, low, high };
+    const [low, high] = Stats.countRange(count).map((n) => n / base);
+    return { unit, count, base, rate: count / base, low, high };
   });
-  return { rows, units, average };
+  return { rows, units: compareUnits(units), average };
 }
 
 function drawBars(data) {
@@ -56,6 +59,7 @@ function drawBars(data) {
     if (rateMode) {
       chart.append(svgNode("line", { x1: x(u.low), x2: x(u.high), y1: cy, y2: cy, class: u.unit === most ? "range-line top" : "range-line" }));
       chart.append(svgNode("circle", { cx: x(value), cy, r: 6.5, class: u.unit === most ? "rate-dot top" : "rate-dot" }));
+      chart.append(svgNode("path", { d: `M${x(u.steady)} ${cy - 8}l5 8l-5 8l-5 -8Z`, class: "steady-mark" }));
     } else {
       const w = Math.max(1, x(value) - m.left);
       chart.append(svgNode("path", { d: `M${m.left} ${cy - 11}h${Math.max(0, w - 4)}q4 0 4 4v14q0 4 -4 4h${-Math.max(0, w - 4)}Z`, class: u.unit === most ? "count-bar top" : "count-bar" }));
@@ -63,7 +67,7 @@ function drawBars(data) {
     }
     const hit = svgNode("rect", { x: 0, y: cy - slot / 2, width, height: slot, class: "hit" });
     addTip(hit, [`Unit ${u.unit}, ${UNIT_POPULATION[u.unit]} people`, `${u.count} ${view.mode === "reports" ? "reports" : "events"}`,
-      `${u.rate.toFixed(1)} per 1,000 people per day`, `Likely range ${u.low.toFixed(1)} to ${u.high.toFixed(1)}`]);
+      `${u.rate.toFixed(1)} per 1,000 people per day`, `Likely range ${u.low.toFixed(1)} to ${u.high.toFixed(1)}`, `Steadied rate ${u.steady.toFixed(1)}`]);
     chart.append(hit);
   });
   if (rateMode) {
@@ -118,6 +122,15 @@ function draw() {
     tr.append(th, make("td", UNIT_POPULATION[u.unit]), make("td", u.count), make("td", u.rate.toFixed(1)), make("td", `${u.low.toFixed(1)} to ${u.high.toFixed(1)}`));
     return tr;
   }));
+  const showP = (p) => (p < 0.001 ? "under 0.001" : p < 0.1 ? p.toFixed(3) : p.toFixed(2));
+  byId("test-rows").replaceChildren(...data.units.map((u) => {
+    const tr = document.createElement("tr");
+    const th = make("th", `Unit ${u.unit}`); th.scope = "row";
+    const last = make("td"); last.append(make("span", u.adjusted < 0.05 ? "Different" : "No clear difference", u.adjusted < 0.05 ? "flag" : "quiet"));
+    tr.append(th, make("td", u.ratio === null ? "–" : `${u.ratio.toFixed(2)}×`), make("td", showP(u.p)), make("td", showP(u.adjusted)), make("td", u.steady.toFixed(1)), last);
+    return tr;
+  }));
+  byId("test-warning").hidden = view.mode !== "reports";
   drawBars(data);
   drawTimes(data);
 }

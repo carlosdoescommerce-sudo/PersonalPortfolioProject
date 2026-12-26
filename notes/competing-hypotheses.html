@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="How the Competing Hypotheses project by Carlos Gomez works: the data path, the key code, the checks and the trade-offs.">
+  <title>How Competing Hypotheses is built | Carlos Gomez</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../case-study.css">
+  <link rel="stylesheet" href="../intel-projects.css">
+  <script src="../script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <a class="wordmark" href="../index.html" aria-label="Carlos Gomez home">
+      <span class="wordmark-mark" aria-hidden="true">CG</span>
+      <span class="wordmark-text">Carlos Gomez</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="../index.html" data-nav="home">Home</a>
+      <a href="../projects.html" data-nav="projects">Projects</a>
+      <a href="../about.html" data-nav="about">About</a>
+      <a href="../resume.html" data-nav="resume">Resume</a>
+    </nav>
+
+    <button class="theme-button" id="theme-button" type="button" aria-label="Switch to dark theme">
+      <span class="theme-dot" aria-hidden="true"></span>
+      <span id="theme-label">Dark</span>
+    </button>
+  </header>
+
+  <main id="main-content">
+    <article class="case-study">
+      <header class="case-hero">
+        <a class="case-back" href="../competing-hypotheses.html">← Back to the project</a>
+        <p class="eyebrow">How it’s built · Scoring and stress tests</p>
+        <div class="case-hero-grid"><div>
+          <h1>Competing Hypotheses</h1>
+          <p class="case-intro">The score itself is simple addition. The useful part is what comes after: finding out how easily the answer could change.</p>
+        </div></div>
+      </header>
+
+      <section class="case-section" id="path" aria-labelledby="path-title">
+        <div class="case-section-label"><span>1</span><p>Path</p></div>
+        <div class="case-section-content">
+          <h2 id="path-title">From input to answer</h2>
+          <ol class="pipeline">
+            <li><strong>Mark</strong><span>Each item of evidence is marked against each explanation: fits, neutral or conflicts.</span></li>
+            <li><strong>Score</strong><span>Only conflicts count. Each adds 1 to 3 points depending on trust.</span></li>
+            <li><strong>Leave one out</strong><span>The board is scored again without each item, to find the ones the answer depends on.</span></li>
+            <li><strong>Stress it</strong><span>4,000 trials change some marks and trust levels at random and record who wins.</span></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="case-section" id="code" aria-labelledby="code-title">
+        <div class="case-section-label"><span>2</span><p>Code</p></div>
+        <div class="case-section-content">
+          <h2 id="code-title">The parts that matter</h2>
+          <h3 class="brief-heading">Finding the item that matters</h3>
+          <p>If taking one item away changes the leader, that item is where to spend the next hour.</p>
+          <pre class="code-block" tabindex="0"><code>const hinge = board.evidence.map((e, i) =&gt; {
+  const without = leaders(scores(board.evidence.filter((_, j) =&gt; j !== i)));
+  return without.join() === best.join() ? null : { index: i, now: without };
+}).filter(Boolean);</code></pre>
+          <p class="code-from">From <a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/hypotheses.js" target="_blank" rel="noopener">js/hypotheses.js</a></p>
+          <h3 class="brief-heading">Testing for honest mistakes</h3>
+          <p>Two analysts will not mark a board the same way. Each trial lets some marks slip one step, then checks whether the answer survives.</p>
+          <pre class="code-block" tabindex="0"><code>function robustness(errorRate) {
+  const random = Stats.seeded(8);
+  const wins = board.hypotheses.map(() =&gt; 0);
+  const steps = ["C", "N", "I"];
+  for (let run = 0; run &lt; RUNS; run += 1) {
+    const totals = board.hypotheses.map(() =&gt; 0);
+    board.evidence.forEach((e) =&gt; {
+      let trust = Number(e.trust);
+      if (random() &lt; 0.2) trust = Math.min(3, Math.max(1, trust + (random() &lt; 0.5 ? -1 : 1)));
+      e.marks.forEach((mark, h) =&gt; {
+        let at = steps.indexOf(mark);
+        if (random() &lt; errorRate) at = at === 1 ? (random() &lt; 0.5 ? 0 : 2) : 1;
+        if (at === 2) totals[h] += trust;
+      });
+    });
+    const best = leaders(totals);
+    best.forEach((h) =&gt; { wins[h] += 1 / best.length; });
+  }
+  return wins.map((w) =&gt; w / RUNS);
+}</code></pre>
+          <p class="code-from">From <a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/hypotheses.js" target="_blank" rel="noopener">js/hypotheses.js</a></p>
+        </div>
+      </section>
+
+      <section class="case-section" id="checks" aria-labelledby="checks-title">
+        <div class="case-section-label"><span>3</span><p>Checks</p></div>
+        <div class="case-section-content">
+          <h2 id="checks-title">How it was checked</h2>
+          <ul class="brief-list">
+            <li>Browser tests change one mark in the example and confirm that the leader flips, as the page says it should.</li>
+            <li>Saved boards are checked when opened: wrong sizes, unknown marks and bad trust values are refused.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="case-section" id="choices" aria-labelledby="choices-title">
+        <div class="case-section-label"><span>4</span><p>Choices</p></div>
+        <div class="case-section-content">
+          <h2 id="choices-title">Choices and trade-offs</h2>
+          <ul class="brief-list">
+            <li>Conflicts only, as Heuer suggested. Counting support would reward whichever explanation is vague enough to fit everything.</li>
+            <li>Trust runs from 1 to 3. A finer scale would suggest more precision than anybody has.</li>
+            <li>Ties share the win, so the percentages always add up to 100.</li>
+            <li>The board is saved in the reader’s own browser. Nothing is sent anywhere.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="case-section" id="files" aria-labelledby="files-title">
+        <div class="case-section-label"><span>5</span><p>Files</p></div>
+        <div class="case-section-content">
+          <h2 id="files-title">Read it or run it</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Files, scrollable table"><table class="data-table text-table"><thead><tr><th scope="col">File</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/hypotheses.js" target="_blank" rel="noopener">js/hypotheses.js</a></th><td>The board, scoring and trials</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/stats.js" target="_blank" rel="noopener">js/stats.js</a></th><td>The repeatable random numbers</td></tr></tbody></table></div>
+          <h3 class="brief-heading">Run it</h3>
+          <pre class="code-block" tabindex="0"><code>git clone https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject
+cd PersonalPortfolioProject
+python3 -m http.server 8000
+# then open http://localhost:8000/competing-hypotheses.html</code></pre>
+        </div>
+      </section>
+
+      <aside class="case-next" aria-label="Back to">
+        <div><p class="section-kicker">Back to</p><h2>Competing Hypotheses</h2></div>
+        <a class="button button-light" href="../competing-hypotheses.html">Open the project <span aria-hidden="true">→</span></a>
+      </aside>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-identity">
+      <p>Carlos Gomez <span>/</span> Competing Hypotheses, how it’s built</p>
+      <div class="footer-contact">
+        <a href="mailto:carlosdoescommerce@gmail.com">carlosdoescommerce@gmail.com</a>
+      </div>
+    </div>
+    <a href="#main-content">Back to top <span aria-hidden="true">↑</span></a>
+  </footer>
+</body>
+</html>

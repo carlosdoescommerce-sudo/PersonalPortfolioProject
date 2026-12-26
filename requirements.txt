@@ -1,0 +1,4 @@
+networkx
+scapy
+scipy
+stix2

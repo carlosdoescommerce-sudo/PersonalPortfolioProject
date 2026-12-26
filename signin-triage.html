@@ -12,9 +12,9 @@
   <link rel="stylesheet" href="case-study.css">
   <link rel="stylesheet" href="intel-projects.css">
   <script src="script.js" defer></script>
-  <script src="project-data.js" defer></script>
-  <script src="tools.js" defer></script>
-  <script src="signin-triage.js" defer></script>
+  <script src="js/project-data.js" defer></script>
+  <script src="js/tools.js" defer></script>
+  <script src="js/signin-triage.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -51,11 +51,12 @@
           <div><dt>Project type</dt><dd>Log analysis and alert triage</dd></div>
           <div><dt>Setting</dt><dd>Small company, fictional</dd></div>
           <div><dt>Tools</dt><dd>JavaScript, SVG, CSV</dd></div>
-          <div><dt>Status</dt><dd><span class="case-status-dot" aria-hidden="true"></span> Complete</dd></div>
+          <div><dt>Technique</dt><dd><a class="inline-link" href="https://attack.mitre.org/techniques/T1110/003/" target="_blank" rel="noopener">T1110.003</a></dd></div>
         </dl>
         <div class="case-actions">
           <a class="button button-primary" href="#workspace">Open the workspace <span aria-hidden="true">↓</span></a>
           <a class="text-link" href="#finding">Read the finding <span aria-hidden="true">↓</span></a>
+          <a class="text-link" href="notes/signin-triage.html">How it’s built <span aria-hidden="true">→</span></a>
         </div>
       </header>
 
@@ -65,6 +66,7 @@
           <h2 id="question-title">What I was looking for</h2>
           <p class="case-lead">Which failed sign-ins this week deserve an investigation, and which are just people being people?</p>
           <p>The log covers October 12 to 18 for 22 staff accounts and one backup account. Each row has the time, account, source address, app, result and whether MFA was passed. The company, accounts and events are invented, and the addresses come from ranges reserved for examples.</p>
+          <p>This is part 1 of the Red River case. It continues in the <a class="inline-link" href="dns-packet-lab.html">packet capture</a> and the <a class="inline-link" href="detection-lab.html">detection lab</a>.</p>
         </div>
       </section>
 
@@ -102,6 +104,14 @@
               <div class="table-scroll" tabindex="0" role="region" aria-label="Sign-ins, scrollable table"><table class="data-table"><thead><tr><th scope="col">Time</th><th scope="col">Account</th><th scope="col">Address</th><th scope="col">App</th><th scope="col">Result</th><th scope="col">MFA</th></tr></thead><tbody id="event-rows"></tbody></table></div>
             </details>
           </section>
+          <section class="tool-panel" aria-labelledby="sweep-title">
+            <h3 id="sweep-title">Every threshold at once</h3>
+            <p class="panel-note">Precision is the share of alerts that are the real attack. No setting makes the account rule work.</p>
+            <h4 class="mini-heading">Failures on one account, in 15 minutes</h4>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Account rule thresholds, scrollable table"><table class="data-table sweep"><tbody id="sweep-account"></tbody></table></div>
+            <h4 class="mini-heading">Accounts tried from one address, in 60 minutes</h4>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Address rule thresholds, scrollable table"><table class="data-table sweep"><tbody id="sweep-source"></tbody></table></div>
+          </section>
         </div>
         <noscript><p class="noscript-note">The workspace needs JavaScript.</p></noscript>
       </section>
@@ -135,15 +145,7 @@
           <p class="case-lead">Counting failures per account cannot see an attack that fails only once per account.</p>
           <p>At 10 failures, the account rule finds only j.pike, who locked himself out from his own home address. Dropping it to 3 adds the backup account, whose stored password has probably expired. It still does not find the attacker. Counting accounts per address finds the attacker straight away.</p>
           <p>This is how password spraying is meant to work: one common password against many accounts, slow enough to avoid lockouts. MITRE lists it as <a class="inline-link" href="https://attack.mitre.org/techniques/T1110/003/" target="_blank" rel="noopener">technique T1110.003</a>.</p>
-          <h3 class="brief-heading">The same rule in KQL</h3>
-          <p>This is how I would write the address rule for Microsoft Sentinel. I have not run it in a live workspace yet. That is part of the Sentinel lab I still plan to do.</p>
-          <pre class="code-block" tabindex="0"><code>SigninLogs
-| where ResultType == "50126"   // wrong user name or password
-| summarize Accounts = dcount(UserPrincipalName),
-            FirstSeen = min(TimeGenerated),
-            LastSeen = max(TimeGenerated)
-    by IPAddress, bin(TimeGenerated, 1h)
-| where Accounts &gt;= 5</code></pre>
+          <p>The <a class="inline-link" href="detection-lab.html">Detection Lab</a> turns the address rule into a working KQL query, then joins it to later sign-ins to find the account that was lost.</p>
         </div>
       </section>
 
@@ -155,16 +157,15 @@
             <li>The log does not show which files were opened or whether anything was downloaded.</li>
             <li>A careful attacker could use many addresses and stay under the address rule too.</li>
             <li>An office with one shared address can trip the address rule on a bad Monday morning, so the threshold needs tuning for each place.</li>
-            <li>I built the attack into this practice data. It shows how I work an alert, not how the rules do on a real network.</li>
+            <li>The attack was built into this practice data. It shows how to work an alert, not how the rules do on a real network.</li>
           </ul>
-          <div class="case-actions"><a class="button button-primary" href="signin-log.csv" download>Download the sign-in log <span aria-hidden="true">↓</span></a></div>
-          <p class="made-note"><strong>How it was made.</strong> The page is plain HTML, CSS and JavaScript. I used Claude to help write the code, generate the fictional records and draft the text.</p>
+          <div class="case-actions"><a class="button button-primary" href="data/signin-log.csv" download>Download the sign-in log <span aria-hidden="true">↓</span></a></div>
         </div>
       </section>
 
       <aside class="case-next" aria-label="Next project">
-        <div><p class="section-kicker">Next project</p><h2>Contact Pattern Analysis</h2></div>
-        <a class="button button-light" href="contact-analysis.html">Open the project <span aria-hidden="true">→</span></a>
+        <div><p class="section-kicker">Red River case, part 2</p><h2>DNS Packet Lab</h2></div>
+        <a class="button button-light" href="dns-packet-lab.html">Open the lab <span aria-hidden="true">→</span></a>
       </aside>
     </article>
     <div class="chart-tip" id="chart-tip" role="status" hidden></div>
