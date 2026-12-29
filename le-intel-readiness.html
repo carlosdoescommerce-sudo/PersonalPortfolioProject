@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- head:start -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="canonical" href="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/le-intel-readiness.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Carlos Gomez">
+  <meta property="og:title" content="LE Intel Readiness">
+  <meta property="og:description" content="Check education and experience against real crime analyst job rules, two ways, and get the questions to ask HR. By Carlos Gomez.">
+  <meta property="og:url" content="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/le-intel-readiness.html">
+  <meta property="og:image" content="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/previews/le-intel-readiness.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="LE Intel Readiness">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <!-- head:end -->
+  <meta name="description" content="Check education and experience against real crime analyst job rules, two ways, and get the questions to ask HR. By Carlos Gomez.">
+  <title>LE Intel Readiness | Carlos Gomez</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="case-study.css">
+  <link rel="stylesheet" href="intel-projects.css">
+  <script src="script.js" defer></script>
+  <script src="js/tools.js" defer></script>
+  <script src="js/readiness.js" defer></script>
+  <script src="js/readiness-app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <a class="wordmark" href="index.html" aria-label="CG Carlos Gomez, home">
+      <span class="wordmark-mark" aria-hidden="true">CG</span>
+      <span class="wordmark-text">Carlos Gomez</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="index.html" data-nav="home">Home</a>
+      <a href="projects.html" data-nav="projects">Projects</a>
+      <a href="about.html" data-nav="about">About</a>
+      <a href="resume.html" data-nav="resume">Resume</a>
+    </nav>
+
+    <button class="theme-button" id="theme-button" type="button" aria-label="Switch to dark theme">
+      <span class="theme-dot" aria-hidden="true"></span>
+      <span id="theme-label">Dark</span>
+    </button>
+  </header>
+
+  <main id="main-content">
+    <article class="case-study">
+      <header class="case-hero">
+        <a class="case-back" href="projects.html?skill=coursework">← Back to Coursework</a>
+        <p class="eyebrow">Product design · Rules engine</p>
+        <div class="case-hero-grid"><div>
+          <h1>LE Intel Readiness</h1>
+          <p class="case-intro">A soldier leaving an intelligence job can find plenty of advice and still not know if they qualify for one posting. This tool reads real job rules two ways and turns the difference into questions for HR.</p>
+        </div></div>
+        <dl class="case-meta">
+          <div><dt>Project type</dt><dd>Career tool and case study</dd></div>
+          <div><dt>Data</dt><dd>Three City of Austin job descriptions</dd></div>
+          <div><dt>Tools</dt><dd>Figma, HTML, CSS, JavaScript</dd></div>
+          <div><dt>Methods</dt><dd>User interviews, rules engine</dd></div>
+        </dl>
+        <div class="case-actions">
+          <a class="button button-primary" href="#workspace">Check a posting <span aria-hidden="true">↓</span></a>
+          <a class="text-link" href="#story">See how the design changed <span aria-hidden="true">↓</span></a>
+          <a class="text-link" href="notes/le-intel-readiness.html">How it’s built <span aria-hidden="true">→</span></a>
+        </div>
+      </header>
+
+      <section class="workspace-section" id="workspace" aria-labelledby="workspace-title">
+        <div class="workspace-heading">
+          <p class="section-kicker">1 / Workspace</p>
+          <h2 id="workspace-title">Check a posting</h2>
+          <p>The example is a made-up Reserve analyst with a new degree. Change anything. Nothing you enter leaves this browser.</p>
+        </div>
+        <div class="control-bar">
+          <span>Examples</span>
+          <button type="button" class="filter-chip" data-person="reserve">Reserve analyst, new degree</button>
+          <button type="button" class="filter-chip" data-person="veteran">Veteran analyst, no degree</button>
+          <button type="button" class="filter-chip" data-person="student">Student, associate degree</button>
+        </div>
+        <div class="workspace-stack">
+          <div class="rule-pair ready-grid">
+            <section class="tool-panel" aria-labelledby="you-title">
+              <h3 id="you-title">The person</h3>
+              <div class="form-grid">
+                <label for="role">Job description<select id="role"><option value="analyst">Crime Intelligence Analyst</option><option value="associate">Crime Intelligence Analyst Associate</option><option value="senior">Crime Intelligence Analyst Senior</option></select></label>
+                <label for="school">School finished<select id="school"><option value="none">No degree</option><option value="one">One year of college</option><option value="associate">Associate degree</option><option value="three">Three years of college</option><option value="bachelor">Bachelor’s degree</option><option value="master">Master’s degree</option></select></label>
+                <label for="field">Is the degree in criminal justice, social science, research or analysis?<select id="field"><option value="yes">Yes</option><option value="unsure">Not sure</option><option value="no">No</option></select></label>
+                <label for="certificate">IACA or IALEIA certificate<select id="certificate"><option value="no">No</option><option value="planned">Planning to earn one</option><option value="yes">Yes</option></select></label>
+                <div class="range"><label for="full">Full-time research or analysis work</label><input type="range" id="full" min="0" max="10" step="1"><output id="full-value" for="full"></output></div>
+                <div class="range"><label for="part">Part-time or Reserve analysis work</label><input type="range" id="part" min="0" max="10" step="1"><output id="part-value" for="part"></output></div>
+              </div>
+            </section>
+            <section class="tool-panel" aria-labelledby="verdict">
+              <p class="panel-note">Result</p>
+              <h3 class="verdict" id="verdict" aria-live="polite"></h3>
+              <p id="verdict-detail"></p>
+              <div class="table-scroll" tabindex="0" role="region" aria-label="Two readings of the rules, scrollable table"><table class="data-table"><thead><tr><th scope="col">Reading</th><th scope="col">Work in place of school</th><th scope="col">Work the job asks for</th><th scope="col">Counted</th><th scope="col">Short</th></tr></thead><tbody id="readings"></tbody></table></div>
+              <p class="panel-note">Careful counts only what the description plainly allows. Generous counts everything HR could reasonably accept.</p>
+            </section>
+          </div>
+          <div class="rule-pair">
+            <section class="tool-panel" aria-labelledby="ask-title"><h3 id="ask-title">Ask HR</h3><ul class="brief-list" id="questions"></ul></section>
+            <section class="tool-panel" aria-labelledby="change-title"><h3 id="change-title">What one change would do</h3><div class="table-scroll" tabindex="0" role="region" aria-label="Effect of each change, scrollable table"><table class="data-table text-table"><thead><tr><th scope="col">Change</th><th scope="col">Effect</th><th scope="col">Careful reading after</th></tr></thead><tbody id="changes"></tbody></table></div></section>
+          </div>
+          <div class="rule-pair">
+            <section class="tool-panel" aria-labelledby="plan-title"><h3 id="plan-title">First 90 days</h3><ol class="plan-steps" id="plan"></ol>
+              <div class="copy-line"><button type="button" class="reset-button" id="worksheet">Download worksheet</button><a class="inline-link" id="posting" href="https://services.austintexas.gov/hr/jobdesc/jobrptdesc.cfm?codeid=2789" target="_blank" rel="noopener">Read the description</a></div></section>
+            <section class="tool-panel" aria-labelledby="compare-title"><h3 id="compare-title">All three levels</h3><div class="table-scroll" tabindex="0" role="region" aria-label="All three job levels, scrollable table"><table class="data-table text-table"><thead><tr><th scope="col">Job</th><th scope="col">Experience asked</th><th scope="col">Result</th></tr></thead><tbody id="compare"></tbody></table></div></section>
+          </div>
+        </div>
+        <noscript><p class="noscript-note">The workspace needs JavaScript.</p></noscript>
+      </section>
+
+      <section class="case-section" id="finding" aria-labelledby="finding-title">
+        <div class="case-section-label"><span>2</span><p>Finding</p></div>
+        <div class="case-section-content">
+          <h2 id="finding-title">The posting leaves four things open</h2>
+          <p class="case-lead">The same person can be ready today or two years short, depending on answers the job description doesn’t give.</p>
+          <p>The Austin descriptions are clear about the big rules. A bachelor’s degree is expected, experience can stand in for up to four years of school, and at the two higher levels a master’s or a certificate can replace some experience.</p>
+          <ul class="brief-list">
+            <li><strong>Reserve time.</strong> The descriptions ask for years of experience and don’t say how drill weekends count.</li>
+            <li><strong>Which certificate.</strong> They name the two associations, not the certificate. IACA offers LEAF, which only asks for membership and an exam, and CLEA, which asks for years of work.</li>
+            <li><strong>Adding up.</strong> They list a master’s and a certificate as separate substitutes and don’t say if both can be used.</li>
+            <li><strong>The degree field.</strong> “Research or analysis” could cover computing. It is worth asking before applying.</li>
+          </ul>
+          <p>One more thing worth knowing: the <a class="inline-link" href="https://hr.sao.texas.gov/Compensation/MilitaryCrosswalk/MOSC_PublicSafety.pdf" target="_blank" rel="noopener">Texas State Auditor’s military crosswalk</a> lists the Army’s 35F beside the state’s Criminal Intelligence Analyst jobs. It doesn’t list it beside Crime Analyst. That page covers state agencies, not the city, but it is a good one to bring up.</p>
+        </div>
+      </section>
+
+      <section class="case-section" id="story" aria-labelledby="story-title">
+        <div class="case-section-label"><span>3</span><p>Story</p></div>
+        <div class="case-section-content">
+          <h2 id="story-title">How the design changed</h2>
+          <p class="case-lead">This started as a phone prototype for a product design class. The most useful feedback removed a feature.</p>
+          <ol class="pipeline">
+            <li><strong>The problem</strong><span>My own research on moving toward corrections intelligence was spread across phone notes, messages, flashcards and PDFs. Nothing told me what to work on first.</span></li>
+            <li><strong>First version</strong><span>A desktop workspace with practice cases. It overlapped with my capstone, so I narrowed it to comparing a job with real experience.</span></li>
+            <li><strong>Two officers tried it</strong><span>One works in corrections intelligence and wanted more about degrees, courses and the job itself. The other works outside intelligence and liked the short, straight path. I kept the short path and moved the detail behind it.</span></li>
+            <li><strong>The 68% came out</strong><span>An early screen showed a readiness score of 68% and nobody could say what it meant. I replaced it with a list of requirements to verify.</span></li>
+            <li><strong>Eleven screens</strong><span>The final Figma prototype covers three career paths, hiring rules, military credit, training, a 90 day plan and sources.</span></li>
+            <li><strong>This version</strong><span>A prototype can only show one answer. The working version checks any combination, and still refuses to give one score.</span></li>
+          </ol>
+          <p><a class="inline-link" href="https://www.figma.com/proto/rMAVltr8JMK9pYFfh4zlqF/CMPA-4302-Final-Project-draft?node-id=105-298&amp;starting-point-node-id=105%3A298&amp;page-id=104%3A273&amp;scaling=scale-down&amp;content-scaling=fixed" target="_blank" rel="noopener">Open the Figma prototype</a></p>
+        </div>
+      </section>
+
+      <section class="case-section" id="limits" aria-labelledby="limits-title">
+        <div class="case-section-label"><span>4</span><p>Limits</p></div>
+        <div class="case-section-content">
+          <h2 id="limits-title">What it can’t tell you</h2>
+          <ul class="brief-list">
+            <li>It checks education and experience only. Background checks, testing and preferred skills are in the live posting.</li>
+            <li>Job descriptions change. These three were last revised on February 26, 2025, and checked on December 29, 2026.</li>
+            <li>Two people tested the prototype. The final design and this version haven’t had a second round of testing.</li>
+            <li>Travis County corrections is a different path. Officers can apply to specialized units after becoming a Senior Corrections Officer, which takes two years and a promotional exam.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="case-section" id="sources" aria-labelledby="sources-title">
+        <div class="case-section-label"><span>5</span><p>Sources</p></div>
+        <div class="case-section-content">
+          <h2 id="sources-title">Sources</h2>
+          <ul class="brief-list">
+            <li>City of Austin job descriptions: <a class="inline-link" href="https://services.austintexas.gov/hr/jobdesc/jobrptdesc.cfm?codeid=2790" target="_blank" rel="noopener">Associate</a>, <a class="inline-link" href="https://services.austintexas.gov/hr/jobdesc/jobrptdesc.cfm?codeid=2789" target="_blank" rel="noopener">Analyst</a>, <a class="inline-link" href="https://services.austintexas.gov/hr/jobdesc/jobrptdesc.cfm?codeid=2791" target="_blank" rel="noopener">Senior</a>.</li>
+            <li><a class="inline-link" href="https://hr.sao.texas.gov/Compensation/MilitaryCrosswalk/MilitaryCrosswalkGuide.pdf" target="_blank" rel="noopener">Military Crosswalk Guide</a>, Texas State Auditor’s Office.</li>
+            <li><a class="inline-link" href="https://www.iaca.net/certification-faq" target="_blank" rel="noopener">IACA certification questions</a> and <a class="inline-link" href="https://www.ialeia.org/cica.php" target="_blank" rel="noopener">IALEIA CICA requirements</a>.</li>
+            <li><a class="inline-link" href="https://tcsheriff.org/careers/employment/corrections-careers" target="_blank" rel="noopener">Corrections careers</a>, Travis County Sheriff’s Office.</li>
+          </ul>
+          <p>All read on December 29, 2026. This is a student project and doesn’t speak for any agency.</p>
+        </div>
+      </section>
+
+      <aside class="case-next" aria-label="Next project">
+        <div><p class="section-kicker">Next project</p><h2>Cyber Role Match</h2></div>
+        <a class="button button-light" href="role-match.html">Open the matcher <span aria-hidden="true">→</span></a>
+      </aside>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-identity">
+      <p>Carlos Gomez <span>/</span> LE Intel Readiness</p>
+      <div class="footer-contact">
+        <a href="mailto:carlosdoescommerce@gmail.com">carlosdoescommerce@gmail.com</a>
+      </div>
+    </div>
+    <a href="#main-content">Back to top <span aria-hidden="true">↑</span></a>
+  </footer>
+</body>
+</html>

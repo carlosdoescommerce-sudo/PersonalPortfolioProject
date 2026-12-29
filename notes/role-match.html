@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- head:start -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="canonical" href="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/notes/role-match.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Carlos Gomez">
+  <meta property="og:title" content="How Cyber Role Match is built">
+  <meta property="og:description" content="How the Cyber Role Match project by Carlos Gomez works: the data path, the key code, the checks and the trade-offs.">
+  <meta property="og:url" content="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/notes/role-match.html">
+  <meta property="og:image" content="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/previews/role-match.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="How Cyber Role Match is built">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <!-- head:end -->
+  <meta name="description" content="How the Cyber Role Match project by Carlos Gomez works: the data path, the key code, the checks and the trade-offs.">
+  <title>How Cyber Role Match is built | Carlos Gomez</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../case-study.css">
+  <link rel="stylesheet" href="../intel-projects.css">
+  <script src="../script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <a class="wordmark" href="../index.html" aria-label="CG Carlos Gomez, home">
+      <span class="wordmark-mark" aria-hidden="true">CG</span>
+      <span class="wordmark-text">Carlos Gomez</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="../index.html" data-nav="home">Home</a>
+      <a href="../projects.html" data-nav="projects">Projects</a>
+      <a href="../about.html" data-nav="about">About</a>
+      <a href="../resume.html" data-nav="resume">Resume</a>
+    </nav>
+
+    <button class="theme-button" id="theme-button" type="button" aria-label="Switch to dark theme">
+      <span class="theme-dot" aria-hidden="true"></span>
+      <span id="theme-label">Dark</span>
+    </button>
+  </header>
+
+  <main id="main-content">
+    <article class="case-study">
+      <header class="case-hero">
+        <a class="case-back" href="../role-match.html">← Back to the project</a>
+        <p class="eyebrow">How it’s built · Text scoring and a known-answer test</p>
+        <div class="case-hero-grid"><div>
+          <h1>Cyber Role Match</h1>
+          <p class="case-intro">The scoring is a standard method. The work was in checking whether it deserves to be believed.</p>
+        </div></div>
+      </header>
+
+      <section class="case-section" id="path" aria-labelledby="path-title">
+        <div class="case-section-label"><span>1</span><p>Path</p></div>
+        <div class="case-section-content">
+          <h2 id="path-title">From input to answer</h2>
+          <ol class="pipeline">
+            <li><strong>Get the data</strong><span>All 42 roles, 962 tasks and 555 skills from NIST’s own reference tool, checked with a file hash on arrival.</span></li>
+            <li><strong>Clean the words</strong><span>Endings are trimmed and common words dropped, so “analyzes” and “analysis” count as one.</span></li>
+            <li><strong>Weigh</strong><span>Words that appear in few roles count for more. Long roles don’t win by size.</span></li>
+            <li><strong>Test</strong><span>Known tasks are hidden and the method has to find where they came from.</span></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="case-section" id="code" aria-labelledby="code-title">
+        <div class="case-section-label"><span>2</span><p>Code</p></div>
+        <div class="case-section-content">
+          <h2 id="code-title">The parts that matter</h2>
+          <h3 class="brief-heading">Scoring a list against a role</h3>
+          <p>This is cosine similarity between TF-IDF weights. Each role is a set of weighted words, and the score is how closely the duty list points the same way.</p>
+          <pre class="code-block" tabindex="0"><code>    tfidf: (index, query) =&gt; {
+      const q = new Map([...query].map(([t, c]) =&gt; [t, (1 + Math.log(c)) * index.idf(t)])), size = Math.hypot(...q.values()) || 1;
+      return index.vectors.map(v =&gt; [...q].reduce((s, [t, x]) =&gt; s + (v.get(t) || 0) * x / size, 0));
+    },</code></pre>
+          <p class="code-from">From <a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/text-match.js" target="_blank" rel="noopener">js/text-match.js</a></p>
+          <h3 class="brief-heading">The known-answer test</h3>
+          <p>The hidden tasks are removed from the role they belong to. Without that step the method would only be finding its own copy.</p>
+          <pre class="code-block" tabindex="0"><code>  function hiddenTaskTest(data, { take = 8, rounds = 20, seed = 41 } = {}) {
+    const random = seeded(seed), result = Object.fromEntries(Object.keys(METHODS).map(m =&gt; [m, { first: 0, top3: 0, trials: 0 }]));
+    for (let r = 0; r &lt; rounds; r++) data.roles.forEach((role, at) =&gt; {
+      const own = role[3].filter(id =&gt; id[0] === "T").sort();
+      const picked = own.map(id =&gt; [random(), id]).sort((a, b) =&gt; a[0] - b[0]).slice(0, take).map(x =&gt; x[1]), hidden = new Set(picked);
+      const index = buildIndex(data.roles.map((x, j) =&gt; roleText(data, x, j === at ? hidden : undefined)));
+      const text = picked.map(id =&gt; data.tasks[id]).join(" . ");
+      for (const m of Object.keys(METHODS)) {
+        const place = rank(index, text, m).findIndex(x =&gt; x.i === at);
+        result[m].trials++; if (place === 0) result[m].first++; if (place &lt; 3) result[m].top3++;
+      }
+    });
+    return result;
+  }</code></pre>
+          <p class="code-from">From <a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/role-match.js" target="_blank" rel="noopener">js/role-match.js</a></p>
+          <h3 class="brief-heading">Would a different list change it?</h3>
+          <p>Each round draws a new list from the same duties. If a role keeps its place, it isn’t resting on one line.</p>
+          <pre class="code-block" tabindex="0"><code>  function stability(index, duties, { rounds = 1000, seed = 17, method = "tfidf" } = {}) {
+    const random = seeded(seed), top3 = Array(index.n).fill(0), first = Array(index.n).fill(0);
+    for (let r = 0; r &lt; rounds; r++) {
+      const list = duties.map(() =&gt; duties[Math.floor(random() * duties.length)]);
+      const order = rank(index, list.join(" . "), method);
+      first[order[0].i]++; order.slice(0, 3).forEach(x =&gt; top3[x.i]++);
+    }
+    return { first: first.map(x =&gt; x / rounds), top3: top3.map(x =&gt; x / rounds) };
+  }</code></pre>
+          <p class="code-from">From <a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/role-match.js" target="_blank" rel="noopener">js/role-match.js</a></p>
+        </div>
+      </section>
+
+      <section class="case-section" id="checks" aria-labelledby="checks-title">
+        <div class="case-section-label"><span>3</span><p>Checks</p></div>
+        <div class="case-section-content">
+          <h2 id="checks-title">How it was checked</h2>
+          <ul class="brief-list">
+            <li>Python’s scikit-learn scores the same lists with its own TF-IDF code. All 42 scores match to nine decimal places.</li>
+            <li>The test table on the page is saved by a script anyone can rerun, with a fixed seed.</li>
+            <li>Automated tests check the framework file: 42 roles, no missing statements, and none of the removed roles.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="case-section" id="choices" aria-labelledby="choices-title">
+        <div class="case-section-label"><span>4</span><p>Choices</p></div>
+        <div class="case-section-content">
+          <h2 id="choices-title">Choices and trade-offs</h2>
+          <ul class="brief-list">
+            <li>TF-IDF instead of a language model. Every score can be traced to words, and the page works offline once loaded.</li>
+            <li>BM25, the usual search engine formula, was tried too and did worse here.</li>
+            <li>The top three are shown with equal weight because the first place is right less than half the time.</li>
+            <li>The word trimming is simple. It misses some pairs, which is one reason the scores look low.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="case-section" id="files" aria-labelledby="files-title">
+        <div class="case-section-label"><span>5</span><p>Files</p></div>
+        <div class="case-section-content">
+          <h2 id="files-title">Read it or run it</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Files, scrollable table"><table class="data-table text-table"><thead><tr><th scope="col">File</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/text-match.js" target="_blank" rel="noopener">js/text-match.js</a></th><td>Cleaning and three ways of scoring</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/role-match.js" target="_blank" rel="noopener">js/role-match.js</a></th><td>Roles, tests and stability</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/role-match-app.js" target="_blank" rel="noopener">js/role-match-app.js</a></th><td>The page</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/test_role_match.js" target="_blank" rel="noopener">analysis/test_role_match.js</a></th><td>Runs and saves the known-answer test</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/verify_role_match.py" target="_blank" rel="noopener">analysis/verify_role_match.py</a></th><td>The separate check in Python</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/data/nice-2.2.0.json" target="_blank" rel="noopener">data/nice-2.2.0.json</a></th><td>The framework</td></tr></tbody></table></div>
+          <h3 class="brief-heading">Run it</h3>
+          <pre class="code-block" tabindex="0"><code>git clone https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject
+cd PersonalPortfolioProject
+node analysis/test_role_match.js
+pip install -r requirements.txt
+python analysis/verify_role_match.py</code></pre>
+        </div>
+      </section>
+
+      <section class="case-section" id="references" aria-labelledby="references-title">
+        <div class="case-section-label"><span>6</span><p>References</p></div>
+        <div class="case-section-content">
+          <h2 id="references-title">What the methods rest on</h2>
+          <ul class="brief-list">
+            <li><a class="inline-link" href="https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_181_2_2_0/home" target="_blank" rel="noopener">NICE Framework Components 2.2.0, NIST</a>. The roles, tasks and skills.</li>
+            <li><a class="inline-link" href="https://doi.org/10.1016/0306-4573(88)90021-0" target="_blank" rel="noopener">Salton and Buckley, Term-Weighting Approaches in Automatic Text Retrieval, Information Processing and Management 24(5), 1988</a>. The word weights that won the test.</li>
+            <li><a class="inline-link" href="https://doi.org/10.1561/1500000019" target="_blank" rel="noopener">Robertson and Zaragoza, The Probabilistic Relevance Framework: BM25 and Beyond, Foundations and Trends in Information Retrieval, 2009</a>. The method it was compared with.</li>
+            <li><a class="inline-link" href="https://doi.org/10.1214/aos/1176344552" target="_blank" rel="noopener">Efron, Bootstrap Methods: Another Look at the Jackknife, Annals of Statistics 7(1), 1979</a>. Drawing new lists from the same duties to see how steady the answer is.</li>
+          </ul>
+        </div>
+      </section>
+
+      <aside class="case-next" aria-label="Back to">
+        <div><p class="section-kicker">Back to</p><h2>Cyber Role Match</h2></div>
+        <a class="button button-light" href="../role-match.html">Open the project <span aria-hidden="true">→</span></a>
+      </aside>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-identity">
+      <p>Carlos Gomez <span>/</span> Cyber Role Match, how it’s built</p>
+      <div class="footer-contact">
+        <a href="mailto:carlosdoescommerce@gmail.com">carlosdoescommerce@gmail.com</a>
+      </div>
+    </div>
+    <a href="#main-content">Back to top <span aria-hidden="true">↑</span></a>
+  </footer>
+</body>
+</html>

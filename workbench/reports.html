@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- head:start -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="canonical" href="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/workbench/reports.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Carlos Gomez">
+  <meta property="og:title" content="Source Reporting, Corrections Intelligence Workbench">
+  <meta property="og:description" content="Read each record, compare two side by side and rate the source and the information separately.">
+  <meta property="og:url" content="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/workbench/reports.html">
+  <meta property="og:image" content="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/previews/corrections-workbench.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Source Reporting, Corrections Intelligence Workbench">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- head:end -->
+  <title>Source Reporting | Corrections Intelligence Workbench</title>
+  <meta name="description" content="Read each record, compare two side by side and rate the source and the information separately.">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="records.js"></script>
+  <script defer src="tradecraft.js"></script>
+  <script defer src="worked.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body data-page="reports">
+  <a class="skip" href="#workspace">Skip to workspace</a>
+  <aside id="rail" aria-label="Workbench"></aside>
+  <main>
+    <header id="bar"></header>
+    <div id="workspace" tabindex="-1">
+      <h1>Source reporting</h1>
+      <div class="grid">
+        <section class="panel pad" aria-labelledby="reg-title">
+          <h2 id="reg-title">Source register</h2>
+          <label for="search">Search this file</label>
+          <input id="search" type="search">
+          <label for="filter">Status</label>
+          <select id="filter"><option>All</option><option>Not rated</option><option>Rated</option></select>
+          <div id="reg"></div>
+        </section>
+        <div>
+          <section class="panel pad" aria-labelledby="sel-title">
+            <h2 id="sel-title">Selected record</h2>
+            <div id="reader"></div>
+            <label for="cmp">Compare with another record</label>
+            <select id="cmp"></select>
+          </section>
+          <div id="comparison"></div>
+          <section class="panel pad" aria-labelledby="rate-title">
+            <h2 id="rate-title">Rate this record</h2>
+            <p>Grade the source and the information apart. A reliable source can still be wrong, and a new source can be right.</p>
+            <form id="review">
+              <div class="tools two">
+                <div><label for="rel">The source</label><select id="rel"></select></div>
+                <div><label for="cred">The information</label><select id="cred"></select></div>
+              </div>
+              <label for="why">Why</label>
+              <textarea id="why"></textarea>
+              <div class="row"><button class="primary">Save rating</button><b id="code"></b></div>
+              <small>Admiralty system, as described in Army FM 2-22.3, Appendix B.</small>
+            </form>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+  <noscript>Turn on JavaScript to open the case records.</noscript>
+  <p id="notice" role="status"></p>
+  <pre id="paper"></pre>
+</body>
+</html>

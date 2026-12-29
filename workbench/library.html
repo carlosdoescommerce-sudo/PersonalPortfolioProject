@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- head:start -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="canonical" href="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/workbench/library.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Carlos Gomez">
+  <meta property="og:title" content="Source Library, Corrections Intelligence Workbench">
+  <meta property="og:description" content="Search all 36 fictional records by name, booking number, wording or time.">
+  <meta property="og:url" content="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/workbench/library.html">
+  <meta property="og:image" content="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/previews/corrections-workbench.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Source Library, Corrections Intelligence Workbench">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- head:end -->
+  <title>Source Library | Corrections Intelligence Workbench</title>
+  <meta name="description" content="Search all 36 fictional records by name, booking number, wording or time.">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="records.js"></script>
+  <script defer src="tradecraft.js"></script>
+  <script defer src="worked.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body data-page="library">
+  <a class="skip" href="#workspace">Skip to workspace</a>
+  <aside id="rail" aria-label="Workbench"></aside>
+  <main>
+    <header id="bar"></header>
+    <div id="workspace" tabindex="-1">
+      <h1>Source library</h1>
+      <p class="libintro">Search the original records across all four cases, or pick one case to download its packet.</p>
+      <section class="panel pad" aria-labelledby="find-title">
+        <h2 id="find-title">Find a record</h2>
+        <div class="tools">
+          <div><label for="libSearch">Words in the record</label><input id="libSearch" type="search" placeholder="Try metal plate or 23:21"></div>
+          <div><label for="libFile">Case</label><select id="libFile"></select></div>
+          <div><label for="libKind">Record type</label><select id="libKind"></select></div>
+        </div>
+        <div class="row">
+          <button type="button" id="clearShelf">Clear filters</button>
+          <button type="button" id="packet" hidden>Download this packet</button>
+        </div>
+      </section>
+      <section class="panel pad source-shelf" aria-labelledby="records-title">
+        <h2 id="records-title">Original records</h2>
+        <div id="libHits"></div>
+      </section>
+    </div>
+  </main>
+  <noscript>Turn on JavaScript to open the case records.</noscript>
+  <p id="notice" role="status"></p>
+  <pre id="paper"></pre>
+</body>
+</html>

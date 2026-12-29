@@ -1,4 +1,4 @@
-type,value,first_seen_utc,confidence,note
+type,value,first_seen_local,confidence,note
 ipv4,203.0.113.44,2026-10-15 23:06:01,high,Password spray and all cloud access
 domain,sync-cdn.example,2026-10-16 10:12:00,high,DNS tunnel
 email,archive@mailbox.example,2026-10-15 23:27:40,high,Receives forwarded mail

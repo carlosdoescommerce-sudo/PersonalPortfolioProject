@@ -48,26 +48,9 @@ if (themeButton) {
 }
 
 const pageFile = window.location.pathname.split("/").pop() || "index.html";
-const pageNames = {
-  "index.html": "home",
-  "projects.html": "projects",
-  "knowledge-base-case-study.html": "projects",
-  "contact-analysis.html": "projects",
-  "dallas-ransomware-brief.html": "projects",
-  "incident-rates.html": "projects",
-  "competing-hypotheses.html": "projects",
-  "signin-triage.html": "projects",
-  "dns-packet-lab.html": "projects",
-  "detection-lab.html": "projects",
-  "endpoint-lab.html": "projects",
-  "red-river-report.html": "projects",
-  "austin-auto-theft.html": "projects",
-  "jail-records-sql.html": "projects",
-  "about.html": "about",
-  "resume.html": "resume"
-};
-
-const activePage = pageNames[pageFile] || "home";
+// Every page that isn't one of these belongs to the project library.
+const pageNames = { "index.html": "home", "about.html": "about", "resume.html": "resume", "404.html": "none" };
+const activePage = pageNames[pageFile] || "projects";
 
 document.querySelectorAll("[data-nav]").forEach((link) => {
   if (link.dataset.nav === activePage) {

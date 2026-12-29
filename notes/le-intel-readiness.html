@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- head:start -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="canonical" href="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/notes/le-intel-readiness.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Carlos Gomez">
+  <meta property="og:title" content="How LE Intel Readiness is built">
+  <meta property="og:description" content="How the LE Intel Readiness project by Carlos Gomez works: the data path, the key code, the checks and the trade-offs.">
+  <meta property="og:url" content="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/notes/le-intel-readiness.html">
+  <meta property="og:image" content="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/previews/le-intel-readiness.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="How LE Intel Readiness is built">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <!-- head:end -->
+  <meta name="description" content="How the LE Intel Readiness project by Carlos Gomez works: the data path, the key code, the checks and the trade-offs.">
+  <title>How LE Intel Readiness is built | Carlos Gomez</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../case-study.css">
+  <link rel="stylesheet" href="../intel-projects.css">
+  <script src="../script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <a class="wordmark" href="../index.html" aria-label="CG Carlos Gomez, home">
+      <span class="wordmark-mark" aria-hidden="true">CG</span>
+      <span class="wordmark-text">Carlos Gomez</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="../index.html" data-nav="home">Home</a>
+      <a href="../projects.html" data-nav="projects">Projects</a>
+      <a href="../about.html" data-nav="about">About</a>
+      <a href="../resume.html" data-nav="resume">Resume</a>
+    </nav>
+
+    <button class="theme-button" id="theme-button" type="button" aria-label="Switch to dark theme">
+      <span class="theme-dot" aria-hidden="true"></span>
+      <span id="theme-label">Dark</span>
+    </button>
+  </header>
+
+  <main id="main-content">
+    <article class="case-study">
+      <header class="case-hero">
+        <a class="case-back" href="../le-intel-readiness.html">← Back to the project</a>
+        <p class="eyebrow">How it’s built · Rules and readings</p>
+        <div class="case-hero-grid"><div>
+          <h1>LE Intel Readiness</h1>
+          <p class="case-intro">The hard part wasn’t the arithmetic. It was deciding what to do when the rules don’t say.</p>
+        </div></div>
+      </header>
+
+      <section class="case-section" id="path" aria-labelledby="path-title">
+        <div class="case-section-label"><span>1</span><p>Path</p></div>
+        <div class="case-section-content">
+          <h2 id="path-title">From input to answer</h2>
+          <ol class="pipeline">
+            <li><strong>Read</strong><span>Three public job descriptions become a small table: degree, years, and what can stand in for each.</span></li>
+            <li><strong>Read twice</strong><span>Every person is checked under a careful reading and a generous one.</span></li>
+            <li><strong>Compare</strong><span>If the two readings differ, the reason becomes a question for HR.</span></li>
+            <li><strong>Try changes</strong><span>Each possible next step is applied alone to see what it really saves.</span></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="case-section" id="code" aria-labelledby="code-title">
+        <div class="case-section-label"><span>2</span><p>Code</p></div>
+        <div class="case-section-content">
+          <h2 id="code-title">The parts that matter</h2>
+          <h3 class="brief-heading">Two readings of one rule</h3>
+          <p>Posting language is loose. Where it doesn’t say, the careful reading counts nothing and the generous one counts everything.</p>
+          <pre class="code-block" tabindex="0"><code>  function needed(role, person, generous) {
+    const relatedMaster = person.school === "master" &amp;&amp; (person.field === "yes" || (generous &amp;&amp; person.field === "unsure"));
+    const fieldOk = !role.field || person.field === "yes" || (generous &amp;&amp; person.field === "unsure");
+    const finished = person.school === "bachelor" || person.school === "master";
+    // Without a finished degree in a listed field, work can stand in for school, up to the limit.
+    let school;
+    if (finished) school = fieldOk ? 0 : role.degree;
+    else school = role.degree - (generous ? SCHOOL[person.school] : 0);
+    school = Math.min(school, role.degree);
+    const possible = school &lt;= role.experienceForDegree;
+    const fromMasters = relatedMaster ? role.masters : 0;
+    const fromCertificate = person.certificate === "yes" ? role.certificate : 0;
+    // The posting lists both substitutes but doesn't say whether they add up.
+    const credit = generous ? fromMasters + fromCertificate : Math.max(fromMasters, fromCertificate);
+    const work = Math.max(0, role.experience - credit);
+    return { school, work, total: possible ? school + work : Infinity, credit: Math.min(credit, role.experience) };
+  }</code></pre>
+          <p class="code-from">From <a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/readiness.js" target="_blank" rel="noopener">js/readiness.js</a></p>
+          <h3 class="brief-heading">What a change is worth</h3>
+          <p>A certificate sounds useful. For the Associate job it changes nothing, because that description has no certificate rule.</p>
+          <pre class="code-block" tabindex="0"><code>  function whatIf(role, person) {
+    const now = check(role, person).careful.short;
+    const changes = [
+      ["One more year of full-time analysis work", { full: Number(person.full || 0) + 1 }],
+      ["Finish a bachelor’s degree in a listed field", { school: "bachelor", field: "yes" }, person.school !== "master" &amp;&amp; !(person.school === "bachelor" &amp;&amp; person.field === "yes")],
+      ["Earn an IACA or IALEIA certificate that counts", { certificate: "yes" }, person.certificate !== "yes"],
+      ["Finish a master’s degree in a listed field", { school: "master", field: "yes" }, !(person.school === "master" &amp;&amp; person.field === "yes")]
+    ];
+    return changes.filter(([, , applies]) =&gt; applies !== false).map(([label, change]) =&gt; {
+      const then = check(role, { ...person, ...change }).careful.short;
+      return { label, now, then, saved: Math.round((now - then) * 10) / 10 };
+    });
+  }</code></pre>
+          <p class="code-from">From <a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/readiness.js" target="_blank" rel="noopener">js/readiness.js</a></p>
+        </div>
+      </section>
+
+      <section class="case-section" id="checks" aria-labelledby="checks-title">
+        <div class="case-section-label"><span>3</span><p>Checks</p></div>
+        <div class="case-section-content">
+          <h2 id="checks-title">How it was checked</h2>
+          <ul class="brief-list">
+            <li>Cases read straight from each description are tested by hand: a bachelor’s plus two years, six years with no degree, a master’s with none.</li>
+            <li>3,240 combinations of school, field, certificate and years are checked. More experience must never hurt, and the careful reading must never be easier than the generous one.</li>
+            <li>The downloaded worksheet repeats the source link and the date the rules were read.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="case-section" id="choices" aria-labelledby="choices-title">
+        <div class="case-section-label"><span>4</span><p>Choices</p></div>
+        <div class="case-section-content">
+          <h2 id="choices-title">Choices and trade-offs</h2>
+          <ul class="brief-list">
+            <li>No single score. A percentage hides which rule is missing, and it looks like a decision only HR can make.</li>
+            <li>Reserve years count as zero in the careful reading. That is harsh on purpose, so nobody is surprised later.</li>
+            <li>Only three jobs, because every rule was read by hand. A wrong rule is worse than a missing one.</li>
+            <li>Nothing is saved or sent. A person’s work history stays on their screen.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="case-section" id="files" aria-labelledby="files-title">
+        <div class="case-section-label"><span>5</span><p>Files</p></div>
+        <div class="case-section-content">
+          <h2 id="files-title">Read it or run it</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Files, scrollable table"><table class="data-table text-table"><thead><tr><th scope="col">File</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/readiness.js" target="_blank" rel="noopener">js/readiness.js</a></th><td>The rules and both readings</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/readiness-app.js" target="_blank" rel="noopener">js/readiness-app.js</a></th><td>The page</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/tests/readiness.test.js" target="_blank" rel="noopener">tests/readiness.test.js</a></th><td>The tests</td></tr></tbody></table></div>
+          <h3 class="brief-heading">Run it</h3>
+          <pre class="code-block" tabindex="0"><code>git clone https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject
+cd PersonalPortfolioProject
+node --test tests/readiness.test.js
+python3 -m http.server 8000
+# then open http://localhost:8000/le-intel-readiness.html</code></pre>
+        </div>
+      </section>
+
+      <aside class="case-next" aria-label="Back to">
+        <div><p class="section-kicker">Back to</p><h2>LE Intel Readiness</h2></div>
+        <a class="button button-light" href="../le-intel-readiness.html">Open the project <span aria-hidden="true">→</span></a>
+      </aside>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-identity">
+      <p>Carlos Gomez <span>/</span> LE Intel Readiness, how it’s built</p>
+      <div class="footer-contact">
+        <a href="mailto:carlosdoescommerce@gmail.com">carlosdoescommerce@gmail.com</a>
+      </div>
+    </div>
+    <a href="#main-content">Back to top <span aria-hidden="true">↑</span></a>
+  </footer>
+</body>
+</html>

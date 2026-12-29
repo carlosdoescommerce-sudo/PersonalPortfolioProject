@@ -1,19 +1,27 @@
 name: Tests
-on: [push, pull_request]
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "17 9 1 * *" # once a month, in case something outside the site changes
 permissions:
   contents: read
 jobs:
-  test:
+  code:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      # Actions are pinned to exact commits, so a moved tag can't change what runs here.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          node-version: 22
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
       - run: node --test
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: "3.12"
+          python-version: "3.13"
       - run: pip install -r requirements.txt
       - run: python analysis/verify_signins.py
       - run: python analysis/verify_dns.py
@@ -22,3 +30,20 @@ jobs:
       - run: python analysis/verify_austin.py
       - run: python analysis/verify_sql.py
       - run: python analysis/verify_sigma.py
+      - run: python analysis/verify_role_match.py
+      - run: python analysis/audit_knowledge_base.py
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - run: pip install playwright==1.63.0
+      - run: playwright install --with-deps chromium
+      - run: npm install --no-save --ignore-scripts axe-core@4.14.1 html-validate@11.30.0
+      - run: npx html-validate "*.html" "notes/*.html" "workbench/*.html" "career-guide/*.html"
+      - run: python analysis/check_site.py

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- head:start -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="canonical" href="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/workbench/brief.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Carlos Gomez">
+  <meta property="og:title" content="Intelligence Brief, Corrections Intelligence Workbench">
+  <meta property="og:description" content="Write a brief from cited findings, check it for gaps and export it.">
+  <meta property="og:url" content="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/workbench/brief.html">
+  <meta property="og:image" content="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/previews/corrections-workbench.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Intelligence Brief, Corrections Intelligence Workbench">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- head:end -->
+  <title>Intelligence Brief | Corrections Intelligence Workbench</title>
+  <meta name="description" content="Write a brief from cited findings, check it for gaps and export it.">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="records.js"></script>
+  <script defer src="tradecraft.js"></script>
+  <script defer src="worked.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body data-page="brief">
+  <a class="skip" href="#workspace">Skip to workspace</a>
+  <aside id="rail" aria-label="Workbench"></aside>
+  <main>
+    <header id="bar"></header>
+    <div id="workspace" tabindex="-1">
+      <h1>Intelligence brief</h1>
+      <div class="pair">
+        <section class="panel pad" aria-labelledby="forWhom">
+          <h2 id="forWhom">Brief</h2>
+          <p id="deliver"></p>
+          <label for="bottom">Bottom line</label>
+          <textarea id="bottom" placeholder="What can you tell the supervisor?"></textarea>
+          <label for="alternative">Alternative explanation</label>
+          <textarea id="alternative"></textarea>
+          <label for="gap">Outstanding question</label>
+          <textarea id="gap"></textarea>
+          <label for="next">Recommended follow-up</label>
+          <textarea id="next"></textarea>
+          <div class="row">
+            <button id="check" type="button" class="primary">Check my brief</button>
+            <button type="button" data-do="print">Print or save PDF</button>
+            <button type="button" data-do="export">Download text</button>
+            <button type="button" data-do="json">Download data</button>
+          </div>
+          <div id="checkResult" role="status" aria-live="polite"></div>
+          <div id="example"></div>
+        </section>
+        <section class="panel pad" aria-labelledby="cited-title">
+          <h2 id="cited-title">Cited findings</h2>
+          <div id="findings"></div>
+          <div class="row" id="addFinding"></div>
+          <details class="note">
+            <summary>Compare with the finished answer</summary>
+            <p>Read this after you draft your own. Other wording is fine if the records support it.</p>
+            <div id="debrief"></div>
+          </details>
+        </section>
+      </div>
+    </div>
+  </main>
+  <noscript>Turn on JavaScript to open the case records.</noscript>
+  <p id="notice" role="status"></p>
+  <pre id="paper"></pre>
+</body>
+</html>

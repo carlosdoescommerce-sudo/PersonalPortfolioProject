@@ -3,11 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- head:start -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="canonical" href="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/competing-hypotheses.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Carlos Gomez">
+  <meta property="og:title" content="Competing Hypotheses">
+  <meta property="og:description" content="A working tool by Carlos Gomez for comparing explanations by the evidence against them, with a fictional corrections example.">
+  <meta property="og:url" content="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/competing-hypotheses.html">
+  <meta property="og:image" content="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/previews/competing-hypotheses.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Competing Hypotheses">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <!-- head:end -->
   <meta name="description" content="A working tool by Carlos Gomez for comparing explanations by the evidence against them, with a fictional corrections example.">
   <title>Competing Hypotheses | Carlos Gomez</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="case-study.css">
   <link rel="stylesheet" href="intel-projects.css">
@@ -20,7 +34,7 @@
   <a class="skip-link" href="#main-content">Skip to content</a>
 
   <header class="site-header">
-    <a class="wordmark" href="index.html" aria-label="Carlos Gomez home">
+    <a class="wordmark" href="index.html" aria-label="CG Carlos Gomez, home">
       <span class="wordmark-mark" aria-hidden="true">CG</span>
       <span class="wordmark-text">Carlos Gomez</span>
     </a>
@@ -102,7 +116,7 @@
             <div>
               <h3 id="robust-title">What if some marks are wrong?</h3>
               <p class="panel-note">4,000 trials. In each one, some marks slip one step and some trust levels move by one. The bars show how often each explanation still comes out on top.</p>
-              <label class="range" for="error-rate"><span>Chance a mark is wrong</span><input type="range" id="error-rate" min="0" max="40" step="5" value="10"><output id="error-value" for="error-rate">10%</output></label>
+              <div class="range"><label for="error-rate">Chance a mark is wrong</label><input type="range" id="error-rate" min="0" max="40" step="5" value="10"><output id="error-value" for="error-rate">10%</output></div>
             </div>
             <div><ol class="rank-list" id="robust"></ol></div>
           </section>

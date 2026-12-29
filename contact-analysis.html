@@ -3,11 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- head:start -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="canonical" href="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/contact-analysis.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Carlos Gomez">
+  <meta property="og:title" content="Contact Pattern Analysis">
+  <meta property="og:description" content="An interactive analysis of fictional jail phone records by Carlos Gomez, with a link chart, a coincidence check and a written finding.">
+  <meta property="og:url" content="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/contact-analysis.html">
+  <meta property="og:image" content="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/previews/contact-analysis.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Contact Pattern Analysis">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <!-- head:end -->
   <meta name="description" content="An interactive analysis of fictional jail phone records by Carlos Gomez, with a link chart, a coincidence check and a written finding.">
   <title>Contact Pattern Analysis | Carlos Gomez</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="case-study.css">
   <link rel="stylesheet" href="intel-projects.css">
@@ -20,7 +34,7 @@
   <a class="skip-link" href="#main-content">Skip to content</a>
 
   <header class="site-header">
-    <a class="wordmark" href="index.html" aria-label="Carlos Gomez home">
+    <a class="wordmark" href="index.html" aria-label="CG Carlos Gomez, home">
       <span class="wordmark-mark" aria-hidden="true">CG</span>
       <span class="wordmark-text">Carlos Gomez</span>
     </a>
@@ -83,8 +97,8 @@
         <div class="control-bar" role="group" aria-label="Analysis settings">
           <label class="check"><input type="checkbox" id="dedupe" checked> Remove repeated rows</label>
           <label class="check"><input type="checkbox" id="attorney" checked> Set aside attorney calls</label>
-          <label class="range" for="minutes"><span>Close pair window</span>
-            <input type="range" id="minutes" min="5" max="60" step="5" value="10"><output id="minutes-value" for="minutes">10 min</output></label>
+          <div class="range"><label for="minutes">Close pair window</label>
+            <input type="range" id="minutes" min="5" max="60" step="5" value="10"><output id="minutes-value" for="minutes">10 min</output></div>
           <button type="button" class="reset-button" id="reset">Reset</button>
         </div>
 
@@ -240,8 +254,8 @@
         <div class="case-section-content">
           <h2 id="limits-title">What this cannot tell you</h2>
           <p class="case-lead">Call details show contact and timing. They do not show what was said, who was holding the phone, or why.</p>
-          <p>Four times in this file, one phone shows two calls at the same moment, which cannot be right. None of those calls is to 555-0142. The <a class="inline-link" href="jail-records-sql.html">SQL project</a> shows how they were found.</li>
-            <li>The shuffle check only asks whether timing this close is unusual. It does not measure guilt. I would drop the finding if the recordings turned out to be ordinary family conversations, or if the number belonged to a business that takes calls in the evening.</p>
+          <p>Four times in this file, one phone shows two calls at the same moment, which cannot be right. None of those calls is to 555-0142. The <a class="inline-link" href="jail-records-sql.html">SQL project</a> shows how they were found.</p>
+          <p>The shuffle check only asks whether timing this close is unusual. It does not measure guilt. I would drop the finding if the recordings turned out to be ordinary family conversations, or if the number belonged to a business that takes calls in the evening.</p>
           <p>I also built the pattern into this practice data, so finding it does not prove the method works on real records. It shows the steps, the checks and how I would report the result.</p>
         </div>
       </section>

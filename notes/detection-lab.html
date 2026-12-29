@@ -3,11 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- head:start -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="canonical" href="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/notes/detection-lab.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Carlos Gomez">
+  <meta property="og:title" content="How Detection Lab is built">
+  <meta property="og:description" content="How the Detection Lab project by Carlos Gomez works: the data path, the key code, the checks and the trade-offs.">
+  <meta property="og:url" content="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/notes/detection-lab.html">
+  <meta property="og:image" content="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/previews/detection-lab.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="How Detection Lab is built">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <!-- head:end -->
   <meta name="description" content="How the Detection Lab project by Carlos Gomez works: the data path, the key code, the checks and the trade-offs.">
   <title>How Detection Lab is built | Carlos Gomez</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../case-study.css">
   <link rel="stylesheet" href="../intel-projects.css">
@@ -17,7 +31,7 @@
   <a class="skip-link" href="#main-content">Skip to content</a>
 
   <header class="site-header">
-    <a class="wordmark" href="../index.html" aria-label="Carlos Gomez home">
+    <a class="wordmark" href="../index.html" aria-label="CG Carlos Gomez, home">
       <span class="wordmark-mark" aria-hidden="true">CG</span>
       <span class="wordmark-text">Carlos Gomez</span>
     </a>
@@ -123,6 +137,17 @@ if (step.kind === "leftanti") return { columns, rows: rows.filter((r) =&gt; !ind
           <pre class="code-block" tabindex="0"><code>git clone https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject
 cd PersonalPortfolioProject
 node --test tests/kql.test.js</code></pre>
+        </div>
+      </section>
+
+      <section class="case-section" id="references" aria-labelledby="references-title">
+        <div class="case-section-label"><span>6</span><p>References</p></div>
+        <div class="case-section-content">
+          <h2 id="references-title">What the methods rest on</h2>
+          <ul class="brief-list">
+            <li><a class="inline-link" href="https://learn.microsoft.com/en-us/kusto/query/" target="_blank" rel="noopener">Microsoft, Kusto Query Language overview</a>. The language the engine follows.</li>
+            <li><a class="inline-link" href="https://attack.mitre.org/" target="_blank" rel="noopener">MITRE ATT&amp;CK</a>. Technique names and numbers.</li>
+          </ul>
         </div>
       </section>
 

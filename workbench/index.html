@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- head:start -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="canonical" href="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/workbench/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Carlos Gomez">
+  <meta property="og:title" content="Corrections Intelligence Workbench">
+  <meta property="og:description" content="A training workbench by Carlos Gomez. Four fictional jail cases, 36 records, and the steps from a supervisor’s question to a cited brief.">
+  <meta property="og:url" content="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/workbench/">
+  <meta property="og:image" content="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/previews/corrections-workbench.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Corrections Intelligence Workbench">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- head:end -->
+  <title>Case Desk | Corrections Intelligence Workbench</title>
+  <meta name="description" content="A training workbench by Carlos Gomez. Four fictional jail cases, 36 records, and the steps from a supervisor’s question to a cited brief.">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="records.js"></script>
+  <script defer src="tradecraft.js"></script>
+  <script defer src="worked.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body data-page="index">
+  <a class="skip" href="#workspace">Skip to workspace</a>
+  <aside id="rail" aria-label="Workbench"></aside>
+  <main>
+    <header id="bar"></header>
+    <div id="workspace" tabindex="-1">
+      <h1>Assigned case desk</h1>
+
+      <section class="panel pad" aria-labelledby="intro-title">
+        <span class="k">North River Center · Fictional training facility</span>
+        <h2 id="intro-title">Start with the supervisor’s question</h2>
+        <p>Choose a case. Each one opens with a question from a supervisor and the records available to answer it. Your brief should say what you found, which records support it and what you still can’t confirm.</p>
+        <details id="walk">
+          <summary>First visit? Walk through the intelligence cycle</summary>
+          <div id="step"></div>
+        </details>
+      </section>
+
+      <div class="desk">
+        <aside class="queue panel" aria-labelledby="workload-title">
+          <div class="cap"><h2 id="workload-title">Assigned workload</h2></div>
+          <div id="queue"></div>
+        </aside>
+
+        <div class="file">
+          <section class="panel" aria-label="Selected case">
+            <div id="caseTitle"></div>
+            <div class="pad">
+              <span class="k">Background</span>
+              <p id="background"></p>
+              <span class="k">Supervisor’s request</span>
+              <p id="assignment"></p>
+              <div class="note" id="recipient"></div>
+              <small id="progress"></small>
+              <div class="row" id="actions"></div>
+              <div id="example"></div>
+              <section class="people" aria-labelledby="people-title">
+                <h3 id="people-title">People in this file</h3>
+                <div id="people"></div>
+              </section>
+            </div>
+          </section>
+
+          <section class="panel pad" aria-labelledby="activity-title">
+            <h2 id="activity-title">Case activity</h2>
+            <div id="activity"></div>
+          </section>
+
+          <details class="panel pad">
+            <summary>Planning notes and open questions</summary>
+            <ul id="questions"></ul>
+            <label for="notes">What to check before the brief</label>
+            <textarea id="notes" placeholder="What do you need to know before you brief the supervisor?"></textarea>
+          </details>
+
+          <details class="panel pad">
+            <summary>Handling rules for these records</summary>
+            <p>These are facility records about a payment, a transfer, a radio and a request. Being named in one isn’t a reason to open an intelligence file on someone.</p>
+            <p>In a shared criminal intelligence system funded under the federal program, <a href="https://www.ecfr.gov/current/title-28/chapter-I/part-23">28 CFR Part 23</a> asks for reasonable suspicion of criminal conduct before a person can be entered. One person’s unconfirmed claim doesn’t meet that. The workbench uses “account holder” and “named in”, never “suspect”.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </main>
+  <noscript>Turn on JavaScript to open the case records.</noscript>
+  <p id="notice" role="status"></p>
+  <pre id="paper"></pre>
+</body>
+</html>

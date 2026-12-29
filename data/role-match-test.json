@@ -1,0 +1,1 @@
+{"rounds":20,"roles":42,"eight":{"overlap":{"first":135,"top3":309,"trials":840},"tfidf":{"first":320,"top3":593,"trials":840},"bm25":{"first":238,"top3":481,"trials":840}},"four":{"overlap":{"first":137,"top3":324,"trials":840},"tfidf":{"first":285,"top3":528,"trials":840},"bm25":{"first":235,"top3":468,"trials":840}}}

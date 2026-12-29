@@ -3,20 +3,39 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="A case study explaining how Carlos Gomez planned, organized, and published a 5K preparation knowledge base.">
-  <title>5K Knowledge Base Case Study | Carlos Gomez</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <!-- head:start -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="canonical" href="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/knowledge-base-case-study.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Carlos Gomez">
+  <meta property="og:title" content="5K Knowledge Base">
+  <meta property="og:description" content="An audit of a 32 page knowledge base by Carlos Gomez: link network, search testing and source coverage.">
+  <meta property="og:url" content="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/knowledge-base-case-study.html">
+  <meta property="og:image" content="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/previews/knowledge-base-case-study.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="5K Knowledge Base">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <!-- head:end -->
+  <meta name="description" content="An audit of a 32 page knowledge base by Carlos Gomez: link network, search testing and source coverage.">
+  <title>5K Knowledge Base | Carlos Gomez</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="case-study.css">
+  <link rel="stylesheet" href="intel-projects.css">
   <script src="script.js" defer></script>
+  <script src="js/tools.js" defer></script>
+  <script src="js/text-match.js" defer></script>
+  <script src="js/kb-search.js" defer></script>
+  <script src="js/kb-app.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
 
   <header class="site-header">
-    <a class="wordmark" href="index.html" aria-label="Carlos Gomez home">
+    <a class="wordmark" href="index.html" aria-label="CG Carlos Gomez, home">
       <span class="wordmark-mark" aria-hidden="true">CG</span>
       <span class="wordmark-text">Carlos Gomez</span>
     </a>
@@ -36,167 +55,107 @@
 
   <main id="main-content">
     <article class="case-study">
-      <header class="case-hero reveal">
+      <header class="case-hero">
         <a class="case-back" href="projects.html?skill=coursework">← Back to Coursework</a>
-        <p class="eyebrow">Project case study</p>
-        <div class="case-hero-grid">
-          <div>
-            <h1>5K Preparation<br>Knowledge Base</h1>
-            <p class="case-intro">I turned scattered training information into a structured website that helps a runner move from planning to race day without searching through disconnected notes and sources.</p>
-          </div>
-          <div class="case-number" aria-hidden="true">1</div>
-        </div>
-
+        <p class="eyebrow">Information organization · Audit</p>
+        <div class="case-hero-grid"><div>
+          <h1>5K Knowledge Base</h1>
+          <p class="case-intro">I built a 32 page guide to training for a 5K. Later I went back and measured it the way an analyst would check a shared file: can people reach every page, find the answer and see where it came from?</p>
+        </div></div>
         <dl class="case-meta">
-          <div>
-            <dt>Project type</dt>
-            <dd>Information architecture</dd>
-          </div>
-          <div>
-            <dt>My role</dt>
-            <dd>Research, structure, publishing</dd>
-          </div>
-          <div>
-            <dt>Tools</dt>
-            <dd>Markdown, Quartz, GitHub</dd>
-          </div>
-          <div>
-            <dt>Status</dt>
-            <dd><span class="case-status-dot" aria-hidden="true"></span> Live</dd>
-          </div>
+          <div><dt>Project type</dt><dd>Website and audit</dd></div>
+          <div><dt>Data</dt><dd>32 pages, 309 links, 24,484 words</dd></div>
+          <div><dt>Tools</dt><dd>Markdown, Quartz, Python</dd></div>
+          <div><dt>Methods</dt><dd>Network analysis, search testing</dd></div>
         </dl>
-
         <div class="case-actions">
-          <a class="button button-primary" href="https://carlosgomezmurillo15-bit.github.io/gomezknowledgebase/" target="_blank" rel="noopener">Visit live project <span aria-hidden="true">↗</span></a>
-          <a class="text-link" href="#process">Read the process <span aria-hidden="true">↓</span></a>
+          <a class="button button-primary" href="#workspace">See the audit <span aria-hidden="true">↓</span></a>
+          <a class="text-link" href="https://carlosgomezmurillo15-bit.github.io/gomezknowledgebase/" target="_blank" rel="noopener">Visit the knowledge base <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="notes/knowledge-base-case-study.html">How it’s built <span aria-hidden="true">→</span></a>
         </div>
       </header>
 
-      <section class="case-section case-overview reveal" aria-labelledby="overview-title">
-        <div class="case-section-label">
-          <span>1</span>
-          <p>Overview</p>
-        </div>
+      <section class="case-section" id="problem" aria-labelledby="problem-title">
+        <div class="case-section-label"><span>1</span><p>Problem</p></div>
         <div class="case-section-content">
-          <h2 id="overview-title">The problem</h2>
-          <p class="case-lead">Useful 5K advice is easy to find, but it is often spread across articles, videos, training plans, and personal notes. That makes it difficult to understand what matters first and how the pieces connect.</p>
-          <p>I built one organized resource where readers can review training, recovery, nutrition, strength work, and race preparation in a clear sequence. The goal was to make the information easier to navigate and use.</p>
+          <h2 id="problem-title">Good notes are easy to lose</h2>
+          <p class="case-lead">Running advice was spread across articles, videos, plans and my own notes. I put it in one place, in the order a runner needs it.</p>
+          <p>The site has seven sections, from running basics to race day. Every page links back to its section and out to related pages. The same problem shows up in any shared file, from a unit’s case notes to an intelligence database: the information exists, but the next person can’t find it.</p>
         </div>
       </section>
 
-      <section class="case-section reveal" id="process" aria-labelledby="process-title">
-        <div class="case-section-label">
-          <span>2</span>
-          <p>Process</p>
+      <section class="workspace-section" id="workspace" aria-labelledby="workspace-title">
+        <div class="workspace-heading">
+          <p class="section-kicker">2 / Workspace</p>
+          <h2 id="workspace-title">The pages as a network</h2>
+          <p>Each circle is a page, labeled with its folder number. Lines are links. The color shows which pages link to each other most. Click a page to see its links.</p>
         </div>
+        <div class="workspace-stack">
+          <section class="tool-panel" aria-labelledby="map-title">
+            <h3 id="map-title">Seven folders, three real groups</h3>
+            <div class="map-scroll" tabindex="0" role="region" aria-label="Map of pages, scrolls sideways on small screens"><svg id="map" viewBox="0 0 760 470" role="img" aria-label="Network of 30 pages in three groups. The table below lists every page in each group."></svg></div>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Pages in each group, scrollable table"><table class="data-table text-table"><thead><tr><th scope="col">Group found from the links</th><th scope="col">Pages</th></tr></thead><tbody id="groups"></tbody></table></div>
+          </section>
+          <section class="tool-panel" aria-labelledby="search-title">
+            <h3 id="search-title">Ask it something</h3>
+            <label class="question-field" for="query">Question<input type="search" id="query" value="How long should my weekend long run be?" autocomplete="off"></label>
+            <div class="control-bar"><button type="button" class="filter-chip" data-query="Why run up hills?">Why run up hills?</button><button type="button" class="filter-chip" data-query="What causes shin splints?">What causes shin splints?</button><button type="button" class="filter-chip" data-query="How many days off do I need each week?">One it gets wrong</button></div>
+            <div class="rule-pair"><div><h4 class="mini-heading">Full text search</h4><ol class="brief-list" id="hits"></ol></div><div><h4 class="mini-heading">Titles only</h4><ol class="brief-list" id="old-hits"></ol></div></div>
+          </section>
+        </div>
+        <noscript><p class="noscript-note">The workspace needs JavaScript.</p></noscript>
+      </section>
+
+      <section class="case-section" id="finding" aria-labelledby="finding-title">
+        <div class="case-section-label"><span>3</span><p>Finding</p></div>
         <div class="case-section-content">
-          <h2 id="process-title">How I approached it</h2>
-          <div class="process-list">
-            <div class="process-step">
-              <span>1</span>
-              <div>
-                <h3>Define the reader’s path</h3>
-                <p>I organized the content around the decisions a runner makes: choosing a plan, completing workouts, supporting recovery, and preparing for race day.</p>
-              </div>
-            </div>
-            <div class="process-step">
-              <span>2</span>
-              <div>
-                <h3>Group related information</h3>
-                <p>I separated large topics into focused pages and used internal links so readers could move between connected ideas without losing context.</p>
-              </div>
-            </div>
-            <div class="process-step">
-              <span>3</span>
-              <div>
-                <h3>Publish and verify</h3>
-                <p>I wrote the pages in Markdown, generated the site with Quartz, deployed it through GitHub Pages, and checked the live navigation after publishing.</p>
-              </div>
-            </div>
-          </div>
+          <h2 id="finding-title">Easy to reach, harder to trust</h2>
+          <dl class="stat-row"><div><dt>Broken links</dt><dd>0</dd></div><div><dt>Clicks to any page</dt><dd>1</dd></div><div><dt>One-way links</dt><dd>94</dd></div><div><dt>Pages with their own source</dt><dd>6 of 30</dd></div></dl>
+          <p class="case-lead">Navigation is the strong part. Sourcing is the weak part: 24 of 30 topic pages make claims with no source on the page.</p>
+          <p>The sources exist, but most sit in one reference list at the end. A reader on the tempo run page can’t tell which source backs a sentence. In an intelligence file that would be the first thing to fix.</p>
+          <h3 class="brief-heading">The folders don’t match how the pages connect</h3>
+          <p>I sorted pages into seven folders by topic. The links tell a different story. They fall into three groups: training and racing, recovery and food, and form, strength and injuries. My folders are better than dealing pages out at random (none of 2,000 shuffles did as well) but the three groups fit the links almost twice as well, 0.21 against 0.12 on a standard score called modularity.</p>
         </div>
       </section>
 
-      <section class="case-section reveal" aria-labelledby="decisions-title">
-        <div class="case-section-label">
-          <span>3</span>
-          <p>Decisions</p>
-        </div>
+      <section class="case-section" id="search-test" aria-labelledby="search-test-title">
+        <div class="case-section-label"><span>4</span><p>Search</p></div>
         <div class="case-section-content">
-          <h2 id="decisions-title">Key project decisions</h2>
-          <div class="decision-grid">
-            <article>
-              <p class="decision-code">A</p>
-              <h3>Structure before decoration</h3>
-              <p>I focused first on page hierarchy, labels, and internal links because a knowledge base is only useful when information is easy to locate.</p>
-            </article>
-            <article>
-              <p class="decision-code">B</p>
-              <h3>Short, focused pages</h3>
-              <p>Breaking broad subjects into smaller pages made the material easier to scan and reduced the amount of information shown at one time.</p>
-            </article>
-            <article>
-              <p class="decision-code">C</p>
-              <h3>Simple publishing workflow</h3>
-              <p>Markdown and GitHub made it practical to revise the content, track changes, and publish updates without rebuilding every page manually.</p>
-            </article>
-          </div>
+          <h2 id="search-test-title">Testing the search</h2>
+          <p class="case-lead">Searching full pages instead of titles puts the right page first 18 times out of 30, up from 7.</p>
+          <p>Each of 30 questions a runner might type was matched to the page that answers it before any search was tried. Then five ways of ranking pages were compared.</p>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Search test results, scrollable table"><table class="data-table"><thead><tr><th scope="col">Way of ranking</th><th scope="col">Right page first</th><th scope="col">In the top three</th><th scope="col">Average score</th></tr></thead><tbody id="score"></tbody></table></div>
+          <p>The average score gives 1 for a first place, 0.5 for second, 0.33 for third and so on. The last row was added after I saw how often words like “how” and “should” misled the others, so treat it as the hopeful number.</p>
+          <h3 class="brief-heading">Questions it still misses</h3>
+          <ul class="brief-list" id="misses"></ul>
+          <p>Most misses are wording. The page says “rest day” where a person types “days off.” Adding common phrases to each page would fix more of these than a smarter formula.</p>
         </div>
       </section>
 
-      <section class="case-section reveal" aria-labelledby="result-title">
-        <div class="case-section-label">
-          <span>4</span>
-          <p>Result</p>
-        </div>
+      <section class="case-section" id="next" aria-labelledby="next-title">
+        <div class="case-section-label"><span>5</span><p>Next</p></div>
         <div class="case-section-content">
-          <h2 id="result-title">What the project demonstrates</h2>
-          <ul class="outcome-list">
-            <li>
-              <span>Information architecture</span>
-              <p>Turning a broad subject into a navigable hierarchy of useful pages.</p>
-            </li>
-            <li>
-              <span>Technical documentation</span>
-              <p>Writing concise content with consistent headings, labels, and links.</p>
-            </li>
-            <li>
-              <span>Version control</span>
-              <p>Using Git and GitHub to manage revisions and maintain a published project.</p>
-            </li>
-            <li>
-              <span>Deployment</span>
-              <p>Making the completed work publicly available through GitHub Pages.</p>
-            </li>
+          <h2 id="next-title">What I would change</h2>
+          <ul class="brief-list">
+            <li>Put a source beside each health claim. Start with the pages on hydration, injuries and strength.</li>
+            <li>Replace seven sections with three: Train and race, Recover and fuel, Move well and stay healthy.</li>
+            <li>Add descriptions to the images. 33 of 34 have none, so a screen reader skips them.</li>
+            <li>Add the words people search for, such as “days off,” to the pages that answer them.</li>
           </ul>
+          <p>These haven’t been made on the live site yet. This page is the review, and the list is the plan.</p>
         </div>
       </section>
 
-      <section class="case-section reveal" aria-labelledby="reflection-title">
-        <div class="case-section-label">
-          <span>5</span>
-          <p>Reflection</p>
-        </div>
-        <div class="case-section-content">
-          <h2 id="reflection-title">What I learned</h2>
-          <p class="case-lead">The most important lesson was that organization is part of the user experience. Accurate information is not enough if readers cannot quickly understand where they are or what to read next.</p>
-          <p>A future update could add a clearer beginner path, a progress checklist, and more testing with users on smaller screens. Those improvements would make the knowledge base more useful without changing its core structure.</p>
-        </div>
-      </section>
-
-      <aside class="case-next reveal" aria-label="Next project">
-        <div>
-          <p class="section-kicker">Continue exploring</p>
-          <h2>Review the full project library</h2>
-        </div>
-        <a class="button button-light" href="projects.html?skill=coursework">View Coursework <span aria-hidden="true">→</span></a>
+      <aside class="case-next" aria-label="Next project">
+        <div><p class="section-kicker">Next project</p><h2>Website Security Review</h2></div>
+        <a class="button button-light" href="site-security-review.html">Read the review <span aria-hidden="true">→</span></a>
       </aside>
     </article>
   </main>
 
   <footer class="site-footer">
     <div class="footer-identity">
-      <p>Carlos Gomez <span>/</span> Project Case Study</p>
+      <p>Carlos Gomez <span>/</span> 5K Knowledge Base</p>
       <div class="footer-contact">
         <a href="mailto:carlosdoescommerce@gmail.com">carlosdoescommerce@gmail.com</a>
       </div>

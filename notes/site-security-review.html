@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- head:start -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="canonical" href="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/notes/site-security-review.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Carlos Gomez">
+  <meta property="og:title" content="How Website Security Review is built">
+  <meta property="og:description" content="How the Website Security Review project by Carlos Gomez works: the data path, the key code, the checks and the trade-offs.">
+  <meta property="og:url" content="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/notes/site-security-review.html">
+  <meta property="og:image" content="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/previews/site-security-review.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="How Website Security Review is built">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <!-- head:end -->
+  <meta name="description" content="How the Website Security Review project by Carlos Gomez works: the data path, the key code, the checks and the trade-offs.">
+  <title>How Website Security Review is built | Carlos Gomez</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../case-study.css">
+  <link rel="stylesheet" href="../intel-projects.css">
+  <script src="../script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <a class="wordmark" href="../index.html" aria-label="CG Carlos Gomez, home">
+      <span class="wordmark-mark" aria-hidden="true">CG</span>
+      <span class="wordmark-text">Carlos Gomez</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="../index.html" data-nav="home">Home</a>
+      <a href="../projects.html" data-nav="projects">Projects</a>
+      <a href="../about.html" data-nav="about">About</a>
+      <a href="../resume.html" data-nav="resume">Resume</a>
+    </nav>
+
+    <button class="theme-button" id="theme-button" type="button" aria-label="Switch to dark theme">
+      <span class="theme-dot" aria-hidden="true"></span>
+      <span id="theme-label">Dark</span>
+    </button>
+  </header>
+
+  <main id="main-content">
+    <article class="case-study">
+      <header class="case-hero">
+        <a class="case-back" href="../site-security-review.html">← Back to the project</a>
+        <p class="eyebrow">How it’s built · Checks that run on every change</p>
+        <div class="case-hero-grid"><div>
+          <h1>Website Security Review</h1>
+          <p class="case-intro">The review is a document. The script is what keeps it true.</p>
+        </div></div>
+      </header>
+
+      <section class="case-section" id="path" aria-labelledby="path-title">
+        <div class="case-section-label"><span>1</span><p>Path</p></div>
+        <div class="case-section-content">
+          <h2 id="path-title">From input to answer</h2>
+          <ol class="pipeline">
+            <li><strong>List</strong><span>Everything the site takes in, loads or depends on.</span></li>
+            <li><strong>Fix</strong><span>One script writes the same policy and page details into every page.</span></li>
+            <li><strong>Look</strong><span>A real browser opens every page on two screen sizes and in both themes.</span></li>
+            <li><strong>Attack</strong><span>Five payloads go into web addresses, saved work, opened files and text boxes.</span></li>
+            <li><strong>Repeat</strong><span>GitHub runs all of it on every change and once a month.</span></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="case-section" id="code" aria-labelledby="code-title">
+        <div class="case-section-label"><span>2</span><p>Code</p></div>
+        <div class="case-section-content">
+          <h2 id="code-title">The parts that matter</h2>
+          <h3 class="brief-heading">How an attack is counted</h3>
+          <p>Every payload tries to set one flag. If the flag is ever set, code ran, whatever the page looks like.</p>
+          <pre class="code-block" tabindex="0"><code>    def ran(page, what):
+        counts["probes"] += 1
+        page.wait_for_timeout(60)
+        if page.evaluate("window.__hit === 1"):
+            fail("CODE RAN", what)</code></pre>
+          <p class="code-from">From <a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/check_site.py" target="_blank" rel="noopener">analysis/check_site.py</a></p>
+          <h3 class="brief-heading">The flaw and its fix</h3>
+          <p>Saved work used to be trusted because this site wrote it. Now anything outside the known values is dropped before the page is drawn.</p>
+          <pre class="code-block" tabindex="0"><code>function tidy(saved) {
+  const state = Object.assign(blank(), saved &amp;&amp; typeof saved === "object" ? saved : {});
+  const size = file.theories.length;
+  state.marks = Object.fromEntries(Object.entries(state.marks || {}).filter(([n, row]) =&gt; file.records[n - 1] &amp;&amp; Array.isArray(row))
+    .map(([n, row]) =&gt; [n, Array.from({ length: size }, (_, j) =&gt; ["C", "N", "I"].includes(row[j]) ? row[j] : "")]));
+  state.reviews = Object.fromEntries(Object.entries(state.reviews || {}).filter(([n, r]) =&gt; file.records[n - 1] &amp;&amp; r &amp;&amp; RELIABILITY[r.rel] &amp;&amp; CREDIBILITY[r.cred]));
+  state.findings = (Array.isArray(state.findings) ? state.findings : []).filter(f =&gt; f &amp;&amp; Array.isArray(f.sources))
+    .map(f =&gt; ({ ...f, sources: f.sources.filter(n =&gt; file.records[n - 1]) }));
+  state.log = Array.isArray(state.log) ? state.log : [];
+  return state;
+}</code></pre>
+          <p class="code-from">From <a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/workbench/app.js" target="_blank" rel="noopener">workbench/app.js</a></p>
+          <h3 class="brief-heading">What a page looks for</h3>
+          <p>Nothing loaded from elsewhere, no errors, no sideways scrolling, and no broken accessibility rule.</p>
+          <pre class="code-block" tabindex="0"><code>            if page.evaluate("document.documentElement.scrollWidth &gt; innerWidth + 1"):
+                fail(name, width, "scrolls sideways")
+            if AXE.exists():
+                page.evaluate(AXE.read_text(encoding="utf8"))
+                found = page.evaluate("rules =&gt; axe.run(document, {runOnly: rules}).then(r =&gt; r.violations.map(v =&gt; [v.id, v.nodes.length, v.nodes[0].target.join(' ')]))", RULES)
+                counts["axe"] += 1</code></pre>
+          <p class="code-from">From <a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/check_site.py" target="_blank" rel="noopener">analysis/check_site.py</a></p>
+        </div>
+      </section>
+
+      <section class="case-section" id="checks" aria-labelledby="checks-title">
+        <div class="case-section-label"><span>3</span><p>Checks</p></div>
+        <div class="case-section-content">
+          <h2 id="checks-title">How it was checked</h2>
+          <ul class="brief-list">
+            <li>The attack script was run with each protection removed. It caught nine cases with both gone, so it can fail.</li>
+            <li>The library’s fingerprints match the copy published on npm for the same version.</li>
+            <li>Every page is also checked as valid HTML.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="case-section" id="choices" aria-labelledby="choices-title">
+        <div class="case-section-label"><span>4</span><p>Choices</p></div>
+        <div class="case-section-content">
+          <h2 id="choices-title">Choices and trade-offs</h2>
+          <ul class="brief-list">
+            <li>The policy lives in each page because GitHub Pages can’t send headers.</li>
+            <li>Style attributes are allowed on the workbench only. It draws its timeline with them.</li>
+            <li>The checks use a real browser instead of a simulated one. It is slower, and it catches what readers would see.</li>
+            <li>Findings are rated by what an attacker would need. The workbench flaw required access to the reader’s own browser storage, so it is medium, not high.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="case-section" id="files" aria-labelledby="files-title">
+        <div class="case-section-label"><span>5</span><p>Files</p></div>
+        <div class="case-section-content">
+          <h2 id="files-title">Read it or run it</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Files, scrollable table"><table class="data-table text-table"><thead><tr><th scope="col">File</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/check_site.py" target="_blank" rel="noopener">analysis/check_site.py</a></th><td>The checks and the attacks</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/site-check.js" target="_blank" rel="noopener">js/site-check.js</a></th><td>The live check</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/tests/site.test.js" target="_blank" rel="noopener">tests/site.test.js</a></th><td>Policy, fingerprints, links and page details</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/.github/workflows/test.yml" target="_blank" rel="noopener">.github/workflows/test.yml</a></th><td>The automatic run</td></tr></tbody></table></div>
+          <h3 class="brief-heading">Run it</h3>
+          <pre class="code-block" tabindex="0"><code>git clone https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject
+cd PersonalPortfolioProject
+pip install playwright &amp;&amp; playwright install chromium
+npm install --no-save axe-core@4.14.1
+python analysis/check_site.py</code></pre>
+        </div>
+      </section>
+
+      <aside class="case-next" aria-label="Back to">
+        <div><p class="section-kicker">Back to</p><h2>Website Security Review</h2></div>
+        <a class="button button-light" href="../site-security-review.html">Open the project <span aria-hidden="true">→</span></a>
+      </aside>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-identity">
+      <p>Carlos Gomez <span>/</span> Website Security Review, how it’s built</p>
+      <div class="footer-contact">
+        <a href="mailto:carlosdoescommerce@gmail.com">carlosdoescommerce@gmail.com</a>
+      </div>
+    </div>
+    <a href="#main-content">Back to top <span aria-hidden="true">↑</span></a>
+  </footer>
+</body>
+</html>

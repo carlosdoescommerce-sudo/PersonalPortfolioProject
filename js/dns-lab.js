@@ -104,7 +104,7 @@ function drawPacket() {
     dump.append(line);
   }
   const q = p.dns.questions[0];
-  const facts = [["Packet", `${p.number}, ${p.size} bytes`], ["Time", `${clockOf(p.time)} UTC`], ["From", `${p.source} port ${p.sourcePort}`], ["To", `${p.target} port ${p.targetPort}`],
+  const facts = [["Packet", `${p.number}, ${p.size} bytes`], ["Time", clockOf(p.time)], ["From", `${p.source} port ${p.sourcePort}`], ["To", `${p.target} port ${p.targetPort}`],
     ["Kind", p.dns.response ? `Response, ${p.dns.rcode}` : "Query"], ["ID", `0x${p.dns.id.toString(16).padStart(4, "0")}`], ["Name", q ? q.name : "none"], ["Type", q ? q.type : "none"]];
   p.dns.answers.forEach((a) => facts.push(["Answer", `${a.type} ${a.data} (TTL ${a.ttl})`]));
   byId("packet-facts").replaceChildren(...facts.map(([k, v]) => { const d = make("div"); d.append(make("dt", k), make("dd", v)); return d; }));

@@ -3,11 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- head:start -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="canonical" href="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/projects.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Carlos Gomez">
+  <meta property="og:title" content="Projects">
+  <meta property="og:description" content="Cybersecurity, intelligence analysis, and coursework projects by Carlos Gomez.">
+  <meta property="og:url" content="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/projects.html">
+  <meta property="og:image" content="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/previews/index.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Projects">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <!-- head:end -->
   <meta name="description" content="Cybersecurity, intelligence analysis, and coursework projects by Carlos Gomez.">
   <title>Projects | Carlos Gomez</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
@@ -15,7 +29,7 @@
   <a class="skip-link" href="#main-content">Skip to content</a>
 
   <header class="site-header">
-    <a class="wordmark" href="index.html" aria-label="Carlos Gomez home">
+    <a class="wordmark" href="index.html" aria-label="CG Carlos Gomez, home">
       <span class="wordmark-mark" aria-hidden="true">CG</span>
       <span class="wordmark-text">Carlos Gomez</span>
     </a>
@@ -51,7 +65,7 @@
         </div>
       </div>
 
-      <div class="filter-panel reveal" aria-label="Filter projects by skill area">
+      <div class="filter-panel reveal">
         <div class="project-filters" role="group" aria-label="Project categories">
           <button class="filter-button" type="button" data-filter="intelligence" aria-pressed="true">
             <span>1</span> Intelligence
@@ -163,28 +177,28 @@
             <p>Corrections Intelligence · Capstone</p>
             <h3>Corrections Intelligence Workbench</h3>
           </div>
-          <p class="project-description">Four fictional jail cases with 36 source records. Compare reports, rate each source and write a brief with citations.</p>
+          <p class="project-description">Four fictional jail cases with 36 records. Rate each source, trace reports back to where they started, test three explanations and write a checked brief.</p>
           <ul class="tag-list" aria-label="Methods">
             <li>Source rating</li>
-            <li>Timelines</li>
-            <li>JavaScript</li>
+            <li>ICD 203</li>
+            <li>Origin tracing</li>
           </ul>
-          <a class="project-action" href="https://carlosgomezmurillo15-bit.github.io/Corrections-Intelligence-Workbench/" target="_blank" rel="noopener">Open project ↗</a>
+          <div class="action-stack"><a class="project-action" href="workbench/index.html">Open workbench →</a><a class="project-plan-link" href="notes/corrections-workbench.html">How it’s built</a></div>
         </article>
 
         <article class="library-project reveal" data-category="intelligence">
           <div class="project-index"><span>INT</span><strong>8</strong></div>
           <div class="project-title">
-            <p>Product Design · Prototype</p>
-            <h3>LE Intel Readiness</h3>
+            <p>Open Source Brief · Technology</p>
+            <h3>Army Intelligence Modernization</h3>
           </div>
-          <p class="project-description">An 11 screen prototype that helps military intelligence soldiers compare law enforcement intelligence roles. Revised after feedback from two officers.</p>
+          <p class="project-description">What new Army analyst tools mean for a sheriff’s office. Eight rated sources, facts kept apart from judgments, and a checklist for buying software.</p>
           <ul class="tag-list" aria-label="Methods">
-            <li>Figma</li>
-            <li>User testing</li>
-            <li>Career research</li>
+            <li>OSINT</li>
+            <li>Source rating</li>
+            <li>AI oversight</li>
           </ul>
-          <a class="project-action" href="https://www.figma.com/proto/rMAVltr8JMK9pYFfh4zlqF/CMPA-4302-Final-Project-draft?node-id=105-298&amp;starting-point-node-id=105%3A298&amp;page-id=104%3A273&amp;scaling=scale-down&amp;content-scaling=fixed" target="_blank" rel="noopener">Open prototype ↗</a>
+          <div class="action-stack"><a class="project-action" href="army-intelligence-modernization.html">Read brief →</a><a class="project-plan-link" href="notes/army-intelligence-modernization.html">How it’s built</a></div>
         </article>
 
         <article class="library-project reveal" data-category="security" hidden>
@@ -193,13 +207,13 @@
             <p>Red River Case · Start Here</p>
             <h3>Red River Incident Report</h3>
           </div>
-          <p class="project-description">The whole case in one report: summary, timeline, evidence, root cause, actions and what is still unknown. Also as a PDF.</p>
+          <p class="project-description">The whole case in one report, with root cause, actions and a NIST control for every gap. Each time is tested against the raw logs. Also as a PDF.</p>
           <ul class="tag-list" aria-label="Methods">
             <li>Incident response</li>
             <li>Timeline</li>
-            <li>Indicators</li>
+            <li>NIST CSF 2.0</li>
           </ul>
-          <a class="project-action" href="red-river-report.html">Read report →</a>
+          <div class="action-stack"><a class="project-action" href="red-river-report.html">Read report →</a><a class="project-plan-link" href="notes/red-river-report.html">How it’s built</a></div>
         </article>
 
         <article class="library-project reveal" data-category="security" hidden>
@@ -262,64 +276,64 @@
           <div class="action-stack"><a class="project-action" href="endpoint-lab.html">Open lab →</a><a class="project-plan-link" href="notes/endpoint-lab.html">How it’s built</a></div>
         </article>
 
+        <article class="library-project reveal" data-category="security" hidden>
+          <div class="project-index"><span>SEC</span><strong>6</strong></div>
+          <div class="project-title">
+            <p>Application Security</p>
+            <h3>Website Security Review</h3>
+          </div>
+          <p class="project-description">This site as the target. A script makes 121 attempts to run code on every change, and it found a real flaw in my own capstone.</p>
+          <ul class="tag-list" aria-label="Methods">
+            <li>Injection testing</li>
+            <li>Content policy</li>
+            <li>Supply chain</li>
+          </ul>
+          <div class="action-stack"><a class="project-action" href="site-security-review.html">Read review →</a><a class="project-plan-link" href="notes/site-security-review.html">How it’s built</a></div>
+        </article>
+
         <article class="library-project reveal" data-category="coursework" hidden>
           <div class="project-index"><span>CRS</span><strong>1</strong></div>
           <div class="project-title">
-            <p>Information Organization · Case Study</p>
-            <h3>5K Preparation Knowledge Base</h3>
+            <p>Product Design II · CMPA 4302</p>
+            <h3>LE Intel Readiness</h3>
           </div>
-          <p class="project-description">A structured information collection covering training plans, recovery, nutrition, strength work, and race preparation.</p>
-          <ul class="tag-list" aria-label="Technologies used">
-            <li>Markdown</li>
-            <li>Quartz</li>
-            <li>GitHub Pages</li>
+          <p class="project-description">Reads three City of Austin analyst job descriptions two ways and turns the difference into questions for HR. Grew out of a prototype tested with two officers.</p>
+          <ul class="tag-list" aria-label="Methods">
+            <li>User research</li>
+            <li>Rules engine</li>
+            <li>Figma</li>
           </ul>
-          <a class="project-action" href="knowledge-base-case-study.html">View case study →</a>
+          <div class="action-stack"><a class="project-action" href="le-intel-readiness.html">Open tool →</a><a class="project-plan-link" href="notes/le-intel-readiness.html">How it’s built</a></div>
         </article>
 
         <article class="library-project reveal" data-category="coursework" hidden>
           <div class="project-index"><span>CRS</span><strong>2</strong></div>
           <div class="project-title">
-            <p>Web Development</p>
-            <h3>CMPA Course Portfolio</h3>
+            <p>Information Curation · CMPA 4301</p>
+            <h3>Cyber Role Match</h3>
           </div>
-          <p class="project-description">HTML, CSS, and JavaScript coursework covering responsive layouts, navigation, Git workflows, and deployment.</p>
-          <ul class="tag-list" aria-label="Technologies used">
-            <li>HTML</li>
-            <li>CSS</li>
-            <li>JavaScript</li>
+          <p class="project-description">Compares a soldier’s duties with 1,517 task and skill statements in the national cybersecurity framework, then tests how often the match is right.</p>
+          <ul class="tag-list" aria-label="Methods">
+            <li>Text matching</li>
+            <li>NICE Framework</li>
+            <li>Known-answer test</li>
           </ul>
-          <a class="project-action" href="https://carlosgomezmurillo15-bit.github.io/yourcourseportfolioCAG1/" target="_blank" rel="noopener">Open project ↗</a>
+          <div class="action-stack"><a class="project-action" href="role-match.html">Open tool →</a><a class="project-plan-link" href="notes/role-match.html">How it’s built</a></div>
         </article>
 
         <article class="library-project reveal" data-category="coursework" hidden>
           <div class="project-index"><span>CRS</span><strong>3</strong></div>
           <div class="project-title">
-            <p>Information Curation</p>
-            <h3>Army Technology Career Guide</h3>
+            <p>Information Organization · CMPA 3302</p>
+            <h3>5K Knowledge Base</h3>
           </div>
-          <p class="project-description">A guide to 17 education, certification and career resources for soldiers, linked to a six step plan for moving into civilian tech.</p>
-          <ul class="tag-list" aria-label="Skills used">
-            <li>Research</li>
-            <li>Curation</li>
-            <li>Web</li>
+          <p class="project-description">An audit of a 32 page site I built: can people reach every page, find an answer and see where it came from? The sourcing was the weak part.</p>
+          <ul class="tag-list" aria-label="Methods">
+            <li>Network analysis</li>
+            <li>Search testing</li>
+            <li>Quartz</li>
           </ul>
-          <a class="project-action" href="https://carlosgomezmurillo15-bit.github.io/ArmyTechCareerGuide/" target="_blank" rel="noopener">Open project ↗</a>
-        </article>
-
-        <article class="library-project reveal" data-category="coursework" hidden>
-          <div class="project-index"><span>CRS</span><strong>4</strong></div>
-          <div class="project-title">
-            <p>Intelligence Coursework</p>
-            <h3>Modernizing Military Intelligence</h3>
-          </div>
-          <p class="project-description">Academic analysis of the Army's transition toward data-driven, technology-enabled intelligence operations.</p>
-          <ul class="tag-list" aria-label="Skills used">
-            <li>Research</li>
-            <li>Intelligence</li>
-            <li>Briefing</li>
-          </ul>
-          <span class="project-action is-label">Coursework</span>
+          <div class="action-stack"><a class="project-action" href="knowledge-base-case-study.html">Read audit →</a><a class="project-plan-link" href="notes/knowledge-base-case-study.html">How it’s built</a></div>
         </article>
       </div>
 

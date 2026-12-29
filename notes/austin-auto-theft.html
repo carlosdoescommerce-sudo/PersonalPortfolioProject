@@ -3,11 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- head:start -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="canonical" href="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/notes/austin-auto-theft.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Carlos Gomez">
+  <meta property="og:title" content="How Austin Auto Theft is built">
+  <meta property="og:description" content="How the Austin Auto Theft project by Carlos Gomez works: the data path, the key code, the checks and the trade-offs.">
+  <meta property="og:url" content="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/notes/austin-auto-theft.html">
+  <meta property="og:image" content="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/previews/austin-auto-theft.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="How Austin Auto Theft is built">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <!-- head:end -->
   <meta name="description" content="How the Austin Auto Theft project by Carlos Gomez works: the data path, the key code, the checks and the trade-offs.">
   <title>How Austin Auto Theft is built | Carlos Gomez</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../case-study.css">
   <link rel="stylesheet" href="../intel-projects.css">
@@ -17,7 +31,7 @@
   <a class="skip-link" href="#main-content">Skip to content</a>
 
   <header class="site-header">
-    <a class="wordmark" href="../index.html" aria-label="Carlos Gomez home">
+    <a class="wordmark" href="../index.html" aria-label="CG Carlos Gomez, home">
       <span class="wordmark-mark" aria-hidden="true">CG</span>
       <span class="wordmark-text">Carlos Gomez</span>
     </a>
@@ -137,6 +151,19 @@ cd PersonalPortfolioProject
 node --test tests/austin.test.js
 pip install -r requirements.txt
 python analysis/verify_austin.py</code></pre>
+        </div>
+      </section>
+
+      <section class="case-section" id="references" aria-labelledby="references-title">
+        <div class="case-section-label"><span>6</span><p>References</p></div>
+        <div class="case-section-content">
+          <h2 id="references-title">What the methods rest on</h2>
+          <ul class="brief-list">
+            <li><a class="inline-link" href="https://doi.org/10.1111/j.1538-4632.1995.tb00912.x" target="_blank" rel="noopener">Ord and Getis, Local Spatial Autocorrelation Statistics, Geographical Analysis 27(4), 1995</a>. The Gi* score used for hot spots.</li>
+            <li><a class="inline-link" href="https://doi.org/10.1111/j.2517-6161.1995.tb02031.x" target="_blank" rel="noopener">Benjamini and Hochberg, Controlling the False Discovery Rate, Journal of the Royal Statistical Society B 57(1), 1995</a>. Why hundreds of areas can be tested at once without calling luck a hot spot.</li>
+            <li><a class="inline-link" href="https://doi.org/10.1057/palgrave.sj.8350066" target="_blank" rel="noopener">Chainey, Tompson and Uhlig, The Utility of Hotspot Mapping for Predicting Spatial Patterns of Crime, Security Journal 21, 2008</a>. The idea of scoring a map by the later crimes it catches for the area it covers.</li>
+            <li><a class="inline-link" href="https://doi.org/10.1111/1745-9125.12070" target="_blank" rel="noopener">Weisburd, The Law of Crime Concentration and the Criminology of Place, Criminology 53(2), 2015</a>. Why a small share of places holds much of the crime.</li>
+          </ul>
         </div>
       </section>
 

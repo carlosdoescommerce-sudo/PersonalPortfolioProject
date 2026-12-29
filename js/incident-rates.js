@@ -95,7 +95,6 @@ function drawTimes(data) {
     counts[i].forEach((n) => {
       const td = make("td", n || "·");
       td.style.setProperty("--fill", `${Math.round((n / most) * 85)}%`);
-      if (n / most > 0.55) td.className = "is-strong";
       tr.append(td);
     });
     return tr;

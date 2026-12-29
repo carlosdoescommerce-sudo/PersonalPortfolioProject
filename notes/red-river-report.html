@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- head:start -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="canonical" href="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/notes/red-river-report.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Carlos Gomez">
+  <meta property="og:title" content="How Red River Incident Report is built">
+  <meta property="og:description" content="How the Red River Incident Report project by Carlos Gomez works: the data path, the key code, the checks and the trade-offs.">
+  <meta property="og:url" content="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/notes/red-river-report.html">
+  <meta property="og:image" content="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/previews/red-river-report.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="How Red River Incident Report is built">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <!-- head:end -->
+  <meta name="description" content="How the Red River Incident Report project by Carlos Gomez works: the data path, the key code, the checks and the trade-offs.">
+  <title>How Red River Incident Report is built | Carlos Gomez</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../case-study.css">
+  <link rel="stylesheet" href="../intel-projects.css">
+  <script src="../script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <a class="wordmark" href="../index.html" aria-label="CG Carlos Gomez, home">
+      <span class="wordmark-mark" aria-hidden="true">CG</span>
+      <span class="wordmark-text">Carlos Gomez</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="../index.html" data-nav="home">Home</a>
+      <a href="../projects.html" data-nav="projects">Projects</a>
+      <a href="../about.html" data-nav="about">About</a>
+      <a href="../resume.html" data-nav="resume">Resume</a>
+    </nav>
+
+    <button class="theme-button" id="theme-button" type="button" aria-label="Switch to dark theme">
+      <span class="theme-dot" aria-hidden="true"></span>
+      <span id="theme-label">Dark</span>
+    </button>
+  </header>
+
+  <main id="main-content">
+    <article class="case-study">
+      <header class="case-hero">
+        <a class="case-back" href="../red-river-report.html">← Back to the project</a>
+        <p class="eyebrow">How it’s built · Four logs, one timeline</p>
+        <div class="case-hero-grid"><div>
+          <h1>Red River Incident Report</h1>
+          <p class="case-intro">Four labs each hold one part of the break-in. This page shows how they became a single report that leadership can act on, and how each line can be traced back.</p>
+        </div></div>
+      </header>
+
+      <section class="case-section" id="path" aria-labelledby="path-title">
+        <div class="case-section-label"><span>1</span><p>Path</p></div>
+        <div class="case-section-content">
+          <h2 id="path-title">From input to answer</h2>
+          <ol class="pipeline">
+            <li><strong>Collect</strong><span>Sign-ins, cloud activity, endpoint events and packets, each with its own clock and its own gaps.</span></li>
+            <li><strong>Line up</strong><span>All times are in the company’s local time. The capture stores that same clock, which is easy to misread as UTC.</span></li>
+            <li><strong>Prove</strong><span>Each step needs a record behind it. The report also says what each log can’t show.</span></li>
+            <li><strong>Map</strong><span>Attack steps go to ATT&amp;CK. Gaps go to the NIST framework and its controls.</span></li>
+            <li><strong>Act</strong><span>Every fix has an owner and a time. What must happen before a PC is wiped comes first.</span></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="case-section" id="code" aria-labelledby="code-title">
+        <div class="case-section-label"><span>2</span><p>Code</p></div>
+        <div class="case-section-content">
+          <h2 id="code-title">The parts that matter</h2>
+          <h3 class="brief-heading">Every time in the report is looked up</h3>
+          <p>The report is prose, so it could drift from the logs. This test reads the logs, works out each time and fails if the report says anything else.</p>
+          <pre class="code-block" tabindex="0"><code>test("sign-in steps match the log", () =&gt; {
+  says(`${stamp(spray[0].TimeGenerated)} Password spray starts from ${ATTACKER}`);
+  const failed = new Set();
+  const fifth = spray.find((r) =&gt; r.ResultType !== "0" &amp;&amp; failed.add(r.UserPrincipalName).size === 5);
+  says(`${stamp(fifth.TimeGenerated)} Fifth account fails`);
+  says(`${stamp(success.TimeGenerated)} n.grady’s password works`);
+  assert.equal(success.AuthenticationRequirement, "singleFactorAuthentication");
+  assert.equal(new Set(spray.map((r) =&gt; r.UserPrincipalName)).size, 19);
+  says("19 accounts tried from one address");
+  const later = SigninLogs.filter((r) =&gt; r.UserPrincipalName === success.UserPrincipalName &amp;&amp; r.TimeGenerated &gt; success.TimeGenerated &amp;&amp; r.IPAddress !== ATTACKER);
+  assert.equal(later.length, 4);
+  assert.ok(later.every((r) =&gt; r.AuthenticationRequirement === "singleFactorAuthentication"));
+  says(`${stamp(later.at(-1).TimeGenerated)} n.grady’s account signs in from the office`);
+});</code></pre>
+          <p class="code-from">From <a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/tests/report.test.js" target="_blank" rel="noopener">tests/report.test.js</a></p>
+          <h3 class="brief-heading">The intervals are worked out, not typed</h3>
+          <p>How long the attacker had, and how much warning was missed, come from subtracting records.</p>
+          <pre class="code-block" tabindex="0"><code>test("the four intervals are worked out from the logs", () =&gt; {
+  const failed = new Set();
+  const fifth = spray.find((r) =&gt; r.ResultType !== "0" &amp;&amp; failed.add(r.UserPrincipalName).size === 5);
+  const opened = Date.parse("2026-10-16T09:52:18Z");
+  const gap = (a, b) =&gt; { const s = Math.floor((b - a) / 1000); return s &gt;= 3600 ? `${Math.floor(s / 3600)}h ${Math.floor(s % 3600 / 60)}m` : `${Math.floor(s / 60)}m ${s % 60}s`; };
+  says(`First attempt to break-in ${gap(spray[0].TimeGenerated, success.TimeGenerated)}`);
+  says(`Break-in to first data out ${gap(success.TimeGenerated, cloud.find(isDownload).TimeGenerated)}`);
+  says(`Break-in to PC reached ${gap(success.TimeGenerated, opened)}`);
+  says(`Warning time missed ${gap(fifth.TimeGenerated, success.TimeGenerated)}`);
+});</code></pre>
+          <p class="code-from">From <a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/tests/report.test.js" target="_blank" rel="noopener">tests/report.test.js</a></p>
+        </div>
+      </section>
+
+      <section class="case-section" id="checks" aria-labelledby="checks-title">
+        <div class="case-section-label"><span>3</span><p>Checks</p></div>
+        <div class="case-section-content">
+          <h2 id="checks-title">How it was checked</h2>
+          <ul class="brief-list">
+            <li>Six tests compare the report with the raw logs: times, counts, accounts, intervals and indicators.</li>
+            <li>The framework outcomes and control names were checked against NIST’s reference tool.</li>
+            <li>The ATT&amp;CK technique numbers were checked against version 20.2.</li>
+            <li>Writing the test found two mistakes. The indicator file labeled local times as UTC, and three intervals had been rounded.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="case-section" id="choices" aria-labelledby="choices-title">
+        <div class="case-section-label"><span>4</span><p>Choices</p></div>
+        <div class="case-section-content">
+          <h2 id="choices-title">Choices and trade-offs</h2>
+          <ul class="brief-list">
+            <li>The summary comes first and has no technical terms. Most readers of an incident report stop there.</li>
+            <li>The report says the account is still open. It would read better as a closed case, but the logs show four more sign-ins with only a password.</li>
+            <li>Those sign-ins came from the office, so the report says they may well be her. It doesn’t call them the attacker.</li>
+            <li>No one is named as responsible. One address and one domain can’t support that.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="case-section" id="files" aria-labelledby="files-title">
+        <div class="case-section-label"><span>5</span><p>Files</p></div>
+        <div class="case-section-content">
+          <h2 id="files-title">Read it or run it</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Files, scrollable table"><table class="data-table text-table"><thead><tr><th scope="col">File</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/red-river-report.html" target="_blank" rel="noopener">red-river-report.html</a></th><td>The report</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/tests/report.test.js" target="_blank" rel="noopener">tests/report.test.js</a></th><td>The check against the logs</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/data/red-river-indicators.csv" target="_blank" rel="noopener">data/red-river-indicators.csv</a></th><td>Indicators to search for</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/soc-data.js" target="_blank" rel="noopener">js/soc-data.js</a></th><td>Sign-in and cloud logs</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/data/endpoint-log.json" target="_blank" rel="noopener">data/endpoint-log.json</a></th><td>Endpoint events</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/data/dns-lab.pcap" target="_blank" rel="noopener">data/dns-lab.pcap</a></th><td>Packet capture</td></tr></tbody></table></div>
+          <h3 class="brief-heading">Run it</h3>
+          <pre class="code-block" tabindex="0"><code>git clone https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject
+cd PersonalPortfolioProject
+node --test tests/report.test.js</code></pre>
+        </div>
+      </section>
+
+      <section class="case-section" id="references" aria-labelledby="references-title">
+        <div class="case-section-label"><span>6</span><p>References</p></div>
+        <div class="case-section-content">
+          <h2 id="references-title">What the methods rest on</h2>
+          <ul class="brief-list">
+            <li><a class="inline-link" href="https://doi.org/10.6028/NIST.SP.800-61r3" target="_blank" rel="noopener">Nelson and others, Incident Response Recommendations and Considerations for Cybersecurity Risk Management, NIST SP 800-61 Revision 3, 2025</a>. How incident response fits the framework.</li>
+            <li><a class="inline-link" href="https://doi.org/10.6028/NIST.CSWP.29" target="_blank" rel="noopener">NIST Cybersecurity Framework 2.0, 2024</a>. The outcomes in section 7.</li>
+            <li><a class="inline-link" href="https://doi.org/10.6028/NIST.SP.800-53r5" target="_blank" rel="noopener">NIST SP 800-53 Revision 5, Security and Privacy Controls</a>. The controls in section 7.</li>
+          </ul>
+        </div>
+      </section>
+
+      <aside class="case-next" aria-label="Back to">
+        <div><p class="section-kicker">Back to</p><h2>Red River Incident Report</h2></div>
+        <a class="button button-light" href="../red-river-report.html">Open the project <span aria-hidden="true">→</span></a>
+      </aside>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-identity">
+      <p>Carlos Gomez <span>/</span> Red River Incident Report, how it’s built</p>
+      <div class="footer-contact">
+        <a href="mailto:carlosdoescommerce@gmail.com">carlosdoescommerce@gmail.com</a>
+      </div>
+    </div>
+    <a href="#main-content">Back to top <span aria-hidden="true">↑</span></a>
+  </footer>
+</body>
+</html>

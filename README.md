@@ -9,11 +9,13 @@ Intelligence, corrections and cybersecurity projects that run in the browser. Ea
 | Project | What it does | Data |
 | --- | --- | --- |
 | [Austin Auto Theft](https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/austin-auto-theft.html) | Crime map, hot spots (Getis-Ord Gi*), and a backtest of four ways to choose where to look next | 25,136 real reports, City of Austin |
-| [Jail Records in SQL](https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/jail-records-sql.html) | Ten SQL questions, ending with an audit against 28 CFR Part 23 | Fictional |
+| [Jail Records in SQL](https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/jail-records-sql.html) | Twelve SQL questions, from data quality to an audit against 28 CFR Part 23 | Fictional |
 | [Contact Pattern Analysis](https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/contact-analysis.html) | Jail call records: permutation test, Holm correction, betweenness, exports for link chart tools | Fictional |
 | [Jail Incident Rates](https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/incident-rates.html) | Exact Poisson tests, empirical Bayes rates, control chart and power | Fictional |
 | [Dallas Ransomware Brief](https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/dallas-ransomware-brief.html) | Open source brief mapped to ATT&CK, with a STIX 2.1 bundle | 13 public sources |
 | [Competing Hypotheses](https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/competing-hypotheses.html) | A structured analysis tool, checked with Bayes' rule and Monte Carlo trials | Yours, or the example |
+| [Corrections Intelligence Workbench](https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/workbench/index.html) | Capstone. Rate sources, trace reports to their origin, test three explanations and write a checked brief | Four fictional cases, 36 records |
+| [Army Intelligence Modernization](https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/army-intelligence-modernization.html) | Open source brief on new Army analyst tools and what a sheriff's office should learn from them | 8 rated public sources |
 
 ## Security: the Red River case
 
@@ -23,15 +25,29 @@ One fictional break-in, followed through four kinds of evidence. Start with the 
 | --- | --- | --- |
 | 1 | [Sign-in Log Triage](https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/signin-triage.html) | Two alert rules, every threshold, and how early each would have warned |
 | 2 | [DNS Packet Lab](https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/dns-packet-lab.html) | Parses a raw `.pcap`, finds a DNS tunnel and rebuilds the stolen file |
-| 3 | [Detection Lab](https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/detection-lab.html) | A KQL subset with its own parser, plus seven tested rules |
-| 4 | [Endpoint Lab](https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/endpoint-lab.html) | Process trees, decoded commands, stacking and five Sigma rules |
+| 3 | [Detection Lab](https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/detection-lab.html) | A KQL subset with its own parser, plus eight rules tested against 15 changed attacks |
+| 4 | [Endpoint Lab](https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/endpoint-lab.html) | Process trees, decoded commands, stacking and six Sigma rules |
+
+The report maps each gap to NIST CSF 2.0 and SP 800-53, and `tests/report.test.js` checks its times and counts against the raw logs.
+
+## Security: this website
+
+[Website Security Review](https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/site-security-review.html): threats, findings and fixes for this site. `analysis/check_site.py` opens every page in a real browser, checks accessibility, and makes 121 attempts to run code through web addresses, saved data, opened files and text boxes.
+
+## Class projects, taken further
+
+| Project | What it does | Data |
+| --- | --- | --- |
+| [LE Intel Readiness](https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/le-intel-readiness.html) | Reads analyst job rules two ways and turns the difference into questions for HR | Three City of Austin job descriptions |
+| [Cyber Role Match](https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/role-match.html) | Compares duties with cybersecurity work roles, scored on 840 questions with known answers | NICE Framework 2.2.0, NIST |
+| [5K Knowledge Base](https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/knowledge-base-case-study.html) | Audits a 32 page site: links, sources, groups and search | My own site |
 
 ## Run it
 
 ```
 git clone https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject
 cd PersonalPortfolioProject
-node --test                      # 61 tests, nothing to install
+node --test                      # 135 tests, nothing to install
 python3 -m http.server 8000      # then open http://localhost:8000
 ```
 
@@ -46,17 +62,20 @@ python analysis/verify_contacts.py    # NetworkX
 python analysis/verify_signins.py
 python analysis/verify_dns.py         # Scapy
 python analysis/verify_sigma.py       # pySigma
+python analysis/verify_role_match.py  # scikit-learn
+python analysis/audit_knowledge_base.py  # NetworkX
 ```
 
 ## Layout
 
 - `*.html`: the pages. `notes/` holds the "How it's built" pages.
-- `js/`: `geo-stats.js`, `stats.js`, `kql.js`, `sigma.js`, `endpoint.js` and `pcap.js` are standalone and tested. The rest run the pages.
+- `workbench/`: the capstone. `career-guide/`: an earlier class project, kept up to date.
+- `js/`: `geo-stats.js`, `stats.js`, `kql.js`, `sigma.js`, `endpoint.js`, `pcap.js`, `text-match.js`, `kb-search.js` and `readiness.js` are standalone and tested. The rest run the pages.
 - `analysis/`: Python that builds the data and checks the results separately.
 - `detections/sigma/`: the Sigma rules.
 - `tests/`: automated tests, run by GitHub on every change.
 - `data/`: every dataset used on the site.
-- `files/`: PDFs.
+- `files/`: PDFs. `previews/`: link preview pictures. `fonts/`: Manrope and IBM Plex Mono (open licenses).
 - `vendor/sqljs/`: SQLite compiled for the browser (MIT license), the only outside library.
 
 Austin crime reports are public domain data from the [City of Austin Open Data Portal](https://data.austintexas.gov/d/fdj4-gpfu). All other case data is fictional. Nothing here comes from any agency's internal systems, and nothing here is an official product of any agency.

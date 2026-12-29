@@ -342,7 +342,6 @@ function drawOrder(item) {
       const n = count(a, b);
       const td = html("td", a === b ? "" : n || "·");
       td.style.setProperty("--fill", `${Math.round((n / most) * 85)}%`);
-      if (n / most > 0.55) td.className = "is-strong";
       tr.append(td);
     });
     return tr;

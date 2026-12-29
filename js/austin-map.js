@@ -131,7 +131,6 @@ function drawTimes() {
       const td = make("td", n);
       const share = (n - least) / (most - least || 1);
       td.style.setProperty("--fill", `${Math.round(share * 85)}%`);
-      if (share > 0.65) td.className = "is-strong";
       tr.append(td);
     });
     return tr;
@@ -193,7 +192,7 @@ function drawCurves() {
 }
 
 function drawGaps() {
-  const point = (n) => `${n < 0 ? "−" : "+"}${Math.abs(n * 100).toFixed(1)}`;
+  const point = (n) => { const t = Math.abs(n * 100).toFixed(1); return t === "0.0" ? t : `${n < 0 ? "−" : "+"}${t}`; };
   const years = [3, 4].map((year) => {
     const actual = column(year);
     const [base, ...others] = methods(year).map(([name, scores]) => [name, GeoStats.top(scores, pickCount())]);

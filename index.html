@@ -3,6 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- head:start -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="canonical" href="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/">
+  <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="Carlos Gomez">
+  <meta property="og:title" content="Carlos Gomez, intelligence analyst and corrections officer">
+  <meta property="og:description" content="Carlos Gomez&#x27;s portfolio in intelligence analysis and cybersecurity, with working projects in crime mapping, SQL, link analysis and incident response.">
+  <meta property="og:url" content="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/">
+  <meta property="og:image" content="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/previews/index.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Carlos Gomez, intelligence analyst and corrections officer">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <!-- head:end -->
 
   <meta
     name="description"
@@ -10,14 +27,6 @@
   >
 
   <title>Carlos Gomez | Intelligence &amp; Cybersecurity</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <link
-    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap"
-    rel="stylesheet"
-  >
 
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
@@ -27,7 +36,7 @@
   <a class="skip-link" href="#main-content">Skip to content</a>
 
   <header class="site-header">
-    <a class="wordmark" href="index.html" aria-label="Carlos Gomez home">
+    <a class="wordmark" href="index.html" aria-label="CG Carlos Gomez, home">
       <span class="wordmark-mark" aria-hidden="true">CG</span>
       <span class="wordmark-text">Carlos Gomez</span>
     </a>
@@ -198,8 +207,8 @@
           </div>
 
           <p>
-            Responsive web development, information organization, research,
-            and technical project delivery.
+            Three class projects taken further: a job rules checker, a career
+            matching tool and an audit of my own knowledge base.
           </p>
 
           <span class="path-arrow" aria-hidden="true">↗</span>
@@ -374,17 +383,17 @@
           <h2>Built to be checked</h2>
 
           <p>
-            The numbers on this site are tested by code, not only by eye. The
-            tests run again every time the site changes.
+            The numbers on this site are tested by code. The tests run again
+            every time the site changes, and so do the attacks on it.
           </p>
         </div>
       </div>
 
       <dl class="proof-row reveal">
-        <div><dt>Automated tests</dt><dd>61</dd></div>
-        <div><dt>Python checks</dt><dd>7</dd></div>
+        <div><dt>Automated tests</dt><dd>135</dd></div>
+        <div><dt>Python checks</dt><dd>9</dd></div>
         <div><dt>Real police reports mapped</dt><dd>25,136</dd></div>
-        <div><dt>Packets decoded</dt><dd>1,152</dd></div>
+        <div><dt>Attempts to break this site</dt><dd>121</dd></div>
       </dl>
 
       <a class="wide-link reveal" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject" target="_blank" rel="noopener">
@@ -416,7 +425,11 @@
           <div><dt>KQL and alert tuning</dt><dd><a class="inline-link" href="detection-lab.html">Detection Lab</a><span>Eight rules, tested against 15 changed attacks</span></dd></div>
           <div><dt>Endpoint logs and Sigma</dt><dd><a class="inline-link" href="endpoint-lab.html">Endpoint Lab</a><span>Six rules checked with pySigma</span></dd></div>
           <div><dt>Packet and DNS analysis</dt><dd><a class="inline-link" href="dns-packet-lab.html">DNS Packet Lab</a><span>Raw bytes to a rebuilt file</span></dd></div>
-          <div><dt>Incident reporting</dt><dd><a class="inline-link" href="red-river-report.html">Red River Incident Report</a><span>Cause, impact, actions and open questions</span></dd></div>
+          <div><dt>Incident reporting</dt><dd><a class="inline-link" href="red-river-report.html">Red River Incident Report</a><span>Cause, actions and NIST controls, tested against the logs</span></dd></div>
+          <div><dt>Application security</dt><dd><a class="inline-link" href="site-security-review.html">Website Security Review</a><span>Threats, injection tests and pinned dependencies</span></dd></div>
+          <div><dt>Source rating and origins</dt><dd><a class="inline-link" href="workbench/index.html">Corrections Intelligence Workbench</a><span>Three records can be one source</span></dd></div>
+          <div><dt>Technology and policy</dt><dd><a class="inline-link" href="army-intelligence-modernization.html">Army Intelligence Modernization</a><span>Eight rated sources and a buying checklist</span></dd></div>
+          <div><dt>Testing a method</dt><dd><a class="inline-link" href="role-match.html">Cyber Role Match</a><span>840 questions with known answers</span></dd></div>
           <div><dt>Corrections and Army experience</dt><dd><a class="inline-link" href="resume.html">Resume</a><span>Reports, shift briefings, English and Spanish</span></dd></div>
       </dl>
     </section>

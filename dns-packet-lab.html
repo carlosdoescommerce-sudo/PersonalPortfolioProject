@@ -3,11 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- head:start -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="canonical" href="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/dns-packet-lab.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Carlos Gomez">
+  <meta property="og:title" content="DNS Packet Lab">
+  <meta property="og:description" content="A browser tool by Carlos Gomez that decodes a raw packet capture, finds data hidden in DNS lookups and rebuilds the stolen file.">
+  <meta property="og:url" content="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/dns-packet-lab.html">
+  <meta property="og:image" content="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/previews/dns-packet-lab.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="DNS Packet Lab">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <!-- head:end -->
   <meta name="description" content="A browser tool by Carlos Gomez that decodes a raw packet capture, finds data hidden in DNS lookups and rebuilds the stolen file.">
   <title>DNS Packet Lab | Carlos Gomez</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="case-study.css">
   <link rel="stylesheet" href="intel-projects.css">
@@ -20,7 +34,7 @@
   <a class="skip-link" href="#main-content">Skip to content</a>
 
   <header class="site-header">
-    <a class="wordmark" href="index.html" aria-label="Carlos Gomez home">
+    <a class="wordmark" href="index.html" aria-label="CG Carlos Gomez, home">
       <span class="wordmark-mark" aria-hidden="true">CG</span>
       <span class="wordmark-text">Carlos Gomez</span>
     </a>
@@ -80,8 +94,8 @@
         <div class="control-bar" role="group" aria-label="Capture and detection settings">
           <label class="file-button">Open a capture<input type="file" id="file" accept=".pcap,.cap"></label>
           <button type="button" class="filter-chip" id="lab-file">Reload the lab file</button>
-          <label class="range" for="label-limit"><span>Label length at least</span><input type="range" id="label-limit" min="10" max="60" value="40"><output id="label-value" for="label-limit">40</output></label>
-          <label class="range" for="unique-limit"><span>Different names at least</span><input type="range" id="unique-limit" min="5" max="130" value="40"><output id="unique-value" for="unique-limit">40</output></label>
+          <div class="range"><label for="label-limit">Label length at least</label><input type="range" id="label-limit" min="10" max="60" value="40"><output id="label-value" for="label-limit">40</output></div>
+          <div class="range"><label for="unique-limit">Different names at least</label><input type="range" id="unique-limit" min="5" max="130" value="40"><output id="unique-value" for="unique-limit">40</output></div>
           <label class="check"><input type="checkbox" id="txt-limit" checked> Mostly TXT records</label>
         </div>
         <p class="run-status" id="load-status" role="status"></p>
