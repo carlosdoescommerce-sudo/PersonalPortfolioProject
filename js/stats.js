@@ -41,6 +41,26 @@
     return Math.min(1, total);
   }
 
+  const poisson = (k, mean) => (mean === 0 ? Number(k === 0) : Math.exp(k * Math.log(mean) - mean - logGamma(k + 1)));
+
+  // Power: if unit A's rate really were this many times unit B's, how often would the
+  // exact test notice? Adds up the chance of every pair of counts that gives a small p-value.
+  function ratePower(baseRate, times, exposureA, exposureB, alpha) {
+    const meanA = baseRate * times * exposureA;
+    const meanB = baseRate * exposureB;
+    const reach = (m) => Math.ceil(m + 6 * Math.sqrt(m) + 6);
+    let power = 0;
+    for (let a = 0; a <= reach(meanA); a += 1) {
+      const chanceA = poisson(a, meanA);
+      if (chanceA < 1e-9) continue;
+      for (let b = 0; b <= reach(meanB); b += 1) {
+        const chance = chanceA * poisson(b, meanB);
+        if (chance > 1e-10 && poissonRateTest(a, exposureA, b, exposureB) < alpha) power += chance;
+      }
+    }
+    return power;
+  }
+
   // Holm's step-down correction for testing several things at once.
   function holm(pValues) {
     const order = pValues.map((p, i) => [p, i]).sort((a, b) => a[0] - b[0]);
@@ -103,6 +123,6 @@
     return score;
   }
 
-  const api = { seeded, logGamma, binomialUpper, poissonRateTest, holm, countRange, shrinkRates, betweenness };
+  const api = { seeded, logGamma, binomialUpper, poissonRateTest, ratePower, holm, countRange, shrinkRates, betweenness };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.Stats = api;
 })(typeof self !== "undefined" ? self : this);

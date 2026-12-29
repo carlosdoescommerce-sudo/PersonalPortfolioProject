@@ -102,6 +102,53 @@ function drawTimes(data) {
   }));
 }
 
+// Weekly events for the whole jail, with the limits ordinary luck would stay inside.
+function drawWeeks() {
+  const start = Date.parse("2026-07-06T00:00:00Z");
+  const weeks = Array(12).fill(0);
+  events.forEach((e) => { weeks[Math.floor((Date.parse(`${e.time.slice(0, 10)}T00:00:00Z`) - start) / 604800000)] += 1; });
+  const mean = weeks.reduce((a, b) => a + b, 0) / 12;
+  const upper = mean + 3 * Math.sqrt(mean);
+  const box = byId("week-chart");
+  const width = Math.max(300, box.clientWidth);
+  const height = 220;
+  const m = { top: 24, right: 12, bottom: 30, left: 34 };
+  const x = (i) => m.left + ((i + 0.5) / 12) * (width - m.left - m.right);
+  const y = (v) => height - m.bottom - (v / 18) * (height - m.top - m.bottom);
+  const chart = svgNode("svg", { viewBox: `0 0 ${width} ${height}`, width, height, role: "img", "aria-label": `Events each week: ${weeks.join(", ")}. The upper limit is ${upper.toFixed(1)}.` });
+  [0, 6, 12, 18].forEach((v) => {
+    chart.append(svgNode("line", { x1: m.left, x2: width - m.right, y1: y(v), y2: y(v), class: "grid" }));
+    chart.append(svgNode("text", { x: m.left - 8, y: y(v) + 4, "text-anchor": "end", class: "chart-axis" }, v));
+  });
+  chart.append(svgNode("line", { x1: m.left, x2: width - m.right, y1: y(upper), y2: y(upper), class: "average-line" }));
+  chart.append(svgNode("text", { x: width - m.right, y: y(upper) - 7, "text-anchor": "end", class: "chart-label" }, `Upper limit ${upper.toFixed(1)}`));
+  chart.append(svgNode("line", { x1: m.left, x2: width - m.right, y1: y(mean), y2: y(mean), class: "mean-line" }));
+  chart.append(svgNode("path", { d: weeks.map((n, i) => `${i ? "L" : "M"}${x(i)} ${y(n)}`).join(""), class: "week-line" }));
+  weeks.forEach((n, i) => {
+    const dot = svgNode("circle", { cx: x(i), cy: y(n), r: 5.5, class: n > upper ? "rate-dot top" : "rate-dot" });
+    addTip(dot, [`Week ${i + 1}`, `${n} events`, `Average ${mean.toFixed(1)}`]);
+    chart.append(dot);
+    chart.append(svgNode("text", { x: x(i), y: height - 10, "text-anchor": "middle", class: "chart-axis" }, i + 1));
+  });
+  box.replaceChildren(chart);
+}
+
+// Could this much data have found a real problem in each unit?
+function drawPower() {
+  const base = unitNames.map((u) => (UNIT_POPULATION[u] * DAYS) / 1000);
+  const total = base.reduce((a, b) => a + b, 0);
+  const rate = events.length / total;
+  byId("power-rows").replaceChildren(...unitNames.map((unit, i) => {
+    const tr = make("tr");
+    const th = make("th", `Unit ${unit}`); th.scope = "row";
+    tr.append(th, ...[1.5, 2, 3].map((times) => {
+      const power = Stats.ratePower(rate, times, base[i], total - base[i], 0.05 / unitNames.length);
+      return make("td", `${Math.round(power * 100)}%`, power >= 0.8 ? "is-hit" : "");
+    }));
+    return tr;
+  }));
+}
+
 const ANSWERS = {
   reports: "Unit C looks like the problem, with 46 of 117 reports. This is the count most people would bring to the meeting.",
   events: "Counting each event once drops Unit C from 46 to 28. Its officers often write more than one report on the same event.",
@@ -137,5 +184,7 @@ function draw() {
 
 document.querySelectorAll("[data-mode]").forEach((b) => b.addEventListener("click", () => { view.mode = b.dataset.mode; draw(); }));
 byId("type").addEventListener("change", (e) => { view.type = e.target.value; draw(); });
-onWidthChange(draw);
+onWidthChange(() => { draw(); drawWeeks(); });
 draw();
+drawWeeks();
+drawPower();

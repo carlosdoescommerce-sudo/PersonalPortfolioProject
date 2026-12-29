@@ -85,6 +85,42 @@ function drawRobust() {
   }));
 }
 
+// Second method: Bayes' rule. Each mark becomes the chance of seeing that evidence if the
+// explanation were true. Better sources move the chance further from an even 50%.
+const PULL = { 3: 0.4, 2: 0.25, 1: 0.1 };
+const LEAN = { C: 1, N: 0, I: -1 };
+const chanceOf = (mark, trust) => 0.5 + LEAN[mark] * PULL[trust];
+function probabilities(evidence = board.evidence) {
+  const logs = board.hypotheses.map((_, h) => evidence.reduce((sum, e) => sum + Math.log(chanceOf(e.marks[h], e.trust)), 0));
+  const top = Math.max(...logs);
+  const raw = logs.map((v) => Math.exp(v - top));
+  const total = raw.reduce((a, b) => a + b, 0);
+  return raw.map((v) => v / total);
+}
+// The likelihood words in Intelligence Community Directive 203.
+function inWords(p) {
+  return [[0.05, "almost no chance"], [0.2, "very unlikely"], [0.45, "unlikely"], [0.55, "roughly even chance"], [0.8, "likely"], [0.95, "very likely"]].find(([limit]) => p < limit)?.[1] || "almost certain";
+}
+function drawBayes() {
+  const shares = probabilities();
+  byId("bayes-rows").replaceChildren(...shares.map((p, h) => [p, h]).sort((a, b) => b[0] - a[0]).map(([p, h]) => {
+    const tr = make("tr");
+    const th = make("th", nameOf(h)); th.scope = "row";
+    tr.append(th, make("td", p < 0.01 ? "under 1%" : `${Math.round(p * 100)}%`), make("td", inWords(p)));
+    return tr;
+  }));
+  const strength = board.evidence.map((e, i) => {
+    const chances = e.marks.map((m) => chanceOf(m, e.trust));
+    return [Math.max(...chances) / Math.min(...chances), i];
+  }).sort((a, b) => b[0] - a[0]);
+  byId("weight-rows").replaceChildren(...strength.map(([ratio, i]) => {
+    const tr = make("tr");
+    const th = make("th", board.evidence[i].text || `Evidence ${i + 1}`); th.scope = "row";
+    tr.append(th, make("td", ratio === 1 ? "None" : `${ratio.toFixed(1)} to 1`));
+    return tr;
+  }));
+}
+
 function choose(options, value, label, onChange) {
   const select = make("select");
   select.setAttribute("aria-label", label);
@@ -169,6 +205,7 @@ function drawResult() {
     ? `${same.length} ${same.length === 1 ? "item is" : "items are"} marked the same for every explanation, so ${same.length === 1 ? "it does" : "they do"} not help you choose.`
     : "Every item helps separate at least two explanations.";
   drawRobust();
+  drawBayes();
 }
 
 function drawAll() { drawBoard(); drawResult(); }

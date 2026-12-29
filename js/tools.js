@@ -28,7 +28,8 @@ const chartTip = byId("chart-tip");
 function hideChartTip() { if (chartTip) chartTip.hidden = true; }
 function addTip(node, lines) {
   const show = (event) => {
-    chartTip.replaceChildren(...lines.map((line, i) => make(i ? "span" : "strong", line)));
+    const text = typeof lines === "function" ? lines() : lines;
+    chartTip.replaceChildren(...text.map((line, i) => make(i ? "span" : "strong", line)));
     chartTip.hidden = false;
     const box = chartTip.getBoundingClientRect();
     chartTip.style.left = `${Math.max(8, Math.min(event.clientX + 14, window.innerWidth - box.width - 8))}px`;

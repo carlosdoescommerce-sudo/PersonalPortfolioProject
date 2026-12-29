@@ -106,6 +106,15 @@
             </div>
             <div><ol class="rank-list" id="robust"></ol></div>
           </section>
+          <section class="tool-panel" aria-labelledby="bayes-title">
+            <h3 id="bayes-title">Check it with a second method</h3>
+            <p class="panel-note">The board above counts only evidence that conflicts. Bayes’ rule uses all of it. Every explanation starts equal, and each mark moves the odds. The wording follows the likelihood scale in Intelligence Community Directive 203.</p>
+            <div class="rule-pair">
+              <div><div class="table-scroll" tabindex="0" role="region" aria-label="Probabilities, scrollable table"><table class="data-table text-table"><thead><tr><th scope="col">Explanation</th><th scope="col">Chance</th><th scope="col">In words</th></tr></thead><tbody id="bayes-rows"></tbody></table></div></div>
+              <div><div class="table-scroll" tabindex="0" role="region" aria-label="Weight of each item, scrollable table"><table class="data-table text-table"><thead><tr><th scope="col">Evidence, strongest first</th><th scope="col">Most it can move the odds</th></tr></thead><tbody id="weight-rows"></tbody></table></div></div>
+            </div>
+            <p class="panel-note">Read these as a rough check, not a measurement. The method treats every item as independent, and it can only choose among the explanations on the board.</p>
+          </section>
         </div>
         <noscript><p class="noscript-note">The workspace needs JavaScript.</p></noscript>
       </section>
@@ -122,7 +131,7 @@
             <li>Officers were told only 15 minutes before the search, but the flushing started 20 minutes before. That conflicts with the idea that staff were overheard.</li>
             <li>Take that timing away and the answer flips to “staff were overheard.” So the first job is to confirm when the message went out and who saw it.</li>
           </ul>
-          <p>The answer is steadier than it sounds. If one mark in ten is wrong, this explanation still wins about 90% of 4,000 trials. If three in ten are wrong, it wins about 75%.</p>
+          <p>The answer is steadier than it sounds. If one mark in ten is wrong, this explanation still wins about 90% of 4,000 trials. If three in ten are wrong, it wins about 75%.</p><p>Bayes’ rule, a separate method, agrees. It gives this explanation about 93%, or “very likely.” Its closest rival gets 6%. That number leans on the trust levels, which are a judgment, so the confidence stays where it is.</p>
           <p>The useful result here is the next step. It also points to a fix that costs nothing: stop parking the carts in view, and stop searching on the same weekday.</p>
         </div>
       </section>

@@ -93,6 +93,16 @@
   return wins.map((w) =&gt; w / RUNS);
 }</code></pre>
           <p class="code-from">From <a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/hypotheses.js" target="_blank" rel="noopener">js/hypotheses.js</a></p>
+          <h3 class="brief-heading">A second opinion from Bayes’ rule</h3>
+          <p>Each mark becomes a probability, and the logs are added so that long lists of evidence do not shrink to zero.</p>
+          <pre class="code-block" tabindex="0"><code>function probabilities(evidence = board.evidence) {
+  const logs = board.hypotheses.map((_, h) =&gt; evidence.reduce((sum, e) =&gt; sum + Math.log(chanceOf(e.marks[h], e.trust)), 0));
+  const top = Math.max(...logs);
+  const raw = logs.map((v) =&gt; Math.exp(v - top));
+  const total = raw.reduce((a, b) =&gt; a + b, 0);
+  return raw.map((v) =&gt; v / total);
+}</code></pre>
+          <p class="code-from">From <a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/hypotheses.js" target="_blank" rel="noopener">js/hypotheses.js</a></p>
         </div>
       </section>
 

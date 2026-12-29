@@ -36,6 +36,9 @@ test("in works with a list and with a query", () => {
   assert.equal(rows("Nums | where g in (\"b\", \"c\")").length, 1);
   assert.equal(rows("Nums | where g !in (Names | project g)").length, 1);
 });
+test("a verbatim string keeps its backslashes", () => {
+  assert.equal(rows("Nums | extend s = \"a.b\" | where s matches regex @\"^a\\.b$\" | take 1").length, 1);
+});
 test("errors say what and where", () => {
   assert.throws(() => rows("Nums | where missing == 1"), /no column named "missing"/);
   assert.throws(() => rows("Nope | take 1"), /no table named "Nope"/);

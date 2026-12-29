@@ -1,0 +1,23 @@
+title: PowerShell Looks Up An Outside Domain
+id: 5f29775a-ecd3-584b-af52-570f7a409f93
+status: experimental
+description: PowerShell asked DNS for a name outside the company. The packet capture shows the lookups. This rule shows which program made them.
+author: Carlos Gomez
+date: 2026-12-29
+tags:
+    - attack.command-and-control
+    - attack.t1071.004
+logsource:
+    category: dns_query
+    product: windows
+detection:
+    selection:
+        Image|endswith:
+            - '\powershell.exe'
+            - '\pwsh.exe'
+    filter_company:
+        QueryName|endswith: '.redriver.example'
+    condition: selection and not filter_company
+falsepositives:
+    - Scripts that download modules or updates
+level: medium

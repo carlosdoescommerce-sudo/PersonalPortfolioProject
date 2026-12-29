@@ -1,0 +1,19 @@
+title: Shortcut File Disguised As A Document
+id: 7df991fd-bf34-5f85-abd1-fd8c133f6557
+status: experimental
+description: A shortcut was saved with a document extension in front of .lnk. Windows hides the real ending, so it looks like a PDF.
+author: Carlos Gomez
+date: 2026-12-29
+tags:
+    - attack.defense-evasion
+    - attack.t1036.007
+logsource:
+    category: file_event
+    product: windows
+detection:
+    selection:
+        TargetFilename|re: '(?i)\.(pdf|docx|xlsx|pptx|txt)\.lnk$'
+    condition: selection
+falsepositives:
+    - None known. Windows does not name its own shortcuts this way in synced folders
+level: high

@@ -78,6 +78,15 @@
           <pre class="code-block" tabindex="0"><code>const build = (key, find, levels, id) =&gt; {
   const results = levels.map((n) =&gt; { rules[key] = n; const alerts = find(); return { n, alerts: alerts.length, hit: alerts.some((a) =&gt; a.id === "source:203.0.113.44") }; });</code></pre>
           <p class="code-from">From <a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/signin-triage.js" target="_blank" rel="noopener">js/signin-triage.js</a></p>
+          <h3 class="brief-heading">Measuring the warning time</h3>
+          <p>Finding an attack matters less if the alert comes too late. This records the moment each new account is tried, then compares it with the moment the password worked.</p>
+          <pre class="code-block" tabindex="0"><code>  const accounts = [];
+  const firstAlert = {};
+  attacker.filter((s) =&gt; s.result === "Wrong password").forEach((s) =&gt; {
+    if (!accounts.includes(s.account)) accounts.push(s.account);
+    if (!firstAlert[accounts.length]) firstAlert[accounts.length] = s.time;
+  });</code></pre>
+          <p class="code-from">From <a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/signin-triage.js" target="_blank" rel="noopener">js/signin-triage.js</a></p>
         </div>
       </section>
 

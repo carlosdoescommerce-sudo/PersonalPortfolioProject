@@ -1,0 +1,22 @@
+entity_id,entity_type,label,detail
+NR-2601,Person,Dale Pruitt,Unit A
+NR-2604,Person,Marcus Ellery,Unit A
+NR-2609,Person,Owen Tadlock,Unit B
+NR-2612,Person,Reid Calloway,Unit B
+NR-2618,Person,Grant Hollis,Unit B
+NR-2623,Person,Joel Varga,Unit C
+NR-2627,Person,Theo Lindqvist,Unit C
+NR-2631,Person,Wes Norling,Unit C
+555-0101,Phone,555-0101,Family or friend
+555-0102,Phone,555-0102,Family or friend
+555-0104,Phone,555-0104,Family or friend
+555-0105,Phone,555-0105,Family or friend
+555-0106,Phone,555-0106,Family or friend
+555-0108,Phone,555-0108,Family or friend
+555-0112,Phone,555-0112,Family or friend
+555-0115,Phone,555-0115,Family or friend
+555-0118,Phone,555-0118,Family or friend
+555-0125,Phone,555-0125,Bail bond company
+555-0142,Phone,555-0142,No registered owner
+555-0163,Phone,555-0163,"Family, listed by two cousins"
+555-0188,Phone,555-0188,Voicemail box

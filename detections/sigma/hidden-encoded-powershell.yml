@@ -1,0 +1,32 @@
+title: Hidden Encoded PowerShell Started From The Desktop
+id: 83bf5cae-3bee-56e6-a569-3bb04618b263
+status: experimental
+description: A user double-clicked something that started PowerShell with no window and an encoded command. Shortcut files made to look like documents work this way.
+author: Carlos Gomez
+date: 2026-12-29
+tags:
+    - attack.execution
+    - attack.t1059.001
+    - attack.t1204.002
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_parent:
+        ParentImage|endswith: '\explorer.exe'
+    selection_shell:
+        Image|endswith:
+            - '\powershell.exe'
+            - '\pwsh.exe'
+    selection_hidden:
+        CommandLine|contains:
+            - '-WindowStyle Hidden'
+            - '-w hidden'
+    selection_encoded:
+        CommandLine|contains:
+            - '-EncodedCommand'
+            - '-enc '
+    condition: all of selection_*
+falsepositives:
+    - Administrators who start hidden scripts from desktop shortcuts
+level: high

@@ -57,6 +57,16 @@ OfficeActivity
 | project UserId, ClientIP, Files, FirstSeen, LastSeen`
     },
     {
+      id: "shortcut", name: "Shortcut uploaded to shared files", technique: "T1080", tactic: "Lateral movement",
+      why: "People share documents, not shortcuts. A .lnk with a document name in front of it is meant to be mistaken for one.",
+      expect: ["n.grady@redriver.example"], key: "UserId",
+      query: `OfficeActivity
+| where Operation == "FileUploaded"
+| where OfficeObjectId endswith ".lnk"
+| extend Disguised = OfficeObjectId matches regex @"\\.(pdf|docx|xlsx)\\.lnk$"
+| project TimeGenerated, UserId, ClientIP, OfficeObjectId, Disguised`
+    },
+    {
       id: "tunnel", name: "Data leaving through DNS", technique: "T1071.004", tactic: "Command and control",
       why: "Long, never repeated names asked as TXT records. The antivirus lookups are also long and unique, but they are A records.",
       expect: ["n.grady@redriver.example"], key: "Owner",

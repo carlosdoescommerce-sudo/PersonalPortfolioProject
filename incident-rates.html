@@ -109,6 +109,18 @@
             <div class="table-scroll" tabindex="0" role="region" aria-label="Incidents by unit and time, scrollable table"><table class="data-table heat-table"><thead id="time-head"></thead><tbody id="time-rows"></tbody></table></div>
           </section>
         </div>
+        <div class="workspace-grid">
+          <section class="tool-panel" aria-labelledby="week-title">
+            <h3 id="week-title">Is the whole jail getting worse?</h3>
+            <p class="panel-note">Events each week. Points under the dashed limit are what ordinary luck looks like. Week 8 is the highest, and it is well inside.</p>
+            <div class="chart" id="week-chart"></div>
+          </section>
+          <section class="tool-panel" aria-labelledby="power-title">
+            <h3 id="power-title">What could 12 weeks miss?</h3>
+            <p class="panel-note">If a unit’s true rate were this many times the others’, how often would this test catch it? Dark cells reach 80%, the usual goal.</p>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Power by unit, scrollable table"><table class="data-table sweep"><thead><tr><th scope="col">Unit</th><th scope="col">1.5 times</th><th scope="col">2 times</th><th scope="col">3 times</th></tr></thead><tbody id="power-rows"></tbody></table></div>
+          </section>
+        </div>
         <noscript><p class="noscript-note">The workspace needs JavaScript.</p></noscript>
       </section>
 
@@ -145,9 +157,12 @@
           <p><strong>Likely range.</strong> A 95% range for a count, using Byar’s approximation. It answers this question: if nothing about the unit changed, how much could the number move by luck?</p>
           <p><strong>Exact test.</strong> If Unit E were ordinary, each of the 91 events would land there with chance 34 ÷ 360. The test adds up the odds of a split at least as unlikely as the real one. Six units means six chances to be fooled, so the p-values go through Holm’s correction.</p>
           <p><strong>Steadied rate.</strong> An empirical Bayes estimate. It measures how much units really differ, then moves each rate toward the average. Units with little data move the most.</p>
+          <p><strong>Weekly limit.</strong> A control chart, as used in quality control. The limit sits three standard deviations above the average week. Crossing it would mean something changed, not just a bad week.</p>
+          <p><strong>Power.</strong> The chance that the exact test, with its correction, would notice a real difference of a given size.</p>
           <h3 class="brief-heading">Limits</h3>
           <ul class="brief-list">
             <li>Reports show what officers saw and wrote down. A unit with better cameras can look worse.</li>
+            <li>“No clear difference” does not mean no difference. If Unit F’s true rate were double the others’, 12 weeks of data would miss it about 7 times in 10.</li>
             <li>A rate says where to look. It does not say why, and it says nothing about any one person.</li>
             <li>The data is invented and the pattern was built in, so this shows the method and not a real jail.</li>
           </ul>

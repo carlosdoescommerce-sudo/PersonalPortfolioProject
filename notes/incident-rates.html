@@ -91,6 +91,24 @@
   return { overall, between, alpha, beta, rates: counts.map((c, i) =&gt; (c + alpha) / (exposures[i] + beta)) };
 }</code></pre>
           <p class="code-from">From <a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/stats.js" target="_blank" rel="noopener">js/stats.js</a></p>
+          <h3 class="brief-heading">What the test could miss</h3>
+          <p>A test that finds nothing is only reassuring if it could have found something. This adds up the chance of every pair of counts that would have raised an alarm.</p>
+          <pre class="code-block" tabindex="0"><code>  function ratePower(baseRate, times, exposureA, exposureB, alpha) {
+    const meanA = baseRate * times * exposureA;
+    const meanB = baseRate * exposureB;
+    const reach = (m) =&gt; Math.ceil(m + 6 * Math.sqrt(m) + 6);
+    let power = 0;
+    for (let a = 0; a &lt;= reach(meanA); a += 1) {
+      const chanceA = poisson(a, meanA);
+      if (chanceA &lt; 1e-9) continue;
+      for (let b = 0; b &lt;= reach(meanB); b += 1) {
+        const chance = chanceA * poisson(b, meanB);
+        if (chance &gt; 1e-10 &amp;&amp; poissonRateTest(a, exposureA, b, exposureB) &lt; alpha) power += chance;
+      }
+    }
+    return power;
+  }</code></pre>
+          <p class="code-from">From <a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/stats.js" target="_blank" rel="noopener">js/stats.js</a></p>
         </div>
       </section>
 

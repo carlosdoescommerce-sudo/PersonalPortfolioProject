@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="A detection engineering project by Carlos Gomez with a working KQL query engine, six tested rules and one connected attack.">
+  <meta name="description" content="A detection engineering project by Carlos Gomez with a working KQL query engine, seven tested rules and one connected attack.">
   <title>Detection Lab | Carlos Gomez</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -47,13 +47,13 @@
         <p class="eyebrow">Security project · Fictional logs, working query engine</p>
         <div class="case-hero-grid"><div>
           <h1>Detection Lab</h1>
-          <p class="case-intro">Write and run KQL, the query language security teams use in Microsoft Sentinel, against four log tables. Six detection rules follow one break-in from the first guess to the stolen file.</p>
+          <p class="case-intro">Write and run KQL, the query language security teams use in Microsoft Sentinel, against four log tables. Seven detection rules follow one break-in from the first guess to the stolen file.</p>
         </div></div>
         <dl class="case-meta">
           <div><dt>Project type</dt><dd>Detection engineering</dd></div>
           <div><dt>Language</dt><dd>KQL subset</dd></div>
           <div><dt>Engine</dt><dd>Runs in your browser</dd></div>
-          <div><dt>Rules passing</dt><dd><span id="stat-pass">6 of 6</span></dd></div>
+          <div><dt>Rules passing</dt><dd><span id="stat-pass">7 of 7</span></dd></div>
         </dl>
         <div class="case-actions">
           <a class="button button-primary" href="#workspace">Open the lab <span aria-hidden="true">↓</span></a>
@@ -81,7 +81,7 @@
 
         <dl class="stat-row three">
           <div><dt>Log rows</dt><dd id="stat-rows">–</dd></div>
-          <div><dt>Rules</dt><dd id="stat-rules">6</dd></div>
+          <div><dt>Rules</dt><dd id="stat-rules">7</dd></div>
           <div><dt>Tables</dt><dd>4</dd></div>
         </dl>
         <div class="workspace-stack">
@@ -118,7 +118,8 @@
             <li><p class="when">Thu 23:22</p><div><h3>It works on n.grady</h3><p>The account has no MFA, so the password is enough.</p></div></li>
             <li><p class="when">Thu 23:27</p><div><h3>Mail starts forwarding</h3><p>A new inbox rule sends mail to an outside address and deletes the original.</p></div></li>
             <li><p class="when">Thu 23:38</p><div><h3>31 files downloaded</h3><p>The same address pulls contracts and customers.csv in about nine minutes.</p></div></li>
-            <li><p class="when">Fri 10:12</p><div><h3>Data leaves through DNS</h3><p>n.grady’s own PC starts sending the customer list out in DNS lookups. How the attacker reached that PC is still unknown.</p></div></li>
+            <li><p class="when">Thu 23:51</p><div><h3>A shortcut is planted</h3><p>The same address uploads a shortcut dressed as a price list to a shared folder.</p></div></li>
+            <li><p class="when">Fri 10:12</p><div><h3>Data leaves through DNS</h3><p>n.grady’s own PC starts sending the customer list out in DNS lookups. Part 4, the <a class="inline-link" href="endpoint-lab.html">Endpoint Lab</a>, shows how the shortcut got the attacker onto it.</p></div></li>
           </ol>
           <p>Resetting the password on Friday would not have ended this. The forwarding rule and whatever is on the PC would both still be there.</p>
         </div>
@@ -143,16 +144,16 @@
           <h2 id="limits-title">What this is and is not</h2>
           <ul class="brief-list">
             <li>The engine runs a subset of KQL. It is not Microsoft Sentinel, and the Assets table was made up for this lab. The other table and column names follow Microsoft’s, so the queries should need little change.</li>
-            <li>Six rules passing on data built to test them is a start. Real logs are messier, and every threshold would need tuning again.</li>
+            <li>Seven rules passing on data built to test them is a start. Real logs are messier, and every threshold would need tuning again.</li>
             <li>In Sentinel, dcount() is an estimate on large data. Here it is exact.</li>
           </ul>
           <div class="case-actions"><a class="text-link" href="notes/detection-lab.html">How it’s built <span aria-hidden="true">→</span></a></div>
         </div>
       </section>
 
-      <aside class="case-next" aria-label="Next project">
-        <div><p class="section-kicker">Next project</p><h2>Contact Pattern Analysis</h2></div>
-        <a class="button button-light" href="contact-analysis.html">Open the project <span aria-hidden="true">→</span></a>
+      <aside class="case-next" aria-label="Red River case, part 4">
+        <div><p class="section-kicker">Red River case, part 4</p><h2>Endpoint Lab</h2></div>
+        <a class="button button-light" href="endpoint-lab.html">Open part 4 <span aria-hidden="true">→</span></a>
       </aside>
     </article>
     <div class="chart-tip" id="chart-tip" role="status" hidden></div>

@@ -1,0 +1,27 @@
+title: Scheduled Task Runs A Script From A User Folder
+id: 703f0e40-178c-518d-9726-1d5ff77958d5
+status: experimental
+description: A new scheduled task points at a script under AppData. Programs rarely install tasks there, and any user can write to it.
+author: Carlos Gomez
+date: 2026-12-29
+tags:
+    - attack.persistence
+    - attack.t1053.005
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection_tool:
+        Image|endswith: '\schtasks.exe'
+        CommandLine|contains|all:
+            - '/Create'
+            - '\AppData\'
+    selection_script:
+        CommandLine|contains:
+            - '.ps1'
+            - '.vbs'
+            - '.js'
+    condition: selection_tool and selection_script
+falsepositives:
+    - Software that installs for one user and updates itself with a script
+level: high

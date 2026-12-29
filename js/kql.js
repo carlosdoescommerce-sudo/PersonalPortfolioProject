@@ -15,7 +15,10 @@
       const rest = text.slice(i);
       let m;
       if ((m = /^\s+/.exec(rest)) || (m = /^\/\/[^\n]*/.exec(rest))) { i += m[0].length; continue; }
-      if ((m = /^"((?:[^"\\\n]|\\.)*)"/.exec(rest)) || (m = /^'((?:[^'\\\n]|\\.)*)'/.exec(rest))) {
+      // @"..." keeps backslashes as they are, which is handy for patterns.
+      if ((m = /^@"([^"\n]*)"/.exec(rest)) || (m = /^@'([^'\n]*)'/.exec(rest))) {
+        tokens.push({ kind: "string", value: m[1], at: i });
+      } else if ((m = /^"((?:[^"\\\n]|\\.)*)"/.exec(rest)) || (m = /^'((?:[^'\\\n]|\\.)*)'/.exec(rest))) {
         tokens.push({ kind: "string", value: m[1].replace(/\\(.)/g, (_, c) => ({ n: "\n", t: "\t" }[c] || c)), at: i });
       } else if ((m = /^datetime\(\s*["']?([^)"']*?)["']?\s*\)/.exec(rest))) {
         const raw = m[1].trim();

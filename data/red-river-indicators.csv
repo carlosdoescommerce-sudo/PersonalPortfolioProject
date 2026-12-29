@@ -1,0 +1,8 @@
+type,value,first_seen_utc,confidence,note
+ipv4,203.0.113.44,2026-10-15 23:06:01,high,Password spray and all cloud access
+domain,sync-cdn.example,2026-10-16 10:12:00,high,DNS tunnel
+email,archive@mailbox.example,2026-10-15 23:27:40,high,Receives forwarded mail
+file_name,Price list Q4.pdf.lnk,2026-10-15 23:51:06,high,Disguised shortcut
+file_path,%APPDATA%\RedRiver\sync.ps1,2026-10-16 09:52:21,high,Script run by the task
+sha256,0216239afa58c6aea30af2ab800550dd129dd2ee8ae11e6a6b5b424d10c7850a,2026-10-16 09:52:21,high,sync.ps1
+scheduled_task,RedRiver Sync,2026-10-16 09:52:24,high,Runs every 30 minutes

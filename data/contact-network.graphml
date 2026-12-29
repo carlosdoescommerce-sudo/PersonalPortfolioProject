@@ -1,0 +1,200 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd"><key id="d4" for="edge" attr.name="minutes" attr.type="long"/>
+<key id="d3" for="edge" attr.name="weight" attr.type="long"/>
+<key id="d2" for="node" attr.name="detail" attr.type="string"/>
+<key id="d1" for="node" attr.name="kind" attr.type="string"/>
+<key id="d0" for="node" attr.name="label" attr.type="string"/>
+<graph edgedefault="undirected"><node id="NR-2601">
+  <data key="d0">Dale Pruitt</data>
+  <data key="d1">Person</data>
+  <data key="d2">Unit A</data>
+</node>
+<node id="NR-2604">
+  <data key="d0">Marcus Ellery</data>
+  <data key="d1">Person</data>
+  <data key="d2">Unit A</data>
+</node>
+<node id="NR-2609">
+  <data key="d0">Owen Tadlock</data>
+  <data key="d1">Person</data>
+  <data key="d2">Unit B</data>
+</node>
+<node id="NR-2612">
+  <data key="d0">Reid Calloway</data>
+  <data key="d1">Person</data>
+  <data key="d2">Unit B</data>
+</node>
+<node id="NR-2618">
+  <data key="d0">Grant Hollis</data>
+  <data key="d1">Person</data>
+  <data key="d2">Unit B</data>
+</node>
+<node id="NR-2623">
+  <data key="d0">Joel Varga</data>
+  <data key="d1">Person</data>
+  <data key="d2">Unit C</data>
+</node>
+<node id="NR-2627">
+  <data key="d0">Theo Lindqvist</data>
+  <data key="d1">Person</data>
+  <data key="d2">Unit C</data>
+</node>
+<node id="NR-2631">
+  <data key="d0">Wes Norling</data>
+  <data key="d1">Person</data>
+  <data key="d2">Unit C</data>
+</node>
+<node id="555-0101">
+  <data key="d0">555-0101</data>
+  <data key="d1">Phone</data>
+  <data key="d2">Family or friend</data>
+</node>
+<node id="555-0102">
+  <data key="d0">555-0102</data>
+  <data key="d1">Phone</data>
+  <data key="d2">Family or friend</data>
+</node>
+<node id="555-0104">
+  <data key="d0">555-0104</data>
+  <data key="d1">Phone</data>
+  <data key="d2">Family or friend</data>
+</node>
+<node id="555-0105">
+  <data key="d0">555-0105</data>
+  <data key="d1">Phone</data>
+  <data key="d2">Family or friend</data>
+</node>
+<node id="555-0106">
+  <data key="d0">555-0106</data>
+  <data key="d1">Phone</data>
+  <data key="d2">Family or friend</data>
+</node>
+<node id="555-0108">
+  <data key="d0">555-0108</data>
+  <data key="d1">Phone</data>
+  <data key="d2">Family or friend</data>
+</node>
+<node id="555-0112">
+  <data key="d0">555-0112</data>
+  <data key="d1">Phone</data>
+  <data key="d2">Family or friend</data>
+</node>
+<node id="555-0115">
+  <data key="d0">555-0115</data>
+  <data key="d1">Phone</data>
+  <data key="d2">Family or friend</data>
+</node>
+<node id="555-0118">
+  <data key="d0">555-0118</data>
+  <data key="d1">Phone</data>
+  <data key="d2">Family or friend</data>
+</node>
+<node id="555-0125">
+  <data key="d0">555-0125</data>
+  <data key="d1">Phone</data>
+  <data key="d2">Bail bond company</data>
+</node>
+<node id="555-0142">
+  <data key="d0">555-0142</data>
+  <data key="d1">Phone</data>
+  <data key="d2">No registered owner</data>
+</node>
+<node id="555-0163">
+  <data key="d0">555-0163</data>
+  <data key="d1">Phone</data>
+  <data key="d2">Family, listed by two cousins</data>
+</node>
+<node id="555-0188">
+  <data key="d0">555-0188</data>
+  <data key="d1">Phone</data>
+  <data key="d2">Voicemail box</data>
+</node>
+<edge source="NR-2601" target="555-0101">
+  <data key="d3">32</data>
+  <data key="d4">300</data>
+</edge>
+<edge source="NR-2601" target="555-0125">
+  <data key="d3">10</data>
+  <data key="d4">36</data>
+</edge>
+<edge source="NR-2604" target="555-0102">
+  <data key="d3">12</data>
+  <data key="d4">131</data>
+</edge>
+<edge source="NR-2604" target="555-0112">
+  <data key="d3">9</data>
+  <data key="d4">82</data>
+</edge>
+<edge source="NR-2604" target="555-0125">
+  <data key="d3">17</data>
+  <data key="d4">83</data>
+</edge>
+<edge source="NR-2604" target="555-0142">
+  <data key="d3">10</data>
+  <data key="d4">29</data>
+</edge>
+<edge source="NR-2609" target="555-0125">
+  <data key="d3">9</data>
+  <data key="d4">26</data>
+</edge>
+<edge source="NR-2609" target="555-0142">
+  <data key="d3">4</data>
+  <data key="d4">21</data>
+</edge>
+<edge source="NR-2609" target="555-0163">
+  <data key="d3">24</data>
+  <data key="d4">193</data>
+</edge>
+<edge source="NR-2612" target="555-0104">
+  <data key="d3">20</data>
+  <data key="d4">184</data>
+</edge>
+<edge source="NR-2612" target="555-0188">
+  <data key="d3">17</data>
+  <data key="d4">17</data>
+</edge>
+<edge source="NR-2618" target="555-0105">
+  <data key="d3">6</data>
+  <data key="d4">68</data>
+</edge>
+<edge source="NR-2618" target="555-0115">
+  <data key="d3">13</data>
+  <data key="d4">128</data>
+</edge>
+<edge source="NR-2618" target="555-0125">
+  <data key="d3">16</data>
+  <data key="d4">58</data>
+</edge>
+<edge source="NR-2618" target="555-0142">
+  <data key="d3">4</data>
+  <data key="d4">20</data>
+</edge>
+<edge source="NR-2623" target="555-0106">
+  <data key="d3">17</data>
+  <data key="d4">171</data>
+</edge>
+<edge source="NR-2623" target="555-0125">
+  <data key="d3">19</data>
+  <data key="d4">62</data>
+</edge>
+<edge source="NR-2623" target="555-0142">
+  <data key="d3">11</data>
+  <data key="d4">40</data>
+</edge>
+<edge source="NR-2627" target="555-0125">
+  <data key="d3">11</data>
+  <data key="d4">39</data>
+</edge>
+<edge source="NR-2627" target="555-0163">
+  <data key="d3">18</data>
+  <data key="d4">148</data>
+</edge>
+<edge source="NR-2631" target="555-0108">
+  <data key="d3">18</data>
+  <data key="d4">180</data>
+</edge>
+<edge source="NR-2631" target="555-0118">
+  <data key="d3">15</data>
+  <data key="d4">136</data>
+</edge>
+</graph></graphml>

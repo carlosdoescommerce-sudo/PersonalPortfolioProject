@@ -1,4 +1,10 @@
+esda
+libpysal
 networkx
+numpy
+pysigma
+pysigma-backend-kusto
+pyyaml
 scapy
 scipy
 stix2

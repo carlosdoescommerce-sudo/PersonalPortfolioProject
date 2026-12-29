@@ -144,9 +144,31 @@ function drawSweep() {
       row("Attacker found", results.map((r) => cell(r.hit ? "Yes" : "No", r.hit))),
       row("Precision", results.map((r) => cell(r.alerts ? `${Math.round((r.hit / r.alerts) * 100)}%` : "–", r.hit && r.alerts === 1))));
   };
+  drawWarning();
   build("perAccount", accountAlerts, [2, 3, 4, 5, 8, 10, 12, 13], "sweep-account");
   build("perSource", sourceAlerts, [2, 3, 4, 5, 8, 12, 18, 19], "sweep-source");
   Object.assign(rules, saved);
+}
+// When would the address rule have gone off, and how long before the password worked?
+function drawWarning() {
+  const attacker = signins.filter((s) => s.source_ip === "203.0.113.44");
+  const broke = attacker.find((s) => s.result === "Success");
+  const seconds = (text) => Date.parse(`${text.replace(" ", "T")}Z`) / 1000;
+  const accounts = [];
+  const firstAlert = {};
+  attacker.filter((s) => s.result === "Wrong password").forEach((s) => {
+    if (!accounts.includes(s.account)) accounts.push(s.account);
+    if (!firstAlert[accounts.length]) firstAlert[accounts.length] = s.time;
+  });
+  byId("warning-rows").replaceChildren(...[2, 3, 5, 8, 12, 15, 18].map((n) => {
+    const early = seconds(broke.time) - seconds(firstAlert[n]);
+    const size = Math.abs(early);
+    const tr = make("tr");
+    const th = make("th", `${n} accounts`); th.scope = "row";
+    const gap = `${Math.floor(size / 60)}m ${String(size % 60).padStart(2, "0")}s`;
+    tr.append(th, make("td", firstAlert[n].slice(11)), make("td", early > 0 ? `${gap} before` : `${gap} after`, early > 0 ? "is-hit" : ""));
+    return tr;
+  }));
 }
 drawSweep();
 

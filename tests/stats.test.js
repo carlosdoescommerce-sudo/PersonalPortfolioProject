@@ -18,3 +18,10 @@ test("shrinkage moves a small unit more than a large one", () => {
   assert.ok(rates[0] < raw[0] && rates[0] > overall && rates[2] > raw[2]);
 });
 test("random numbers repeat for the same seed", () => { const a = Stats.seeded(35); const b = Stats.seeded(35); assert.equal(a(), b()); });
+
+test("power rises with the size of the difference and matches SciPy", () => {
+  const power = (times) => Stats.ratePower(3.0093, times, 2.856, 27.384, 0.05 / 6);
+  assert.ok(power(1) < 0.05 / 6);
+  assert.ok(power(1.5) < power(2) && power(2) < power(3));
+  assert.ok(Math.abs(power(2) - 0.418) < 0.005);
+});

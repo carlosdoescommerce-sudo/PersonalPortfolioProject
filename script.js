@@ -59,6 +59,10 @@ const pageNames = {
   "signin-triage.html": "projects",
   "dns-packet-lab.html": "projects",
   "detection-lab.html": "projects",
+  "endpoint-lab.html": "projects",
+  "red-river-report.html": "projects",
+  "austin-auto-theft.html": "projects",
+  "jail-records-sql.html": "projects",
   "about.html": "about",
   "resume.html": "resume"
 };

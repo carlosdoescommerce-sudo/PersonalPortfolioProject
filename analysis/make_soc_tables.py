@@ -44,6 +44,7 @@ act(datetime(2026, 10, 13, 9, 41), f"p.lund@{DOMAIN}", "New-InboxRule", "192.0.2
 act(datetime(2026, 10, 15, 23, 27, 40), f"n.grady@{DOMAIN}", "New-InboxRule", BAD, "Inbox", "ForwardTo=archive@mailbox.example; DeleteMessage=True")
 for k in range(31):
     act(datetime(2026, 10, 15, 23, 38, 50) + timedelta(seconds=k * 17), f"n.grady@{DOMAIN}", "FileDownloaded", BAD, "customers.csv" if k == 4 else f"Contract {k + 1}.pdf")
+act(datetime(2026, 10, 15, 23, 51, 6), f"n.grady@{DOMAIN}", "FileUploaded", BAD, "Shared/Price list Q4.pdf.lnk")
 activity.sort()
 
 dns = []

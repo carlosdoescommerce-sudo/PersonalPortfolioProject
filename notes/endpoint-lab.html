@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="How the Endpoint Lab project by Carlos Gomez works: the data path, the key code, the checks and the trade-offs.">
+  <title>How Endpoint Lab is built | Carlos Gomez</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../case-study.css">
+  <link rel="stylesheet" href="../intel-projects.css">
+  <script src="../script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <a class="wordmark" href="../index.html" aria-label="Carlos Gomez home">
+      <span class="wordmark-mark" aria-hidden="true">CG</span>
+      <span class="wordmark-text">Carlos Gomez</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="../index.html" data-nav="home">Home</a>
+      <a href="../projects.html" data-nav="projects">Projects</a>
+      <a href="../about.html" data-nav="about">About</a>
+      <a href="../resume.html" data-nav="resume">Resume</a>
+    </nav>
+
+    <button class="theme-button" id="theme-button" type="button" aria-label="Switch to dark theme">
+      <span class="theme-dot" aria-hidden="true"></span>
+      <span id="theme-label">Dark</span>
+    </button>
+  </header>
+
+  <main id="main-content">
+    <article class="case-study">
+      <header class="case-hero">
+        <a class="case-back" href="../endpoint-lab.html">← Back to the project</a>
+        <p class="eyebrow">How it’s built · Process trees and Sigma</p>
+        <div class="case-hero-grid"><div>
+          <h1>Endpoint Lab</h1>
+          <p class="case-intro">Endpoint logs are a pile of single events. This page explains how they become a story, and how the rules are run and checked.</p>
+        </div></div>
+      </header>
+
+      <section class="case-section" id="path" aria-labelledby="path-title">
+        <div class="case-section-label"><span>1</span><p>Path</p></div>
+        <div class="case-section-content">
+          <h2 id="path-title">From input to answer</h2>
+          <ol class="pipeline">
+            <li><strong>Load the events</strong><span>323 lines of JSON in the shape Sysmon uses: process starts, files written and DNS lookups.</span></li>
+            <li><strong>Link parents and children</strong><span>Each process points to its parent by a unique ID. Following those links gives the tree.</span></li>
+            <li><strong>Decode</strong><span>Encoded PowerShell commands are turned back into readable text.</span></li>
+            <li><strong>Stack</strong><span>Parent and child pairs are counted across all eight PCs, and the rare ones rise to the top.</span></li>
+            <li><strong>Run the rules</strong><span>A small Sigma engine tests every event against every rule.</span></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="case-section" id="code" aria-labelledby="code-title">
+        <div class="case-section-label"><span>2</span><p>Code</p></div>
+        <div class="case-section-content">
+          <h2 id="code-title">The parts that matter</h2>
+          <h3 class="brief-heading">Decoding a PowerShell command</h3>
+          <p>The text is base64, but of UTF-16, where each letter takes two bytes. Decode it as ordinary text and every other character is blank.</p>
+          <pre class="code-block" tabindex="0"><code>  function decodeCommand(command) {
+    const found = /-e(?:nc|ncodedcommand)?\s+([A-Za-z0-9+/=]{16,})/i.exec(command || "");
+    if (!found) return null;
+    let bytes;
+    try { bytes = Uint8Array.from(atob(found[1]), (c) =&gt; c.charCodeAt(0)); } catch { return null; }
+    if (bytes.length % 2) return null;
+    let text = "";
+    for (let i = 0; i &lt; bytes.length; i += 2) text += String.fromCharCode(bytes[i] | (bytes[i + 1] &lt;&lt; 8));
+    return text;
+  }</code></pre>
+          <p class="code-from">From <a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/endpoint.js" target="_blank" rel="noopener">js/endpoint.js</a></p>
+          <h3 class="brief-heading">Building the tree two ways</h3>
+          <p>The same function can link by unique ID or by process number. Keeping the wrong way in makes the mistake visible.</p>
+          <pre class="code-block" tabindex="0"><code>  function tree(events, host, by = "guid") {
+    const nodes = events.filter((e) =&gt; e.host === host &amp;&amp; e.event === 1).map((e) =&gt; ({ event: e, children: [], related: [] }));
+    const byGuid = new Map(nodes.map((n) =&gt; [n.event.guid, n]));
+    const firstWithPid = new Map();
+    nodes.forEach((n) =&gt; { if (!firstWithPid.has(n.event.pid)) firstWithPid.set(n.event.pid, n); });
+    const roots = [];
+    nodes.forEach((n) =&gt; {
+      const parent = by === "guid" ? byGuid.get(n.event.parentGuid) : firstWithPid.get(n.event.parentPid);
+      if (parent &amp;&amp; parent !== n) parent.children.push(n); else roots.push(n);
+    });
+    events.filter((e) =&gt; e.host === host &amp;&amp; e.guid &amp;&amp; e.event !== 1).forEach((e) =&gt; byGuid.get(e.guid)?.related.push(e));
+    return roots;
+  }</code></pre>
+          <p class="code-from">From <a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/endpoint.js" target="_blank" rel="noopener">js/endpoint.js</a></p>
+          <h3 class="brief-heading">Matching a Sigma selection</h3>
+          <p>Every field has to match. A list of values means any of them, unless the rule says all.</p>
+          <pre class="code-block" tabindex="0"><code>  function selection(block, event) {
+    return Object.entries(block).every(([key, value]) =&gt; {
+      const [name, ...modifiers] = key.split("|");
+      if (!FIELDS[name]) throw new Error(`The field ${name} is not in this log`);
+      const kind = modifiers.find((m) =&gt; m !== "all") || "equals";
+      if (!["contains", "startswith", "endswith", "re", "equals"].includes(kind)) throw new Error(`The modifier ${kind} is not supported here`);
+      const wanted = Array.isArray(value) ? value : [value];
+      const check = (one) =&gt; testValue(event[FIELDS[name]], one, kind);
+      return modifiers.includes("all") ? wanted.every(check) : wanted.some(check);
+    });
+  }</code></pre>
+          <p class="code-from">From <a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/sigma.js" target="_blank" rel="noopener">js/sigma.js</a></p>
+        </div>
+      </section>
+
+      <section class="case-section" id="checks" aria-labelledby="checks-title">
+        <div class="case-section-label"><span>3</span><p>Checks</p></div>
+        <div class="case-section-content">
+          <h2 id="checks-title">How it was checked</h2>
+          <ul class="brief-list">
+            <li>pySigma, the official Sigma library, checks the format of all five rules and converts four of them for Microsoft Defender.</li>
+            <li>Tests cover the modifiers, brackets, “all of” and “not”, plus misspelled names, which must give an error and not a silent miss.</li>
+            <li>The 130 DNS events are copied from the packet capture by script. A test confirms the two files list the same names.</li>
+            <li>Each kept rule must find exactly the PCs it should, with none extra.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="case-section" id="choices" aria-labelledby="choices-title">
+        <div class="case-section-label"><span>4</span><p>Choices</p></div>
+        <div class="case-section-content">
+          <h2 id="choices-title">Choices and trade-offs</h2>
+          <ul class="brief-list">
+            <li>The Sigma engine covers what these rules use. Real converters handle far more.</li>
+            <li>Events are JSON for easy reading. Sysmon itself writes to the Windows event log as XML.</li>
+            <li>The first draft of the PowerShell rule stays in the project, so a reader can see what it got wrong.</li>
+            <li>The encoded command points at a script that does not exist. Nothing on this page can run anything.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="case-section" id="files" aria-labelledby="files-title">
+        <div class="case-section-label"><span>5</span><p>Files</p></div>
+        <div class="case-section-content">
+          <h2 id="files-title">Read it or run it</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Files, scrollable table"><table class="data-table text-table"><thead><tr><th scope="col">File</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/endpoint.js" target="_blank" rel="noopener">js/endpoint.js</a></th><td>Tree, decoder and stacking</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/sigma.js" target="_blank" rel="noopener">js/sigma.js</a></th><td>The Sigma engine</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/tree/main/detections/sigma" target="_blank" rel="noopener">detections/sigma</a></th><td>The five rules</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/endpoint-lab.js" target="_blank" rel="noopener">js/endpoint-lab.js</a></th><td>The page</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/make_endpoint_log.py" target="_blank" rel="noopener">analysis/make_endpoint_log.py</a></th><td>Builds the log</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/verify_sigma.py" target="_blank" rel="noopener">analysis/verify_sigma.py</a></th><td>Checks and converts the rules</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/tests/endpoint.test.js" target="_blank" rel="noopener">tests/endpoint.test.js</a></th><td>Automated tests</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/data/endpoint-log.json" target="_blank" rel="noopener">data/endpoint-log.json</a></th><td>The log</td></tr></tbody></table></div>
+          <h3 class="brief-heading">Run it</h3>
+          <pre class="code-block" tabindex="0"><code>git clone https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject
+cd PersonalPortfolioProject
+node --test tests/endpoint.test.js
+pip install -r requirements.txt
+python analysis/verify_sigma.py</code></pre>
+        </div>
+      </section>
+
+      <aside class="case-next" aria-label="Back to">
+        <div><p class="section-kicker">Back to</p><h2>Endpoint Lab</h2></div>
+        <a class="button button-light" href="../endpoint-lab.html">Open the project <span aria-hidden="true">→</span></a>
+      </aside>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-identity">
+      <p>Carlos Gomez <span>/</span> Endpoint Lab, how it’s built</p>
+      <div class="footer-contact">
+        <a href="mailto:carlosdoescommerce@gmail.com">carlosdoescommerce@gmail.com</a>
+      </div>
+    </div>
+    <a href="#main-content">Back to top <span aria-hidden="true">↑</span></a>
+  </footer>
+</body>
+</html>

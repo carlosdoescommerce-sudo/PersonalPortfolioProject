@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="How the Jail Records in SQL project by Carlos Gomez works: the data path, the key code, the checks and the trade-offs.">
+  <title>How Jail Records in SQL is built | Carlos Gomez</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../case-study.css">
+  <link rel="stylesheet" href="../intel-projects.css">
+  <script src="../script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <a class="wordmark" href="../index.html" aria-label="Carlos Gomez home">
+      <span class="wordmark-mark" aria-hidden="true">CG</span>
+      <span class="wordmark-text">Carlos Gomez</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="../index.html" data-nav="home">Home</a>
+      <a href="../projects.html" data-nav="projects">Projects</a>
+      <a href="../about.html" data-nav="about">About</a>
+      <a href="../resume.html" data-nav="resume">Resume</a>
+    </nav>
+
+    <button class="theme-button" id="theme-button" type="button" aria-label="Switch to dark theme">
+      <span class="theme-dot" aria-hidden="true"></span>
+      <span id="theme-label">Dark</span>
+    </button>
+  </header>
+
+  <main id="main-content">
+    <article class="case-study">
+      <header class="case-hero">
+        <a class="case-back" href="../jail-records-sql.html">← Back to the project</a>
+        <p class="eyebrow">How it’s built · Database design and queries</p>
+        <div class="case-hero-grid"><div>
+          <h1>Jail Records in SQL</h1>
+          <p class="case-intro">This is a real database engine, not a table that looks like one. The page explains how the data is laid out and why the harder queries are written the way they are.</p>
+        </div></div>
+      </header>
+
+      <section class="case-section" id="path" aria-labelledby="path-title">
+        <div class="case-section-label"><span>1</span><p>Path</p></div>
+        <div class="case-section-content">
+          <h2 id="path-title">From input to answer</h2>
+          <ol class="pipeline">
+            <li><strong>Build</strong><span>A Python script turns the project CSV files into one SQLite file, then adds the movement log and the intelligence entries.</span></li>
+            <li><strong>Protect the raw data</strong><span>Raw exports go into their own tables and never change. Two views remove repeats and hold back attorney calls.</span></li>
+            <li><strong>Load</strong><span>SQLite, compiled to WebAssembly, opens the file inside the browser. Each question starts from a fresh copy.</span></li>
+            <li><strong>Check</strong><span>Every question stores its known answer. The page compares them all when it loads.</span></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="case-section" id="code" aria-labelledby="code-title">
+        <div class="case-section-label"><span>2</span><p>Code</p></div>
+        <div class="case-section-content">
+          <h2 id="code-title">The parts that matter</h2>
+          <h3 class="brief-heading">Comparing a row with the one before it</h3>
+          <p>LAG() reads the previous row in time order. Without it, the same question needs the table joined to itself, which is slower and easier to get wrong.</p>
+          <pre class="code-block" tabindex="0"><code>WITH ordered AS (
+  SELECT c.*, p.name,
+         LAG(p.name)  OVER w AS earlier_name,
+         LAG(start)   OVER w AS earlier_start,
+         LAG(minutes) OVER w AS earlier_minutes
+  FROM calls c JOIN people p USING (booking)
+</code></pre>
+          <p class="code-from">From <a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/sql-cases.js" target="_blank" rel="noopener">js/sql-cases.js</a></p>
+          <h3 class="brief-heading">Finding overlaps in time</h3>
+          <p>Two periods overlap when each one starts before the other ends. Checking only the call’s start time would miss a call already in progress when he left.</p>
+          <pre class="code-block" tabindex="0"><code>JOIN calls  c ON c.booking = m.booking
+             AND c.start &lt; m.returned_at
+             AND DATETIME(c.start, '+' || c.minutes || ' minutes') &gt; m.left_at</code></pre>
+          <p class="code-from">From <a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/sql-cases.js" target="_blank" rel="noopener">js/sql-cases.js</a></p>
+          <h3 class="brief-heading">Following links</h3>
+          <p>A recursive query starts with one number and keeps adding whatever is linked to it. UNION, not UNION ALL, drops repeats so the search cannot go in circles.</p>
+          <pre class="code-block" tabindex="0"><code>reach(node, steps) AS (
+  VALUES ('555-0142', 0)
+  UNION
+  SELECT links.b, steps + 1
+  FROM reach JOIN links ON links.a = reach.node
+  WHERE steps &lt; 3
+)</code></pre>
+          <p class="code-from">From <a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/sql-cases.js" target="_blank" rel="noopener">js/sql-cases.js</a></p>
+        </div>
+      </section>
+
+      <section class="case-section" id="checks" aria-labelledby="checks-title">
+        <div class="case-section-label"><span>3</span><p>Checks</p></div>
+        <div class="case-section-content">
+          <h2 id="checks-title">How it was checked</h2>
+          <ul class="brief-list">
+            <li>Python’s own SQLite, a separate build, returns the same rows for all ten questions.</li>
+            <li>Three answers are also reached another way on this site: 11 paired calls, 29 calls to the number, and 6.3 events per 1,000 in Unit E.</li>
+            <li>The tests run the ten queries every time the code changes.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="case-section" id="choices" aria-labelledby="choices-title">
+        <div class="case-section-label"><span>4</span><p>Choices</p></div>
+        <div class="case-section-content">
+          <h2 id="choices-title">Choices and trade-offs</h2>
+          <ul class="brief-list">
+            <li>SQLite, because it needs no server. The queries use standard features and would need small changes for SQL Server, mostly in the date math.</li>
+            <li>Dates are stored as text in ISO order, so they sort correctly. A production system would use a real date type.</li>
+            <li>The audit gives one row for each problem, not each entry, so nobody fixes one issue and misses the second.</li>
+            <li>The PRIMARY KEY and REFERENCES lines record how the tables relate, though SQLite only enforces them when asked.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="case-section" id="files" aria-labelledby="files-title">
+        <div class="case-section-label"><span>5</span><p>Files</p></div>
+        <div class="case-section-content">
+          <h2 id="files-title">Read it or run it</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Files, scrollable table"><table class="data-table text-table"><thead><tr><th scope="col">File</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/make_jail_db.py" target="_blank" rel="noopener">analysis/make_jail_db.py</a></th><td>Builds the database</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/sql-cases.js" target="_blank" rel="noopener">js/sql-cases.js</a></th><td>The ten questions and their answers</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/sql-lab.js" target="_blank" rel="noopener">js/sql-lab.js</a></th><td>The page</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/verify_sql.py" target="_blank" rel="noopener">analysis/verify_sql.py</a></th><td>Runs the queries in Python</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/tests/sql.test.js" target="_blank" rel="noopener">tests/sql.test.js</a></th><td>Automated tests</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/data/jail.sqlite" target="_blank" rel="noopener">data/jail.sqlite</a></th><td>The database</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/vendor/sqljs/LICENSE" target="_blank" rel="noopener">vendor/sqljs/LICENSE</a></th><td>License for sql.js, the only outside library used</td></tr></tbody></table></div>
+          <h3 class="brief-heading">Run it</h3>
+          <pre class="code-block" tabindex="0"><code>git clone https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject
+cd PersonalPortfolioProject
+node --test tests/sql.test.js
+python3 analysis/verify_sql.py
+sqlite3 data/jail.sqlite</code></pre>
+        </div>
+      </section>
+
+      <aside class="case-next" aria-label="Back to">
+        <div><p class="section-kicker">Back to</p><h2>Jail Records in SQL</h2></div>
+        <a class="button button-light" href="../jail-records-sql.html">Open the project <span aria-hidden="true">→</span></a>
+      </aside>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-identity">
+      <p>Carlos Gomez <span>/</span> Jail Records in SQL, how it’s built</p>
+      <div class="footer-contact">
+        <a href="mailto:carlosdoescommerce@gmail.com">carlosdoescommerce@gmail.com</a>
+      </div>
+    </div>
+    <a href="#main-content">Back to top <span aria-hidden="true">↑</span></a>
+  </footer>
+</body>
+</html>
