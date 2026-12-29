@@ -6,8 +6,8 @@
             "type": "identity",
             "spec_version": "2.1",
             "id": "identity--d7bfa9fe-50b6-5234-9236-7878a7f3d928",
-            "created": "2026-12-26T00:00:00.000Z",
-            "modified": "2026-12-26T00:00:00.000Z",
+            "created": "2026-12-29T00:00:00.000Z",
+            "modified": "2026-12-29T00:00:00.000Z",
             "name": "Carlos Gomez portfolio",
             "identity_class": "individual"
         },
@@ -16,8 +16,8 @@
             "spec_version": "2.1",
             "id": "identity--84bcbe86-58fd-50ff-b135-834989a92179",
             "created_by_ref": "identity--d7bfa9fe-50b6-5234-9236-7878a7f3d928",
-            "created": "2026-12-26T00:00:00.000Z",
-            "modified": "2026-12-26T00:00:00.000Z",
+            "created": "2026-12-29T00:00:00.000Z",
+            "modified": "2026-12-29T00:00:00.000Z",
             "name": "City of Dallas",
             "identity_class": "organization",
             "sectors": [
@@ -29,8 +29,8 @@
             "spec_version": "2.1",
             "id": "intrusion-set--9c9fdbaa-c640-58cd-b130-364e61e1cea7",
             "created_by_ref": "identity--d7bfa9fe-50b6-5234-9236-7878a7f3d928",
-            "created": "2026-12-26T00:00:00.000Z",
-            "modified": "2026-12-26T00:00:00.000Z",
+            "created": "2026-12-29T00:00:00.000Z",
+            "modified": "2026-12-29T00:00:00.000Z",
             "name": "Royal",
             "aliases": [
                 "Royal",
@@ -49,8 +49,8 @@
             "spec_version": "2.1",
             "id": "malware--8fd8e52a-dfa4-5cdc-a4b5-543f4e65a8e2",
             "created_by_ref": "identity--d7bfa9fe-50b6-5234-9236-7878a7f3d928",
-            "created": "2026-12-26T00:00:00.000Z",
-            "modified": "2026-12-26T00:00:00.000Z",
+            "created": "2026-12-29T00:00:00.000Z",
+            "modified": "2026-12-29T00:00:00.000Z",
             "name": "Royal ransomware",
             "malware_types": [
                 "ransomware"
@@ -68,8 +68,8 @@
             "spec_version": "2.1",
             "id": "relationship--17c822ee-5f8c-5b24-bcc3-ac7de16bf288",
             "created_by_ref": "identity--d7bfa9fe-50b6-5234-9236-7878a7f3d928",
-            "created": "2026-12-26T00:00:00.000Z",
-            "modified": "2026-12-26T00:00:00.000Z",
+            "created": "2026-12-29T00:00:00.000Z",
+            "modified": "2026-12-29T00:00:00.000Z",
             "relationship_type": "targets",
             "description": "In the network from April 7, 2023. Encryption began May 3, 2023.",
             "source_ref": "intrusion-set--9c9fdbaa-c640-58cd-b130-364e61e1cea7",
@@ -87,8 +87,8 @@
             "spec_version": "2.1",
             "id": "relationship--6c8a5482-0ecd-50c1-a3ec-449283504fe7",
             "created_by_ref": "identity--d7bfa9fe-50b6-5234-9236-7878a7f3d928",
-            "created": "2026-12-26T00:00:00.000Z",
-            "modified": "2026-12-26T00:00:00.000Z",
+            "created": "2026-12-29T00:00:00.000Z",
+            "modified": "2026-12-29T00:00:00.000Z",
             "relationship_type": "uses",
             "description": "Named in the city report.",
             "source_ref": "intrusion-set--9c9fdbaa-c640-58cd-b130-364e61e1cea7",
@@ -108,30 +108,30 @@
         {
             "type": "attack-pattern",
             "spec_version": "2.1",
-            "id": "attack-pattern--1b348736-5b02-5b9b-8945-f36414cfc818",
+            "id": "attack-pattern--ab2f9a6c-ee56-55c9-8ca0-23b4f862e870",
             "created_by_ref": "identity--d7bfa9fe-50b6-5234-9236-7878a7f3d928",
-            "created": "2026-12-26T00:00:00.000Z",
-            "modified": "2026-12-26T00:00:00.000Z",
-            "name": "Valid Accounts",
+            "created": "2026-12-29T00:00:00.000Z",
+            "modified": "2026-12-29T00:00:00.000Z",
+            "name": "Domain Accounts",
             "external_references": [
                 {
                     "source_name": "mitre-attack",
-                    "url": "https://attack.mitre.org/techniques/T1078/",
-                    "external_id": "T1078"
+                    "url": "https://attack.mitre.org/techniques/T1078/002/",
+                    "external_id": "T1078.002"
                 }
             ]
         },
         {
             "type": "relationship",
             "spec_version": "2.1",
-            "id": "relationship--88271479-6dd3-5048-b1b6-2163cf0b0f14",
+            "id": "relationship--87021624-5b55-5832-b6db-48af89842856",
             "created_by_ref": "identity--d7bfa9fe-50b6-5234-9236-7878a7f3d928",
-            "created": "2026-12-26T00:00:00.000Z",
-            "modified": "2026-12-26T00:00:00.000Z",
+            "created": "2026-12-29T00:00:00.000Z",
+            "modified": "2026-12-29T00:00:00.000Z",
             "relationship_type": "uses",
             "description": "Described in the city report. The ATT&CK mapping is the author's.",
             "source_ref": "intrusion-set--9c9fdbaa-c640-58cd-b130-364e61e1cea7",
-            "target_ref": "attack-pattern--1b348736-5b02-5b9b-8945-f36414cfc818",
+            "target_ref": "attack-pattern--ab2f9a6c-ee56-55c9-8ca0-23b4f862e870",
             "confidence": 85,
             "external_references": [
                 {
@@ -145,8 +145,8 @@
             "spec_version": "2.1",
             "id": "attack-pattern--5957260b-6b94-55e1-aae3-ce639dc1ae78",
             "created_by_ref": "identity--d7bfa9fe-50b6-5234-9236-7878a7f3d928",
-            "created": "2026-12-26T00:00:00.000Z",
-            "modified": "2026-12-26T00:00:00.000Z",
+            "created": "2026-12-29T00:00:00.000Z",
+            "modified": "2026-12-29T00:00:00.000Z",
             "name": "Remote Access Tools",
             "external_references": [
                 {
@@ -161,8 +161,8 @@
             "spec_version": "2.1",
             "id": "relationship--7ad9d184-3839-51e5-99df-545c20d9472d",
             "created_by_ref": "identity--d7bfa9fe-50b6-5234-9236-7878a7f3d928",
-            "created": "2026-12-26T00:00:00.000Z",
-            "modified": "2026-12-26T00:00:00.000Z",
+            "created": "2026-12-29T00:00:00.000Z",
+            "modified": "2026-12-29T00:00:00.000Z",
             "relationship_type": "uses",
             "description": "Described in the city report. The ATT&CK mapping is the author's.",
             "source_ref": "intrusion-set--9c9fdbaa-c640-58cd-b130-364e61e1cea7",
@@ -180,8 +180,8 @@
             "spec_version": "2.1",
             "id": "attack-pattern--f441a89d-b49e-5757-8e80-2da8bc5cf664",
             "created_by_ref": "identity--d7bfa9fe-50b6-5234-9236-7878a7f3d928",
-            "created": "2026-12-26T00:00:00.000Z",
-            "modified": "2026-12-26T00:00:00.000Z",
+            "created": "2026-12-29T00:00:00.000Z",
+            "modified": "2026-12-29T00:00:00.000Z",
             "name": "Data Encrypted for Impact",
             "external_references": [
                 {
@@ -196,8 +196,8 @@
             "spec_version": "2.1",
             "id": "relationship--cc63250a-5f52-5e73-a738-877cdb9a2c8b",
             "created_by_ref": "identity--d7bfa9fe-50b6-5234-9236-7878a7f3d928",
-            "created": "2026-12-26T00:00:00.000Z",
-            "modified": "2026-12-26T00:00:00.000Z",
+            "created": "2026-12-29T00:00:00.000Z",
+            "modified": "2026-12-29T00:00:00.000Z",
             "relationship_type": "uses",
             "description": "Described in the city report. The ATT&CK mapping is the author's.",
             "source_ref": "intrusion-set--9c9fdbaa-c640-58cd-b130-364e61e1cea7",
@@ -215,8 +215,8 @@
             "spec_version": "2.1",
             "id": "attack-pattern--04a648d5-6515-5f1d-9dc9-ef82aafb3ddd",
             "created_by_ref": "identity--d7bfa9fe-50b6-5234-9236-7878a7f3d928",
-            "created": "2026-12-26T00:00:00.000Z",
-            "modified": "2026-12-26T00:00:00.000Z",
+            "created": "2026-12-29T00:00:00.000Z",
+            "modified": "2026-12-29T00:00:00.000Z",
             "name": "Phishing",
             "external_references": [
                 {
@@ -231,8 +231,8 @@
             "spec_version": "2.1",
             "id": "relationship--c1dc4fd3-6bd7-524b-a371-c020c25cf2be",
             "created_by_ref": "identity--d7bfa9fe-50b6-5234-9236-7878a7f3d928",
-            "created": "2026-12-26T00:00:00.000Z",
-            "modified": "2026-12-26T00:00:00.000Z",
+            "created": "2026-12-29T00:00:00.000Z",
+            "modified": "2026-12-29T00:00:00.000Z",
             "relationship_type": "uses",
             "description": "Reported across the group's victims. Not confirmed for Dallas.",
             "source_ref": "intrusion-set--9c9fdbaa-c640-58cd-b130-364e61e1cea7",
@@ -250,8 +250,8 @@
             "spec_version": "2.1",
             "id": "attack-pattern--1720e53c-cd1c-595c-b5a2-ec8c84d4ec20",
             "created_by_ref": "identity--d7bfa9fe-50b6-5234-9236-7878a7f3d928",
-            "created": "2026-12-26T00:00:00.000Z",
-            "modified": "2026-12-26T00:00:00.000Z",
+            "created": "2026-12-29T00:00:00.000Z",
+            "modified": "2026-12-29T00:00:00.000Z",
             "name": "Remote Desktop Protocol",
             "external_references": [
                 {
@@ -266,8 +266,8 @@
             "spec_version": "2.1",
             "id": "relationship--fb9d00c6-4555-5a1d-a365-0907dc631680",
             "created_by_ref": "identity--d7bfa9fe-50b6-5234-9236-7878a7f3d928",
-            "created": "2026-12-26T00:00:00.000Z",
-            "modified": "2026-12-26T00:00:00.000Z",
+            "created": "2026-12-29T00:00:00.000Z",
+            "modified": "2026-12-29T00:00:00.000Z",
             "relationship_type": "uses",
             "description": "Reported across the group's victims. Not confirmed for Dallas.",
             "source_ref": "intrusion-set--9c9fdbaa-c640-58cd-b130-364e61e1cea7",
@@ -285,8 +285,8 @@
             "spec_version": "2.1",
             "id": "attack-pattern--902ca9f7-6388-53dc-b3d2-7bd16f548267",
             "created_by_ref": "identity--d7bfa9fe-50b6-5234-9236-7878a7f3d928",
-            "created": "2026-12-26T00:00:00.000Z",
-            "modified": "2026-12-26T00:00:00.000Z",
+            "created": "2026-12-29T00:00:00.000Z",
+            "modified": "2026-12-29T00:00:00.000Z",
             "name": "Exploit Public-Facing Application",
             "external_references": [
                 {
@@ -301,8 +301,8 @@
             "spec_version": "2.1",
             "id": "relationship--37cfb94d-e8e8-56d6-89f2-132c3d8ce314",
             "created_by_ref": "identity--d7bfa9fe-50b6-5234-9236-7878a7f3d928",
-            "created": "2026-12-26T00:00:00.000Z",
-            "modified": "2026-12-26T00:00:00.000Z",
+            "created": "2026-12-29T00:00:00.000Z",
+            "modified": "2026-12-29T00:00:00.000Z",
             "relationship_type": "uses",
             "description": "Reported across the group's victims. Not confirmed for Dallas.",
             "source_ref": "intrusion-set--9c9fdbaa-c640-58cd-b130-364e61e1cea7",
@@ -320,8 +320,8 @@
             "spec_version": "2.1",
             "id": "attack-pattern--8f05102e-eb60-59dc-9807-7b8c19ca3f02",
             "created_by_ref": "identity--d7bfa9fe-50b6-5234-9236-7878a7f3d928",
-            "created": "2026-12-26T00:00:00.000Z",
-            "modified": "2026-12-26T00:00:00.000Z",
+            "created": "2026-12-29T00:00:00.000Z",
+            "modified": "2026-12-29T00:00:00.000Z",
             "name": "Group Policy Modification",
             "external_references": [
                 {
@@ -336,8 +336,8 @@
             "spec_version": "2.1",
             "id": "relationship--9f0a4801-824a-5d6f-8df5-a486f10c80f8",
             "created_by_ref": "identity--d7bfa9fe-50b6-5234-9236-7878a7f3d928",
-            "created": "2026-12-26T00:00:00.000Z",
-            "modified": "2026-12-26T00:00:00.000Z",
+            "created": "2026-12-29T00:00:00.000Z",
+            "modified": "2026-12-29T00:00:00.000Z",
             "relationship_type": "uses",
             "description": "Reported across the group's victims. Not confirmed for Dallas.",
             "source_ref": "intrusion-set--9c9fdbaa-c640-58cd-b130-364e61e1cea7",
@@ -353,30 +353,30 @@
         {
             "type": "attack-pattern",
             "spec_version": "2.1",
-            "id": "attack-pattern--c35194a7-9995-56a9-b2f0-4765771eed8a",
+            "id": "attack-pattern--69c52f62-cfe8-5fe1-82eb-5ee64229f729",
             "created_by_ref": "identity--d7bfa9fe-50b6-5234-9236-7878a7f3d928",
-            "created": "2026-12-26T00:00:00.000Z",
-            "modified": "2026-12-26T00:00:00.000Z",
+            "created": "2026-12-29T00:00:00.000Z",
+            "modified": "2026-12-29T00:00:00.000Z",
             "name": "Disable or Modify Tools",
             "external_references": [
                 {
                     "source_name": "mitre-attack",
-                    "url": "https://attack.mitre.org/techniques/T1562/001/",
-                    "external_id": "T1562.001"
+                    "url": "https://attack.mitre.org/techniques/T1685/",
+                    "external_id": "T1685"
                 }
             ]
         },
         {
             "type": "relationship",
             "spec_version": "2.1",
-            "id": "relationship--2f7f0806-4a9f-59ee-8f46-8b77a9b36cc3",
+            "id": "relationship--0e57ef85-702c-5266-811c-917fa8ecb9bf",
             "created_by_ref": "identity--d7bfa9fe-50b6-5234-9236-7878a7f3d928",
-            "created": "2026-12-26T00:00:00.000Z",
-            "modified": "2026-12-26T00:00:00.000Z",
+            "created": "2026-12-29T00:00:00.000Z",
+            "modified": "2026-12-29T00:00:00.000Z",
             "relationship_type": "uses",
             "description": "Reported across the group's victims. Not confirmed for Dallas.",
             "source_ref": "intrusion-set--9c9fdbaa-c640-58cd-b130-364e61e1cea7",
-            "target_ref": "attack-pattern--c35194a7-9995-56a9-b2f0-4765771eed8a",
+            "target_ref": "attack-pattern--69c52f62-cfe8-5fe1-82eb-5ee64229f729",
             "external_references": [
                 {
                     "source_name": "CISA and FBI advisory AA23-061A",
@@ -388,30 +388,30 @@
         {
             "type": "attack-pattern",
             "spec_version": "2.1",
-            "id": "attack-pattern--279ac8cd-1fa9-5e42-87aa-1391833cd764",
+            "id": "attack-pattern--130346fe-3dea-5371-ae7b-5e39899b2cd2",
             "created_by_ref": "identity--d7bfa9fe-50b6-5234-9236-7878a7f3d928",
-            "created": "2026-12-26T00:00:00.000Z",
-            "modified": "2026-12-26T00:00:00.000Z",
+            "created": "2026-12-29T00:00:00.000Z",
+            "modified": "2026-12-29T00:00:00.000Z",
             "name": "Clear Windows Event Logs",
             "external_references": [
                 {
                     "source_name": "mitre-attack",
-                    "url": "https://attack.mitre.org/techniques/T1070/001/",
-                    "external_id": "T1070.001"
+                    "url": "https://attack.mitre.org/techniques/T1685/005/",
+                    "external_id": "T1685.005"
                 }
             ]
         },
         {
             "type": "relationship",
             "spec_version": "2.1",
-            "id": "relationship--193a39bf-c052-5934-ae6f-2ea1e8edf20c",
+            "id": "relationship--8cbb46e3-6b84-598d-92bf-7822861fc890",
             "created_by_ref": "identity--d7bfa9fe-50b6-5234-9236-7878a7f3d928",
-            "created": "2026-12-26T00:00:00.000Z",
-            "modified": "2026-12-26T00:00:00.000Z",
+            "created": "2026-12-29T00:00:00.000Z",
+            "modified": "2026-12-29T00:00:00.000Z",
             "relationship_type": "uses",
             "description": "Reported across the group's victims. Not confirmed for Dallas.",
             "source_ref": "intrusion-set--9c9fdbaa-c640-58cd-b130-364e61e1cea7",
-            "target_ref": "attack-pattern--279ac8cd-1fa9-5e42-87aa-1391833cd764",
+            "target_ref": "attack-pattern--130346fe-3dea-5371-ae7b-5e39899b2cd2",
             "external_references": [
                 {
                     "source_name": "CISA and FBI advisory AA23-061A",
@@ -425,8 +425,8 @@
             "spec_version": "2.1",
             "id": "attack-pattern--d72b4537-dac8-5af0-be73-d552d4346343",
             "created_by_ref": "identity--d7bfa9fe-50b6-5234-9236-7878a7f3d928",
-            "created": "2026-12-26T00:00:00.000Z",
-            "modified": "2026-12-26T00:00:00.000Z",
+            "created": "2026-12-29T00:00:00.000Z",
+            "modified": "2026-12-29T00:00:00.000Z",
             "name": "Protocol Tunneling",
             "external_references": [
                 {
@@ -441,8 +441,8 @@
             "spec_version": "2.1",
             "id": "relationship--e12be491-f73c-512f-9562-d5acf74fb17e",
             "created_by_ref": "identity--d7bfa9fe-50b6-5234-9236-7878a7f3d928",
-            "created": "2026-12-26T00:00:00.000Z",
-            "modified": "2026-12-26T00:00:00.000Z",
+            "created": "2026-12-29T00:00:00.000Z",
+            "modified": "2026-12-29T00:00:00.000Z",
             "relationship_type": "uses",
             "description": "Reported across the group's victims. Not confirmed for Dallas.",
             "source_ref": "intrusion-set--9c9fdbaa-c640-58cd-b130-364e61e1cea7",
@@ -460,14 +460,14 @@
             "spec_version": "2.1",
             "id": "report--6f894f21-44fc-58cc-9023-5367a94aae32",
             "created_by_ref": "identity--d7bfa9fe-50b6-5234-9236-7878a7f3d928",
-            "created": "2026-12-26T00:00:00.000Z",
-            "modified": "2026-12-26T00:00:00.000Z",
+            "created": "2026-12-29T00:00:00.000Z",
+            "modified": "2026-12-29T00:00:00.000Z",
             "name": "Dallas Ransomware Brief",
             "report_types": [
                 "threat-actor",
                 "campaign"
             ],
-            "published": "2026-12-26T00:00:00Z",
+            "published": "2026-12-29T00:00:00Z",
             "object_refs": [
                 "identity--d7bfa9fe-50b6-5234-9236-7878a7f3d928",
                 "identity--84bcbe86-58fd-50ff-b135-834989a92179",
@@ -475,8 +475,8 @@
                 "malware--8fd8e52a-dfa4-5cdc-a4b5-543f4e65a8e2",
                 "relationship--17c822ee-5f8c-5b24-bcc3-ac7de16bf288",
                 "relationship--6c8a5482-0ecd-50c1-a3ec-449283504fe7",
-                "attack-pattern--1b348736-5b02-5b9b-8945-f36414cfc818",
-                "relationship--88271479-6dd3-5048-b1b6-2163cf0b0f14",
+                "attack-pattern--ab2f9a6c-ee56-55c9-8ca0-23b4f862e870",
+                "relationship--87021624-5b55-5832-b6db-48af89842856",
                 "attack-pattern--5957260b-6b94-55e1-aae3-ce639dc1ae78",
                 "relationship--7ad9d184-3839-51e5-99df-545c20d9472d",
                 "attack-pattern--f441a89d-b49e-5757-8e80-2da8bc5cf664",
@@ -489,10 +489,10 @@
                 "relationship--37cfb94d-e8e8-56d6-89f2-132c3d8ce314",
                 "attack-pattern--8f05102e-eb60-59dc-9807-7b8c19ca3f02",
                 "relationship--9f0a4801-824a-5d6f-8df5-a486f10c80f8",
-                "attack-pattern--c35194a7-9995-56a9-b2f0-4765771eed8a",
-                "relationship--2f7f0806-4a9f-59ee-8f46-8b77a9b36cc3",
-                "attack-pattern--279ac8cd-1fa9-5e42-87aa-1391833cd764",
-                "relationship--193a39bf-c052-5934-ae6f-2ea1e8edf20c",
+                "attack-pattern--69c52f62-cfe8-5fe1-82eb-5ee64229f729",
+                "relationship--0e57ef85-702c-5266-811c-917fa8ecb9bf",
+                "attack-pattern--130346fe-3dea-5371-ae7b-5e39899b2cd2",
+                "relationship--8cbb46e3-6b84-598d-92bf-7822861fc890",
                 "attack-pattern--d72b4537-dac8-5af0-be73-d552d4346343",
                 "relationship--e12be491-f73c-512f-9562-d5acf74fb17e"
             ],

@@ -1,4 +1,4 @@
-// Ten questions for the jail database. Each one carries the answer it must return.
+// Twelve questions for the jail database. Each one carries the answer it must return.
 (function (root) {
   const CASES = [
     { id: "duplicates", title: "Repeated rows", skill: "Aggregates",
@@ -146,6 +146,51 @@ FROM problems p JOIN intel_entries e USING (entry_id)
 ORDER BY e.entry_id, p.rule;`,
       note: "Seven of twelve entries fail on ten points. Entry 3 matters most. Only a PIN ties Grant Hollis to this, and question 4 shows somebody else was using it.",
       expect: { rows: 10 } },
+    { id: "trust", title: "Can the file be trusted?", skill: "Data quality checks",
+      ask: "Before trusting any answer, does the data contradict itself anywhere?",
+      sql: `SELECT 'PINs with no person' AS problem, COUNT(*) AS found
+FROM calls_raw WHERE booking NOT IN (SELECT booking FROM people)
+UNION ALL
+SELECT 'Repeated calls that disagree', COUNT(*)
+FROM (SELECT call_id FROM calls_raw GROUP BY call_id
+      HAVING COUNT(DISTINCT start || minutes || booking || number) > 1)
+UNION ALL
+SELECT 'One PIN on two calls at once', COUNT(*)
+FROM calls a JOIN calls b ON b.booking = a.booking AND b.call_id <> a.call_id
+ AND b.start >= a.start AND b.start < DATETIME(a.start, '+' || a.minutes || ' minutes')
+UNION ALL
+SELECT 'One phone on two calls at once', COUNT(*)
+FROM calls a JOIN calls b ON b.phone = a.phone AND b.call_id <> a.call_id
+ AND b.start >= a.start AND b.start < DATETIME(a.start, '+' || a.minutes || ' minutes')
+UNION ALL
+SELECT 'Phone in a different unit than the caller', COUNT(*)
+FROM calls JOIN people USING (booking) WHERE SUBSTR(phone, 1, 1) <> unit
+UNION ALL
+SELECT 'Returned before leaving', COUNT(*) FROM movement WHERE returned_at <= left_at
+UNION ALL
+SELECT 'Events placed in two units', COUNT(*)
+FROM (SELECT event_id FROM reports GROUP BY event_id HAVING COUNT(DISTINCT unit) > 1)
+UNION ALL
+SELECT 'Shares of an entry that does not exist', COUNT(*)
+FROM intel_shares WHERE entry_id NOT IN (SELECT entry_id FROM intel_entries);`,
+      note: "Almost. Four times, one phone shows two calls at the same moment, which cannot be right. None of the eight calls is to 555-0142, so the finding stands, but the phone vendor should explain it.",
+      expect: { rows: 8, column: 1, values: [0, 0, 0, 4, 0, 0, 0, 0] } },
+    { id: "runs", title: "Days in a row", skill: "Gaps and islands",
+      ask: "On how many days in a row was 555-0142 called?",
+      sql: `WITH days AS (
+  SELECT DISTINCT DATE(start) AS day
+  FROM calls WHERE number = '555-0142'
+), runs AS (
+  -- Days in a row climb by one, and so does the row number.
+  -- Subtract them and every day in the same run gets the same result.
+  SELECT day, JULIANDAY(day) - ROW_NUMBER() OVER (ORDER BY day) AS run
+  FROM days
+)
+SELECT MIN(day) AS from_day, MAX(day) AS to_day, COUNT(*) AS days_in_a_row
+FROM runs GROUP BY run
+ORDER BY days_in_a_row DESC, from_day;`,
+      note: "Four at most, September 10 to 13. The calls come every two or three days, not daily, which is worth knowing before anyone plans to review recordings.",
+      expect: { first: ["2026-09-10", "2026-09-13", 4], rows: 10 } },
     { id: "plan", title: "Make it faster", skill: "Indexes",
       ask: "How does SQLite find one person’s calls, and what does an index change?",
       sql: `DROP INDEX IF EXISTS calls_by_person;

@@ -25,6 +25,9 @@ AGENT = "C:\\Program Files\\Lakeside Inventory\\InventoryAgent.exe"
 SYNC = "C:\\Program Files\\FilesSync\\FilesSync.exe"
 events = []
 counter = 0
+# Sysmon's OriginalFileName comes from inside the program, so renaming the file does not change it.
+BUILT_AS = {"powershell.exe": "PowerShell.EXE", "msedge.exe": "msedge.exe", "EXCEL.EXE": "Excel.exe", "WINWORD.EXE": "WinWord.exe", "OUTLOOK.EXE": "Outlook.exe",
+            "notepad.exe": "NOTEPAD.EXE", "conhost.exe": "CONHOST.EXE", "explorer.exe": "EXPLORER.EXE"}
 
 
 def at(h, m, s=0, ms=0):
@@ -39,7 +42,7 @@ def start(t, host, image, command, parent=None, user=None, pid=None):
     """Record a process start (Sysmon event 1) and return it so children can point to it."""
     global counter
     counter += 1
-    proc = {"guid": f"{host[-2:]}-{counter:04d}", "pid": pid or rng.randrange(1200, 15000, 4), "image": image, "command": command, "user": user or PCS[host]}
+    proc = {"guid": f"{host[-2:]}-{counter:04d}", "pid": pid or rng.randrange(1200, 15000, 4), "image": image, "original": BUILT_AS.get(image.split("\\")[-1], image.split("\\")[-1]), "command": command, "user": user or PCS[host]}
     log(t, host, 1, **proc, parentGuid=parent["guid"] if parent else None, parentPid=parent["pid"] if parent else None,
         parentImage=parent["image"] if parent else None)
     return proc

@@ -416,3 +416,15 @@ window.addEventListener("resize", () => {
 });
 
 update();
+
+// Results of analysis/calibrate_contacts.py: the same test on logs where the truth is known.
+fetch("data/contact-calibration.json").then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((c) => {
+  const rows = [["Four callers who have nothing to do with each other", c.unrelated, "a false alarm"], ["The same, but each keeps to two favorite weekdays", c.habits, "a false alarm"],
+    ...Object.entries(c.relays).map(([n, share]) => [`${n} relayed calls hidden among the 29`, share, "the right answer"])];
+  document.getElementById("calibration-rows").replaceChildren(...rows.map(([name, share, kind]) => {
+    const tr = document.createElement("tr");
+    const th = document.createElement("th"); th.scope = "row"; th.textContent = name;
+    tr.append(th, ...[`${(share * 100).toFixed(share < 0.1 ? 1 : 0)}%`, kind].map((text) => { const td = document.createElement("td"); td.textContent = text; return td; }));
+    return tr;
+  }));
+}).catch(() => {});

@@ -1,0 +1,22 @@
+title: Scheduled Task Registered To Run A User Folder Script
+id: bef6d9c5-d3df-544c-9792-3b5d16515693
+status: experimental
+description: Windows logged a new task that starts a script from AppData. This works however the task was made, including from PowerShell with no schtasks.exe.
+author: Carlos Gomez
+date: 2026-12-29
+tags:
+    - attack.persistence
+    - attack.t1053.005
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4698
+        TaskContent|contains|all:
+            - '\AppData\'
+            - '.ps1'
+    condition: selection
+falsepositives:
+    - Software that installs for one user and updates itself with a script
+level: high

@@ -162,6 +162,54 @@ function drawTests() {
   byId("pick-count").textContent = pickCount();
 }
 
+const LINES = ["curve-a", "curve-b", "curve-c", "curve-d"];
+function drawCurves() {
+  const actual = column(4);
+  const sets = [...methods(4).map(([name, scores], i) => [name, GeoStats.captureCurve(scores, actual), LINES[i]]), ["Best possible, in hindsight", GeoStats.captureCurve(actual, actual), "curve-best"]];
+  const limit = Math.round(areas.length * 0.2);
+  const box = byId("curve-chart");
+  const width = Math.max(280, box.clientWidth);
+  const height = 300;
+  const m = { top: 12, right: 14, bottom: 40, left: 46 };
+  const x = (i) => m.left + (i / limit) * (width - m.left - m.right);
+  const y = (v) => height - m.bottom - (v / 0.6) * (height - m.top - m.bottom);
+  const chart = svgNode("svg", { viewBox: `0 0 ${width} ${height}`, width, height, role: "img", "aria-label": `Share of reports caught when 5% of areas are picked: ${sets.map(([name, c]) => `${name} ${percent(c[pickCount()], 1)}`).join(", ")}.` });
+  [0, 0.2, 0.4, 0.6].forEach((v) => {
+    chart.append(svgNode("line", { x1: m.left, x2: width - m.right, y1: y(v), y2: y(v), class: "grid" }));
+    chart.append(svgNode("text", { x: m.left - 8, y: y(v) + 4, "text-anchor": "end", class: "chart-axis" }, percent(v)));
+  });
+  [0, 0.05, 0.1, 0.15, 0.2].forEach((v) => chart.append(svgNode("text", { x: x(v * areas.length), y: height - 20, "text-anchor": "middle", class: "chart-axis" }, percent(v))));
+  chart.append(svgNode("text", { x: (m.left + width - m.right) / 2, y: height - 4, "text-anchor": "middle", class: "chart-axis" }, "Share of areas picked"));
+  chart.append(svgNode("line", { x1: x(0), y1: y(0), x2: x(limit), y2: y(limit / areas.length), class: "curve-random" }));
+  chart.append(svgNode("line", { x1: x(pickCount()), x2: x(pickCount()), y1: m.top, y2: height - m.bottom, class: "average-line" }));
+  sets.forEach(([, curve, name]) => chart.append(svgNode("path", { d: curve.slice(0, limit + 1).map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join(""), class: `curve ${name}` })));
+  for (let i = 1; i <= limit; i += 1) {
+    const hit = svgNode("rect", { x: x(i - 0.5), y: m.top, width: x(1) - x(0), height: height - m.top - m.bottom, class: "hit" });
+    addTip(hit, [`${i} areas, ${percent(i / areas.length, 1)}`, ...sets.map(([name, c]) => `${name}: ${percent(c[i], 1)}`)]);
+    chart.append(hit);
+  }
+  box.replaceChildren(chart);
+  byId("curve-legend").replaceChildren(...sets.map(([name, , line]) => { const li = make("li"); li.append(make("span", null, `line-key ${line}`), document.createTextNode(name)); return li; }));
+}
+
+function drawGaps() {
+  const point = (n) => `${n < 0 ? "−" : "+"}${Math.abs(n * 100).toFixed(1)}`;
+  const years = [3, 4].map((year) => {
+    const actual = column(year);
+    const [base, ...others] = methods(year).map(([name, scores]) => [name, GeoStats.top(scores, pickCount())]);
+    return others.map(([name, list]) => ({ name, ...GeoStats.compareLists(base[1], list, actual) }));
+  });
+  byId("gap-rows").replaceChildren(...years[0].map((first, i) => {
+    const second = years[1][i];
+    const clear = [first, second].every((r) => r.low > 0) || [first, second].every((r) => r.high < 0);
+    const tr = make("tr");
+    const th = make("th", first.name); th.scope = "row";
+    const last = make("td"); last.append(make("span", clear ? (first.low > 0 ? "Average is better" : "Average is worse") : "Tie", clear ? "flag" : "quiet"));
+    tr.append(th, ...[first, second].map((r) => make("td", `${point(r.gap)} (${point(r.low)} to ${point(r.high)})`)), last);
+    return tr;
+  }));
+}
+
 function drawStats() {
   const total = data.crime.total;
   const values = column(4);
@@ -177,7 +225,7 @@ function drawStats() {
 function draw() {
   hideChartTip();
   document.querySelectorAll("[data-map]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.map === map.mode)));
-  drawMap(); drawChosen(); drawTrend(); drawTimes(); drawTests(); drawStats();
+  drawMap(); drawChosen(); drawTrend(); drawTimes(); drawTests(); drawCurves(); drawGaps(); drawStats();
 }
 
 function buildMap(file) {
@@ -265,7 +313,7 @@ byId("crime").addEventListener("change", (e) => {
   if (map.crime === "auto") use(saved, savedMessage()); else askCity(map.crime, saved.starts[5].slice(0, 5) + "11");
 });
 byId("refresh").addEventListener("click", () => askCity(map.crime, lastFullMonth()));
-onWidthChange(() => { if (data) drawTrend(); });
+onWidthChange(() => { if (data) { drawTrend(); drawCurves(); } });
 
 Promise.all(["data/austin-areas.json", "data/austin-auto-theft.json"].map((u) => fetch(u).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })))
   .then(([shapes, file]) => {

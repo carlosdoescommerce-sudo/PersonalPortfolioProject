@@ -172,6 +172,22 @@ function drawWarning() {
 }
 drawSweep();
 
+// Replay the attack at other speeds and from more addresses.
+function drawGrids() {
+  const results = SpraySim.grid(signins);
+  [["address", "grid-address"], ["unfamiliar", "grid-unfamiliar"]].forEach(([rule, id]) => {
+    byId(id).replaceChildren(...results.map((cells, i) => {
+      const tr = make("tr");
+      const count = SpraySim.ADDRESSES[i];
+      const th = make("th", `${count} ${count === 1 ? "address" : "addresses"}`); th.scope = "row";
+      tr.append(th, ...cells.map((c) => make("td", c[rule] ? "Caught" : "Missed", c[rule] ? "is-hit" : "")));
+      return tr;
+    }));
+  });
+  byId("grid-account").textContent = results.flat().filter((c) => c.account).length;
+}
+drawGrids();
+
 byId("stat-events").textContent = signins.length;
 byId("stat-failures").textContent = failures.length;
 byId("per-account").addEventListener("input", (e) => { rules.perAccount = Number(e.target.value); drawAlerts(); });

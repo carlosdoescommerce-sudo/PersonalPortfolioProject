@@ -129,6 +129,7 @@
           <ul class="brief-list">
             <li>A Python version repeats the cleaning, the pairs and the shuffle test with a different random generator. It also gets 11 pairs and p = 0.0005.</li>
             <li>NetworkX, a standard graph library, gives the same betweenness scores.</li>
+            <li>The whole test was run on 7,000 made-up logs with a known answer, to measure false alarms and how small a pattern it can see.</li>
             <li>The random generator has a fixed seed, so every visitor sees the same numbers.</li>
           </ul>
         </div>
@@ -141,7 +142,7 @@
           <ul class="brief-list">
             <li>The smallest p-value 2,000 shuffles can give is 0.0005. More shuffles would allow a smaller one, but would not change the decision.</li>
             <li>The window is a choice. The slider is there so a reader can see that the finding holds from 5 to 60 minutes.</li>
-            <li>The test treats calls as separate from each other apart from the date. A real caller who phones every Tuesday would need a more careful shuffle.</li>
+            <li>Shuffling keeps the set of dates, so busy weekdays stay busy. Run on 1,000 made-up logs where people keep to favorite weekdays, the test raised a false alarm in fewer than 1 in 100.</li>
           </ul>
         </div>
       </section>
@@ -150,7 +151,7 @@
         <div class="case-section-label"><span>5</span><p>Files</p></div>
         <div class="case-section-content">
           <h2 id="files-title">Read it or run it</h2>
-<div class="table-scroll" tabindex="0" role="region" aria-label="Files, scrollable table"><table class="data-table text-table"><thead><tr><th scope="col">File</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/contact-analysis.js" target="_blank" rel="noopener">js/contact-analysis.js</a></th><td>Cleaning, pairs, test and charts</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/stats.js" target="_blank" rel="noopener">js/stats.js</a></th><td>Statistics shared by three projects</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/verify_contacts.py" target="_blank" rel="noopener">analysis/verify_contacts.py</a></th><td>Independent check in Python</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/data/contact-records.csv" target="_blank" rel="noopener">data/contact-records.csv</a></th><td>The call log</td></tr></tbody></table></div>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Files, scrollable table"><table class="data-table text-table"><thead><tr><th scope="col">File</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/contact-analysis.js" target="_blank" rel="noopener">js/contact-analysis.js</a></th><td>Cleaning, pairs, test and charts</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/stats.js" target="_blank" rel="noopener">js/stats.js</a></th><td>Statistics shared by several projects</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/verify_contacts.py" target="_blank" rel="noopener">analysis/verify_contacts.py</a></th><td>Independent check in Python</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/calibrate_contacts.py" target="_blank" rel="noopener">analysis/calibrate_contacts.py</a></th><td>Measures false alarms and sensitivity</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/data/contact-records.csv" target="_blank" rel="noopener">data/contact-records.csv</a></th><td>The call log</td></tr></tbody></table></div>
           <h3 class="brief-heading">Run it</h3>
           <pre class="code-block" tabindex="0"><code>git clone https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject
 cd PersonalPortfolioProject

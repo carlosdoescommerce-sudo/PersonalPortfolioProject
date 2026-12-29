@@ -66,7 +66,7 @@
           <h2 id="question-title">What the network team asked</h2>
           <p class="case-lead">“n.grady’s account was broken into on Thursday night. Here are 40 minutes of DNS traffic from Friday morning. Is anything leaving?”</p>
           <p>DNS turns names into addresses, and almost every network lets it through. Malware can hide data in the names it asks about. The hard part is that plenty of harmless software also asks for long, strange names.</p>
-          <p>This is part 2 of the Red River case. Part 1 is the <a class="inline-link" href="signin-triage.html">sign-in log</a> and part 3 is the <a class="inline-link" href="detection-lab.html">detection lab</a>. The company and traffic are invented, but the packets are real bytes. The same file opens in Wireshark.</p>
+          <p>This is part 2 of the Red River case. Part 1 is the <a class="inline-link" href="signin-triage.html">sign-in log</a> and part 3 is the <a class="inline-link" href="detection-lab.html">detection lab</a>. The company and traffic are invented, but the packets are complete, with valid checksums, in the standard .pcap format that Wireshark reads. The capture stores the company’s local time as if it were UTC, so set Wireshark’s time display to UTC to see the same clock.</p>
         </div>
       </section>
 

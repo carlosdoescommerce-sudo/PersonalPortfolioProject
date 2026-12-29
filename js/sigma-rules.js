@@ -3,16 +3,16 @@
   const rules = [
     {
       "name": "double-extension-shortcut",
-      "text": "title: Shortcut File Disguised As A Document\nid: 7df991fd-bf34-5f85-abd1-fd8c133f6557\nstatus: experimental\ndescription: A shortcut was saved with a document extension in front of .lnk. Windows hides the real ending, so it looks like a PDF.\nauthor: Carlos Gomez\ndate: 2026-12-29\ntags:\n    - attack.defense-evasion\n    - attack.t1036.007\nlogsource:\n    category: file_event\n    product: windows\ndetection:\n    selection:\n        TargetFilename|re: '(?i)\\.(pdf|docx|xlsx|pptx|txt)\\.lnk$'\n    condition: selection\nfalsepositives:\n    - None known. Windows does not name its own shortcuts this way in synced folders\nlevel: high\n",
+      "text": "title: Runnable File Disguised As A Document\nid: 7df991fd-bf34-5f85-abd1-fd8c133f6557\nstatus: experimental\ndescription: A file was saved with a document extension in front of its real one, such as .pdf.lnk. Windows hides the real ending, so it looks like a document.\nauthor: Carlos Gomez\ndate: 2026-12-29\ntags:\n    - attack.stealth\n    - attack.t1036.007\nlogsource:\n    category: file_event\n    product: windows\ndetection:\n    selection:\n        TargetFilename|re: '(?i)\\.(pdf|docx?|xlsx?|pptx?|txt)\\s*\\.(lnk|url|hta|js|vbs|scr)$'\n    condition: selection\nfalsepositives:\n    - None known. Programs do not name files this way\nlevel: high\n",
       "rule": {
-        "title": "Shortcut File Disguised As A Document",
+        "title": "Runnable File Disguised As A Document",
         "id": "7df991fd-bf34-5f85-abd1-fd8c133f6557",
         "status": "experimental",
-        "description": "A shortcut was saved with a document extension in front of .lnk. Windows hides the real ending, so it looks like a PDF.",
+        "description": "A file was saved with a document extension in front of its real one, such as .pdf.lnk. Windows hides the real ending, so it looks like a document.",
         "author": "Carlos Gomez",
         "date": "",
         "tags": [
-          "attack.defense-evasion",
+          "attack.stealth",
           "attack.t1036.007"
         ],
         "logsource": {
@@ -21,16 +21,16 @@
         },
         "detection": {
           "selection": {
-            "TargetFilename|re": "(?i)\\.(pdf|docx|xlsx|pptx|txt)\\.lnk$"
+            "TargetFilename|re": "(?i)\\.(pdf|docx?|xlsx?|pptx?|txt)\\s*\\.(lnk|url|hta|js|vbs|scr)$"
           },
           "condition": "selection"
         },
         "falsepositives": [
-          "None known. Windows does not name its own shortcuts this way in synced folders"
+          "None known. Programs do not name files this way"
         ],
         "level": "high"
       },
-      "kql": "DeviceFileEvents\n| where FolderPath matches regex \"(?i)\\\\.(pdf|docx|xlsx|pptx|txt)\\\\.lnk$\""
+      "kql": "DeviceFileEvents\n| where FolderPath matches regex \"(?i)\\\\.(pdf|docx?|xlsx?|pptx?|txt)\\\\s*\\\\.(lnk|url|hta|js|vbs|scr)$\""
     },
     {
       "name": "any-encoded-powershell",
@@ -66,12 +66,12 @@
     },
     {
       "name": "hidden-encoded-powershell",
-      "text": "title: Hidden Encoded PowerShell Started From The Desktop\nid: 83bf5cae-3bee-56e6-a569-3bb04618b263\nstatus: experimental\ndescription: A user double-clicked something that started PowerShell with no window and an encoded command. Shortcut files made to look like documents work this way.\nauthor: Carlos Gomez\ndate: 2026-12-29\ntags:\n    - attack.execution\n    - attack.t1059.001\n    - attack.t1204.002\nlogsource:\n    category: process_creation\n    product: windows\ndetection:\n    selection_parent:\n        ParentImage|endswith: '\\explorer.exe'\n    selection_shell:\n        Image|endswith:\n            - '\\powershell.exe'\n            - '\\pwsh.exe'\n    selection_hidden:\n        CommandLine|contains:\n            - '-WindowStyle Hidden'\n            - '-w hidden'\n    selection_encoded:\n        CommandLine|contains:\n            - '-EncodedCommand'\n            - '-enc '\n    condition: all of selection_*\nfalsepositives:\n    - Administrators who start hidden scripts from desktop shortcuts\nlevel: high\n",
+      "text": "title: Hidden Or Encoded PowerShell Started From The Desktop\nid: 83bf5cae-3bee-56e6-a569-3bb04618b263\nstatus: experimental\ndescription: A user opened something that started PowerShell with no window or with an encoded command. Shortcut files made to look like documents work this way.\nauthor: Carlos Gomez\ndate: 2026-12-29\ntags:\n    - attack.execution\n    - attack.t1059.001\n    - attack.t1204.002\nlogsource:\n    category: process_creation\n    product: windows\ndetection:\n    selection_parent:\n        ParentImage|endswith: '\\explorer.exe'\n    selection_shell:\n        - Image|endswith:\n              - '\\powershell.exe'\n              - '\\pwsh.exe'\n        - OriginalFileName:\n              - 'PowerShell.EXE'\n              - 'pwsh.dll'\n    selection_hidden:\n        CommandLine|re: '(?i)\\s[-/]w[a-z]*\\s+(hidden|1)\\b'\n    selection_encoded:\n        CommandLine|re: '(?i)\\s[-/]e(c|n[a-z]*)?\\s+[a-z0-9+/=]{16,}'\n    condition: selection_parent and selection_shell and (selection_hidden or selection_encoded)\nfalsepositives:\n    - Administrators who start hidden scripts from desktop shortcuts\nlevel: high\n",
       "rule": {
-        "title": "Hidden Encoded PowerShell Started From The Desktop",
+        "title": "Hidden Or Encoded PowerShell Started From The Desktop",
         "id": "83bf5cae-3bee-56e6-a569-3bb04618b263",
         "status": "experimental",
-        "description": "A user double-clicked something that started PowerShell with no window and an encoded command. Shortcut files made to look like documents work this way.",
+        "description": "A user opened something that started PowerShell with no window or with an encoded command. Shortcut files made to look like documents work this way.",
         "author": "Carlos Gomez",
         "date": "",
         "tags": [
@@ -87,32 +87,34 @@
           "selection_parent": {
             "ParentImage|endswith": "\\explorer.exe"
           },
-          "selection_shell": {
-            "Image|endswith": [
-              "\\powershell.exe",
-              "\\pwsh.exe"
-            ]
-          },
+          "selection_shell": [
+            {
+              "Image|endswith": [
+                "\\powershell.exe",
+                "\\pwsh.exe"
+              ]
+            },
+            {
+              "OriginalFileName": [
+                "PowerShell.EXE",
+                "pwsh.dll"
+              ]
+            }
+          ],
           "selection_hidden": {
-            "CommandLine|contains": [
-              "-WindowStyle Hidden",
-              "-w hidden"
-            ]
+            "CommandLine|re": "(?i)\\s[-/]w[a-z]*\\s+(hidden|1)\\b"
           },
           "selection_encoded": {
-            "CommandLine|contains": [
-              "-EncodedCommand",
-              "-enc "
-            ]
+            "CommandLine|re": "(?i)\\s[-/]e(c|n[a-z]*)?\\s+[a-z0-9+/=]{16,}"
           },
-          "condition": "all of selection_*"
+          "condition": "selection_parent and selection_shell and (selection_hidden or selection_encoded)"
         },
         "falsepositives": [
           "Administrators who start hidden scripts from desktop shortcuts"
         ],
         "level": "high"
       },
-      "kql": "DeviceProcessEvents\n| where InitiatingProcessFolderPath endswith \"\\\\explorer.exe\" and (FolderPath endswith \"\\\\powershell.exe\" or FolderPath endswith \"\\\\pwsh.exe\") and (ProcessCommandLine contains \"-WindowStyle Hidden\" or ProcessCommandLine contains \"-w hidden\") and (ProcessCommandLine contains \"-EncodedCommand\" or ProcessCommandLine contains \"-enc \")"
+      "kql": "DeviceProcessEvents\n| where InitiatingProcessFolderPath endswith \"\\\\explorer.exe\" and ((FolderPath endswith \"\\\\powershell.exe\" or FolderPath endswith \"\\\\pwsh.exe\") or (ProcessVersionInfoOriginalFileName in~ (\"PowerShell.EXE\", \"pwsh.dll\"))) and (ProcessCommandLine matches regex \"(?i)\\\\s[-/]w[a-z]*\\\\s+(hidden|1)\\\\b\" or ProcessCommandLine matches regex \"(?i)\\\\s[-/]e(c|n[a-z]*)?\\\\s+[a-z0-9+/=]{16,}\")"
     },
     {
       "name": "task-from-user-folder",
@@ -155,6 +157,41 @@
         "level": "high"
       },
       "kql": "DeviceProcessEvents\n| where (FolderPath endswith \"\\\\schtasks.exe\" and (ProcessCommandLine contains \"/Create\" and ProcessCommandLine contains \"\\\\AppData\\\\\")) and (ProcessCommandLine contains \".ps1\" or ProcessCommandLine contains \".vbs\" or ProcessCommandLine contains \".js\")"
+    },
+    {
+      "name": "task-registered-user-script",
+      "text": "title: Scheduled Task Registered To Run A User Folder Script\nid: bef6d9c5-d3df-544c-9792-3b5d16515693\nstatus: experimental\ndescription: Windows logged a new task that starts a script from AppData. This works however the task was made, including from PowerShell with no schtasks.exe.\nauthor: Carlos Gomez\ndate: 2026-12-29\ntags:\n    - attack.persistence\n    - attack.t1053.005\nlogsource:\n    product: windows\n    service: security\ndetection:\n    selection:\n        EventID: 4698\n        TaskContent|contains|all:\n            - '\\AppData\\'\n            - '.ps1'\n    condition: selection\nfalsepositives:\n    - Software that installs for one user and updates itself with a script\nlevel: high\n",
+      "rule": {
+        "title": "Scheduled Task Registered To Run A User Folder Script",
+        "id": "bef6d9c5-d3df-544c-9792-3b5d16515693",
+        "status": "experimental",
+        "description": "Windows logged a new task that starts a script from AppData. This works however the task was made, including from PowerShell with no schtasks.exe.",
+        "author": "Carlos Gomez",
+        "date": "",
+        "tags": [
+          "attack.persistence",
+          "attack.t1053.005"
+        ],
+        "logsource": {
+          "product": "windows",
+          "service": "security"
+        },
+        "detection": {
+          "selection": {
+            "EventID": 4698,
+            "TaskContent|contains|all": [
+              "\\AppData\\",
+              ".ps1"
+            ]
+          },
+          "condition": "selection"
+        },
+        "falsepositives": [
+          "Software that installs for one user and updates itself with a script"
+        ],
+        "level": "high"
+      },
+      "kql": ""
     },
     {
       "name": "powershell-dns-outside",

@@ -3,6 +3,7 @@ const { RULES, check } = Detections;
 const editor = byId("editor");
 let activeRule = RULES[0];
 const ROW_LIMIT = 200;
+let logs = SOC_TABLES; // the original week, or one with a changed attack
 
 function showTable(table) {
   const head = make("tr");
@@ -20,7 +21,7 @@ function runEditor() {
   status.className = "run-status";
   try {
     const started = performance.now();
-    const table = Kql.execute(editor.value, SOC_TABLES);
+    const table = Kql.execute(editor.value, logs);
     const ms = performance.now() - started;
     showTable(table);
     status.textContent = `${table.rows.length} ${table.rows.length === 1 ? "row" : "rows"} in ${ms.toFixed(1)} ms${table.rows.length > ROW_LIMIT ? `, first ${ROW_LIMIT} shown` : ""}`;
@@ -88,5 +89,33 @@ byId("stat-rules").textContent = RULES.length;
 byId("run").addEventListener("click", runEditor);
 byId("restore").addEventListener("click", () => pickRule(activeRule));
 editor.addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); runEditor(); } });
+// Changed attacks: what got past the first rules, and what still gets past these.
+function useLogs(next, label) {
+  logs = next;
+  byId("log-name").textContent = label;
+  byId("log-reset").hidden = next === SOC_TABLES;
+}
+function drawVariations() {
+  const { VARIATIONS } = Variations;
+  const results = VARIATIONS.map((v) => ({ v, ...Variations.test(Kql, RULES, SOC_TABLES, v) }));
+  byId("variation-rows").replaceChildren(...results.map(({ v, first, now, tables }) => {
+    const tr = make("tr");
+    const th = make("th"); th.scope = "row";
+    const button = make("button", v.change, "link-button");
+    button.type = "button";
+    button.addEventListener("click", () => {
+      useLogs(tables, `Changed attack: ${v.change}`);
+      pickRule(RULES.find((r) => r.id === v.rules[v.rules.length - 1]));
+      byId("editor-panel").scrollIntoView();
+    });
+    th.append(button, make("small", v.step, "step-name"));
+    const cell = (caught) => { const td = make("td"); td.append(make("span", caught ? "Caught" : "Missed", caught ? "flag" : "quiet")); return td; };
+    tr.append(th, cell(first), cell(now), make("td", v.note));
+    return tr;
+  }));
+  byId("variation-count").textContent = `The first versions caught ${results.filter((r) => r.first).length} of ${results.length}. These catch ${results.filter((r) => r.now).length}.`;
+}
+byId("log-reset").addEventListener("click", () => { useLogs(SOC_TABLES, "Original week"); runEditor(); });
 pickRule(RULES[0]);
 runTests();
+drawVariations();

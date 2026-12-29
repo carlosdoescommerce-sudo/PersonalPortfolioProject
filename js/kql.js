@@ -182,6 +182,8 @@
     const floor = Math.floor(plain(value) / step) * step;
     return value instanceof Date ? new Date(floor) : value instanceof Span ? new Span(floor) : floor;
   }
+  // Kusto writes "ignore case" as (?i) at the front. JavaScript uses a flag.
+  const pattern = (text) => (text.startsWith("(?i)") ? new RegExp(text.slice(4), "i") : new RegExp(text));
   const FUNCTIONS = {
     bin, strlen: (v) => textOf(v).length, tolower: (v) => textOf(v).toLowerCase(), toupper: (v) => textOf(v).toUpperCase(),
     tostring: textOf, toint: (v) => { const n = parseInt(v, 10); return Number.isNaN(n) ? null : n; },
@@ -189,7 +191,7 @@
     round: (v, d = 0) => (v === null ? null : Math.round(v * 10 ** d) / 10 ** d), hourofday: (v) => v.getUTCHours(), not: (v) => !v,
     array_length: (v) => (Array.isArray(v) ? v.length : null),
     split: (v, by, i) => (i === undefined ? textOf(v).split(by) : [textOf(v).split(by)[i] || ""]),
-    extract: (pattern, group, v) => { const m = new RegExp(pattern).exec(textOf(v)); return m ? m[group] || "" : ""; }
+    extract: (text, group, v) => { const m = pattern(text).exec(textOf(v)); return m ? m[group] || "" : ""; }
   };
 
   function evaluate(node, row, scope) {
@@ -217,7 +219,7 @@
         const a = textOf(go(node.left)); const b = textOf(go(node.right));
         const x = a.toLowerCase(); const y = b.toLowerCase();
         const hit = { contains: () => x.includes(y), startswith: () => x.startsWith(y), endswith: () => x.endsWith(y),
-          has: () => x.split(/[^a-z0-9]+/).includes(y), matches: () => new RegExp(b).test(a) }[node.how]();
+          has: () => x.split(/[^a-z0-9]+/).includes(y), matches: () => pattern(b).test(a) }[node.how]();
         return hit !== node.not;
       }
       default: break;

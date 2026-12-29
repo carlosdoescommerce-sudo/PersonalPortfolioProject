@@ -68,6 +68,34 @@
     return { picked, caught, land, index: caught / land };
   }
 
-  const api = { normalUpper, giStar, discoveries, moran, top, areasHolding, backtest };
+  // Share of later crime caught as more areas are picked, from none to all of them.
+  function captureCurve(scores, actual) {
+    const total = actual.reduce((a, b) => a + b, 0);
+    let sum = 0;
+    return [0, ...top(scores, scores.length).map((i) => { sum += actual[i]; return sum / total; })];
+  }
+
+  // Is one list really better than another, or was it a lucky year? Redraws the year's
+  // crimes many times from the pattern that was seen and compares the two lists each time.
+  // Only four things matter about a crime: inside list A only, B only, both, or neither.
+  function compareLists(listA, listB, actual, draws = 4000, seed = 21) {
+    const inA = new Set(listA);
+    const inB = new Set(listB);
+    const total = actual.reduce((a, b) => a + b, 0);
+    let onlyA = 0;
+    let onlyB = 0;
+    actual.forEach((n, i) => { if (inA.has(i) && !inB.has(i)) onlyA += n; if (inB.has(i) && !inA.has(i)) onlyB += n; });
+    const random = Stats.seeded(seed);
+    const gaps = [];
+    for (let d = 0; d < draws; d += 1) {
+      let gap = 0;
+      for (let k = 0; k < total; k += 1) { const u = random() * total; if (u < onlyA) gap += 1; else if (u < onlyA + onlyB) gap -= 1; }
+      gaps.push(gap / total);
+    }
+    gaps.sort((a, b) => a - b);
+    return { gap: (onlyA - onlyB) / total, low: gaps[Math.floor(draws * 0.025)], high: gaps[Math.ceil(draws * 0.975) - 1] };
+  }
+
+  const api = { normalUpper, giStar, discoveries, moran, top, areasHolding, backtest, captureCurve, compareLists };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.GeoStats = api;
 })(typeof self !== "undefined" ? self : this);

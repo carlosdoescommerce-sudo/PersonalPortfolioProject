@@ -53,7 +53,7 @@
           <ol class="pipeline">
             <li><strong>Ask the city</strong><span>The browser calls the portal’s API for one crime type and five 12 month windows. Only the date, time, area and status are requested.</span></li>
             <li><strong>Group</strong><span>Reports are counted by block group, month, weekday and hour. Rows without a valid area are counted and set aside.</span></li>
-            <li><strong>Draw</strong><span>Census boundaries are projected, simplified and stored as small steps between points, which brings a 21 MB file down to 68 KB.</span></li>
+            <li><strong>Draw</strong><span>Census boundaries are projected, simplified and stored as small steps between points, so the 642 areas on this map take 68 KB.</span></li>
             <li><strong>Score</strong><span>Each area gets a hot spot score from its own count and its neighbors’.</span></li>
             <li><strong>Backtest</strong><span>Four methods pick 33 areas from earlier years. The next year decides which was right.</span></li>
           </ol>
@@ -106,6 +106,7 @@
           <ul class="brief-list">
             <li>PySAL, a standard library for spatial statistics, gives the same Gi* scores, the same 64 hot spots and the same Moran’s I.</li>
             <li>The saved copy matches the portal’s answer by SHA-256 checksum, and its totals add up five ways: year, month, hour, area and status.</li>
+            <li>The ranges around each gap are checked in Python with a different method, the exact formula for the spread of a difference.</li>
             <li>Tests cover the year windows, the time format and the grouping, using made-up rows with known answers.</li>
             <li>The neighbor list was built with PySAL from the full boundaries, before they were simplified.</li>
           </ul>

@@ -1,6 +1,6 @@
 // Endpoint Lab: one PC's process tree, the decoded command, stacking and Sigma rules.
 const KINDS = { 1: "Process started", 11: "File written", 22: "DNS lookup", 4698: "Scheduled task created" };
-const EXPECTED = { "double-extension-shortcut": ["RR-WS34", "RR-WS45"], "hidden-encoded-powershell": ["RR-WS34"], "task-from-user-folder": ["RR-WS34"], "powershell-dns-outside": ["RR-WS34"] };
+const EXPECTED = { "double-extension-shortcut": ["RR-WS34", "RR-WS45"], "hidden-encoded-powershell": ["RR-WS34"], "task-from-user-folder": ["RR-WS34"], "task-registered-user-script": ["RR-WS34"], "powershell-dns-outside": ["RR-WS34"] };
 const lab = { host: "RR-WS34", by: "guid", guid: null, rule: SIGMA_RULES[0].name };
 let events = [];
 
@@ -28,7 +28,7 @@ function drawTree() {
 function drawDetails() {
   const process = events.find((e) => e.event === 1 && e.guid === lab.guid);
   if (!process) return;
-  const facts = [["Event", `${process.id}, ${KINDS[1].toLowerCase()} (Sysmon ${process.event})`], ["Time", `${process.time} UTC`], ["Program", process.image], ["User", process.user], ["Parent", process.parentImage ? `${process.parentImage} (PID ${process.parentPid})` : "Not recorded"], ["Command", process.command]];
+  const facts = [["Event", `${process.id}, ${KINDS[1].toLowerCase()} (Sysmon ${process.event})`], ["Time", process.time], ["Program", process.image], ["User", process.user], ["Parent", process.parentImage ? `${process.parentImage} (PID ${process.parentPid})` : "Not recorded"], ["Command", process.command]];
   byId("facts").replaceChildren(...facts.map(([name, value]) => { const div = make("div"); div.append(make("dt", name), make("dd", value)); return div; }));
   const decoded = Endpoint.decodeCommand(process.command);
   byId("decoded-box").hidden = !decoded;
@@ -64,13 +64,14 @@ function drawRule() {
   const hits = Sigma.run(entry.rule, events);
   const hosts = [...new Set(hits.map((e) => e.host))].sort();
   byId("rule-text").textContent = entry.text;
-  byId("rule-kql").textContent = entry.kql || "No version for Defender. It has no standard table for DNS lookups by program, so this rule needs Sysmon.";
+  byId("rule-kql").textContent = entry.kql || (entry.name.startsWith("task") ? "pySigma has no ready conversion for this event. It reads Windows security event 4698, which Sentinel keeps in the SecurityEvent table." : "No version for Defender. It has no standard table for DNS lookups by program, so this rule needs Sysmon.");
   byId("rule-result").textContent = `${hits.length} ${hits.length === 1 ? "match" : "matches"} on ${hosts.length} ${hosts.length === 1 ? "PC" : "PCs"}: ${hosts.join(", ")}.`;
   byId("rule-verdict").textContent = {
     "double-extension-shortcut": "Two PCs. n.grady opened the file on RR-WS34. On RR-WS45, v.moss has the same file and has not opened it.",
     "any-encoded-powershell": "One attack and eight false alarms a day. The inventory agent uses encoded commands on every PC. This draft was dropped.",
-    "hidden-encoded-powershell": "The same idea with context: started from the desktop, with no window. The eight false alarms are gone.",
-    "task-from-user-folder": "Finds the moment the attacker made sure the script would come back every 30 minutes.",
+    "hidden-encoded-powershell": "The same idea with context: started from the desktop, and hidden or encoded. The false alarms from the inventory tool are gone.",
+    "task-from-user-folder": "Finds the command that made sure the script would come back every 30 minutes.",
+    "task-registered-user-script": "The same moment, seen from the other side. Windows records the new task itself, whatever program made it.",
     "powershell-dns-outside": "130 lookups that worked and 4 that failed after the PC was unplugged. This ties the traffic in the packet capture to a program."
   }[lab.rule];
 }
@@ -83,6 +84,20 @@ function drawRuleTests() {
     return JSON.stringify(hosts) === JSON.stringify(EXPECTED[entry.name]);
   });
   byId("stat-rules").textContent = `${passed.length} of ${kept.length}`;
+}
+
+// Change the attack one way at a time and run the first and current rules again.
+function drawVariations() {
+  const results = SigmaVariations.VARIATIONS.map((v) => ({ v, ...SigmaVariations.test(Sigma, SIGMA_RULES, events, v) }));
+  const cell = (caught) => { const td = make("td"); td.append(make("span", caught ? "Caught" : "Missed", caught ? "flag" : "quiet")); return td; };
+  byId("variation-rows").replaceChildren(...results.map(({ v, first, now }) => {
+    const tr = make("tr");
+    const th = make("th", v.change); th.scope = "row";
+    th.append(make("small", v.step, "step-name"));
+    tr.append(th, cell(first), cell(now), make("td", v.note));
+    return tr;
+  }));
+  byId("variation-count").textContent = `The first versions caught ${results.filter((r) => r.first).length} of ${results.length}. These catch ${results.filter((r) => r.now).length}.`;
 }
 
 function pickHost(host, guid) {
@@ -108,5 +123,5 @@ fetch("data/endpoint-log.json").then((r) => { if (!r.ok) throw new Error(r.statu
   const hosts = [...new Set(events.map((e) => e.host))].sort();
   byId("host").replaceChildren(...hosts.map((h) => { const o = make("option", h); o.value = h; return o; }));
   byId("stat-events").textContent = events.length;
-  pickHost("RR-WS34"); drawStack(); drawRule(); drawRuleTests();
+  pickHost("RR-WS34"); drawStack(); drawRule(); drawRuleTests(); drawVariations();
 }).catch(() => { byId("tree-note").textContent = "The log did not load. Try reloading the page."; });

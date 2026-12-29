@@ -9,7 +9,7 @@ import stix2
 
 ROOT = Path(__file__).resolve().parent.parent
 SPACE = uuid.UUID("6f1d7b1e-3f0a-5c1c-9b7e-2f5b0d0a1000")
-MADE = "2026-12-26T00:00:00.000Z"
+MADE = "2026-12-29T00:00:00.000Z"
 CITY = {"source_name": "City of Dallas after-action report, 2023",
         "url": "https://dallascityhall.com/DCH%20Documents/dallas-ransomware-incident-may-2023-incident-remediation-efforts-and-resolution.pdf"}
 CISA = {"source_name": "CISA and FBI advisory AA23-061A", "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-061a"}
@@ -19,12 +19,13 @@ def fixed(kind, name):
     return dict(id=f"{kind}--{uuid.uuid5(SPACE, kind + name)}", created=MADE, modified=MADE)
 
 
-# technique, ATT&CK id, URL path, seen in Dallas?
+# technique, ATT&CK id (version 20.2, December 2026), seen in Dallas?
+# The CISA advisory uses two older ids: T1562.001 is now T1685 and T1070.001 is now T1685.005.
 TECHNIQUES = [
-    ("Valid Accounts", "T1078", True), ("Remote Access Tools", "T1219", True), ("Data Encrypted for Impact", "T1486", True),
+    ("Domain Accounts", "T1078.002", True), ("Remote Access Tools", "T1219", True), ("Data Encrypted for Impact", "T1486", True),
     ("Phishing", "T1566", False), ("Remote Desktop Protocol", "T1021.001", False), ("Exploit Public-Facing Application", "T1190", False),
-    ("Group Policy Modification", "T1484.001", False), ("Disable or Modify Tools", "T1562.001", False),
-    ("Clear Windows Event Logs", "T1070.001", False), ("Protocol Tunneling", "T1572", False),
+    ("Group Policy Modification", "T1484.001", False), ("Disable or Modify Tools", "T1685", False),
+    ("Clear Windows Event Logs", "T1685.005", False), ("Protocol Tunneling", "T1572", False),
 ]
 
 author = stix2.Identity(name="Carlos Gomez portfolio", identity_class="individual", **fixed("identity", "author"))

@@ -1,10 +1,10 @@
 // sigma.js: runs Sigma rules against events in the browser.
 // Covers what the lab rules use: field lists, the modifiers contains, startswith, endswith,
-// re and all, and conditions with and, or, not, brackets, "1 of" and "all of".
+// re and all, lists of blocks, and conditions with and, or, not, brackets, "1 of" and "all of".
 (function (root) {
   const CATEGORY = { process_creation: 1, file_event: 11, dns_query: 22 };
   // Sigma's field names on the left, this log's on the right.
-  const FIELDS = { Image: "image", ParentImage: "parentImage", CommandLine: "command", TargetFilename: "target", QueryName: "query", User: "user" };
+  const FIELDS = { EventID: "event", TaskContent: "command", OriginalFileName: "original", Image: "image", ParentImage: "parentImage", CommandLine: "command", TargetFilename: "target", QueryName: "query", User: "user" };
 
   function testValue(actual, wanted, kind) {
     if (actual === undefined || actual === null) return wanted === null;
@@ -19,6 +19,7 @@
 
   // Every field in a selection must match. Several values for one field mean "any", or "all" if asked.
   function selection(block, event) {
+    if (Array.isArray(block)) return block.some((one) => selection(one, event)); // a list of blocks: any one will do
     return Object.entries(block).every(([key, value]) => {
       const [name, ...modifiers] = key.split("|");
       if (!FIELDS[name]) throw new Error(`The field ${name} is not in this log`);
@@ -57,9 +58,11 @@
   }
 
   function run(rule, events) {
-    const kind = CATEGORY[rule.logsource.category];
+    const { category, service } = rule.logsource;
+    if (!CATEGORY[category] && service !== "security") throw new Error("This log has nothing for that rule");
+    const belongs = (event) => (service === "security" ? event.event >= 4000 : event.event === CATEGORY[category]);
     const { condition: text, ...blocks } = rule.detection;
-    return events.filter((event) => event.event === kind
+    return events.filter((event) => belongs(event)
       && condition(text, Object.fromEntries(Object.entries(blocks).map(([name, block]) => [name, selection(block, event)]))));
   }
 
