@@ -207,3 +207,5 @@ tbody th{font-weight:600}
   body{background:white}
   #paper{display:block;margin:12mm;white-space:pre-wrap;font:11pt/1.45 Georgia}
 }
+.site-note-only{max-width:1520px;margin:auto;padding:0 clamp(14px,2.6vw,38px) 24px;color:var(--muted);font-size:14px}
+@media print{.site-note-only{display:none}}

@@ -121,7 +121,7 @@ def attack(browser):
             page.evaluate("localStorage.clear()")
             page.close()
         # Text boxes and search fields on every page that has them
-        for name in ("competing-hypotheses.html", "detection-lab.html", "jail-records-sql.html", "role-match.html", "knowledge-base-case-study.html", "workbench/library.html", "workbench/reports.html", "workbench/brief.html"):
+        for name in ("competing-hypotheses.html", "detection-lab.html", "jail-records-sql.html", "role-match.html", "knowledge-base-case-study.html", "real-attack-test.html", "workbench/library.html", "workbench/reports.html", "workbench/brief.html"):
             page = context.new_page()
             page.goto(BASE + name)
             page.wait_for_load_state("networkidle")

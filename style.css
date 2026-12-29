@@ -189,6 +189,8 @@ p:last-child,ul:last-child,dl:last-child{margin-bottom:0}
 .site-footer p span{color:var(--line-strong)}
 .site-footer a{font-weight:600;text-decoration:none}
 .site-footer a:hover{color:var(--ink)}
+.site-footer{flex-wrap:wrap}
+.site-footer .site-note{flex:1 0 100%;max-width:none;font-family:"Manrope",Arial,sans-serif;font-size:0.8rem;line-height:1.55;text-transform:none}
 .js .reveal{opacity:0;transform:translateY(18px);transition:opacity 600ms ease,transform 600ms ease}
 .js .reveal.is-visible{opacity:1;transform:none}
 @media (max-width:1050px){.site-header{grid-template-columns:1fr auto}

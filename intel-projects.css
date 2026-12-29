@@ -376,3 +376,37 @@ th>.swatch{display:inline-block;width:0.85rem;height:0.85rem;margin-right:0.5rem
 .pipeline.checks li{grid-template-columns:minmax(0,1fr)}
 .data-table.numbered th:first-child{width:2.5rem;padding-right:0.5rem}
 .data-table.numbered td:nth-child(2){min-width:240px}
+
+/* New York City Jail Attacks */
+.week-line.faint{stroke:var(--line-strong);stroke-width:1.5}
+.step-line{stroke:var(--unit-b);stroke-width:3.5;stroke-linecap:round}
+.chance-band{fill:color-mix(in srgb,var(--unit-a) 22%,transparent)}
+.rate-dot.dark{fill:var(--ink)}
+.halo{paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}
+.mode-group{flex-wrap:wrap}
+.control-bar select{min-width:0;max-width:100%}
+#rule-rows th{white-space:nowrap}
+#rule-rows .flag{margin-left:0.35rem}
+
+/* Real Attack Test */
+.score-dot{fill:var(--mark);stroke:var(--mark);stroke-width:2.5}
+.score-dot.known{fill:var(--surface)}
+.mark-older{--mark:var(--line-strong)}
+.mark-one{--mark:var(--unit-a)}
+.mark-two{--mark:var(--unit-b)}
+.mark-public{--mark:var(--ink)}
+.range-line.mark-older,.range-line.mark-one,.range-line.mark-two,.range-line.mark-public{stroke:var(--mark)}
+.chart-axis.halo{stroke-width:4px}
+.is-missed{color:var(--muted)}
+.total-row th,.total-row td{border-top:2px solid var(--line-strong);font-weight:800}
+.tall{max-height:460px;overflow:auto;border-block:1px solid var(--line-strong)}
+.tall thead th{position:sticky;top:0;background:var(--surface)}
+.control-bar input[type="search"]{min-width:0;min-height:2.6rem;padding-inline:0.6rem;border:1px solid var(--line-strong);border-radius:0;background:var(--surface);color:var(--ink);font:inherit}
+.dot-key{display:inline-block;width:0.8rem;height:0.8rem;border:2.5px solid var(--ink);border-radius:50%;vertical-align:-0.1rem}
+.dot-key.full{background:var(--ink)}
+.tool-panel .control-bar{margin-block:1rem}
+.control-bar label{min-width:0}
+.control-bar label select,.control-bar label input[type="search"]{flex:0 1 auto;width:auto}
+.score-table{margin-top:0.75rem}
+.score-table summary{font-weight:700;cursor:pointer}
+@media (max-width:640px){.control-bar{flex-wrap:nowrap}}

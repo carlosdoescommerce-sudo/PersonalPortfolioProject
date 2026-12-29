@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- head:start -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="canonical" href="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/notes/jail-attacks.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Carlos Gomez">
+  <meta property="og:title" content="How Jail Attack Patterns is built">
+  <meta property="og:description" content="How the Jail Attack Patterns project by Carlos Gomez works: the data path, the key code, the checks and the trade-offs.">
+  <meta property="og:url" content="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/notes/jail-attacks.html">
+  <meta property="og:image" content="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/previews/jail-attacks.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="How Jail Attack Patterns is built">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <!-- head:end -->
+  <meta name="description" content="How the Jail Attack Patterns project by Carlos Gomez works: the data path, the key code, the checks and the trade-offs.">
+  <title>How Jail Attack Patterns is built | Carlos Gomez</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../case-study.css">
+  <link rel="stylesheet" href="../intel-projects.css">
+  <script src="../script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <a class="wordmark" href="../index.html" aria-label="CG Carlos Gomez, home">
+      <span class="wordmark-mark" aria-hidden="true">CG</span>
+      <span class="wordmark-text">Carlos Gomez</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="../index.html" data-nav="home">Home</a>
+      <a href="../projects.html" data-nav="projects">Projects</a>
+      <a href="../about.html" data-nav="about">About</a>
+      <a href="../resume.html" data-nav="resume">Resume</a>
+    </nav>
+
+    <button class="theme-button" id="theme-button" type="button" aria-label="Switch to dark theme">
+      <span class="theme-dot" aria-hidden="true"></span>
+      <span id="theme-label">Dark</span>
+    </button>
+  </header>
+
+  <main id="main-content">
+    <article class="case-study">
+      <header class="case-hero">
+        <a class="case-back" href="../jail-attacks.html">← Back to the project</a>
+        <p class="eyebrow">How it’s built · From city records to a staffing answer</p>
+        <div class="case-hero-grid"><div>
+          <h1>Jail Attack Patterns</h1>
+          <p class="case-intro">Public counts from New York City, a small statistics library, and a page that reruns the test each time a button is pressed.</p>
+        </div></div>
+      </header>
+
+      <section class="case-section" id="path" aria-labelledby="path-title">
+        <div class="case-section-label"><span>1</span><p>Path</p></div>
+        <div class="case-section-content">
+          <h2 id="path-title">From input to answer</h2>
+          <ol class="pipeline">
+            <li><strong>Download</strong><span>A script asks the city’s open data service for dates, jails and monthly totals. No row about a person is requested.</span></li>
+            <li><strong>Clean</strong><span>Reports from one jail within an hour are joined. Times stay in New York’s own clock.</span></li>
+            <li><strong>Estimate people</strong><span>Arrivals, releases and published averages become a monthly head count.</span></li>
+            <li><strong>Test</strong><span>The browser shuffles 2,345 attacks 999 times, inside the month, the fortnight or the whole period.</span></li>
+            <li><strong>Forecast</strong><span>Seven simple rules compete on early years, and the winner is scored on later ones.</span></li>
+            <li><strong>Check</strong><span>NumPy repeats everything without the browser code.</span></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="case-section" id="code" aria-labelledby="code-title">
+        <div class="case-section-label"><span>2</span><p>Code</p></div>
+        <div class="case-section-content">
+          <h2 id="code-title">The parts that matter</h2>
+          <h3 class="brief-heading">Shuffle inside the month</h3>
+          <p>This is the whole argument. Each attack gets a range of days it may move to, and the range decides what the test can see.</p>
+          <pre class="code-block" tabindex="0"><code>  function rooms(kind, days, starts) {
+    const end = starts.at(-1);
+    if (kind === "any") { const low = Math.min(...days); const high = Math.max(...days) + 1; return () =&gt; [low, high]; }
+    if (kind === "month") return (day) =&gt; { let m = 0; while (starts[m + 1] &lt;= day) m += 1; return [starts[m], starts[m + 1]]; };
+    return (day) =&gt; { const low = Math.floor(day / 14) * 14; return [low, Math.min(end, low + 14)]; };
+  }
+
+</code></pre>
+          <p class="code-from">From <a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/jail-attacks.js" target="_blank" rel="noopener">js/jail-attacks.js</a></p>
+          <h3 class="brief-heading">Find the steps</h3>
+          <p>The cheapest way to cut the first 50 months builds on the cheapest way to cut the first 40. That lets it try every cut without trying every combination.</p>
+          <pre class="code-block" tabindex="0"><code>    for (let end = shortest; end &lt;= n; end += 1) {
+      for (let start = 0; start &lt;= end - shortest; start += 1) {
+        const total = best[start] + cost(start, end) + charge;
+        if (total &lt; best[end]) { best[end] = total; from[end] = start; }
+      }
+    }
+    const steps = [];</code></pre>
+          <p class="code-from">From <a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/jail-attacks.js" target="_blank" rel="noopener">js/jail-attacks.js</a></p>
+          <h3 class="brief-heading">Plant a fake effect</h3>
+          <p>A test that finds little has to show it could have found more. This makes records with a known share of follow-ups.</p>
+          <pre class="code-block" tabindex="0"><code>    for _ in range(60):
+        fake = []
+        for v in jails:
+            v = shuffle(v)
+            pick = rng.random(len(v)) &lt; share
+            v[pick] = np.minimum(rng.choice(v, pick.sum()) + rng.integers(1, 8, pick.sum()), days - 1)
+            fake.append(v)</code></pre>
+          <p class="code-from">From <a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/verify_jail_attacks.py" target="_blank" rel="noopener">analysis/verify_jail_attacks.py</a></p>
+        </div>
+      </section>
+
+      <section class="case-section" id="checks" aria-labelledby="checks-title">
+        <div class="case-section-label"><span>3</span><p>Checks</p></div>
+        <div class="case-section-content">
+          <h2 id="checks-title">How it was checked</h2>
+          <ul class="brief-list">
+            <li>The city’s counts were compared with two other public sources. 24 of 25 months match exactly, and the last is off by one.</li>
+            <li>The download code was run against the live service and gave exactly the same 21,370 characters as the saved file.</li>
+            <li>The Python version finds the same steps, the same pairs and the same forecast scores.</li>
+            <li>With no fake effect planted, the test raised a false alarm about as often as it should, 1 time in 20.</li>
+            <li>The tests include made-up jails with known answers, such as a rate that jumps on a known month.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="case-section" id="choices" aria-labelledby="choices-title">
+        <div class="case-section-label"><span>4</span><p>Choices</p></div>
+        <div class="case-section-content">
+          <h2 id="choices-title">Choices and trade-offs</h2>
+          <ul class="brief-list">
+            <li>The simplest comparison uses random days from the whole period and reports a strong chain effect. It is wrong, and it stays as the first button so the mistake can be seen.</li>
+            <li>Shuffling inside a month hides any effect that lasts longer than a month. The two week version is stricter still. All three are shown.</li>
+            <li>The jail is the smallest place in the data. That is stated next to the finding because it changes what a supervisor should do with it.</li>
+            <li>A more complex forecast was left out. With two or three attacks a week across nine jails, a plain average is hard to beat and easy to explain.</li>
+            <li>Closed jails stay in the table. They drop out of the forecast by themselves once their recent weeks are empty.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="case-section" id="files" aria-labelledby="files-title">
+        <div class="case-section-label"><span>5</span><p>Files</p></div>
+        <div class="case-section-content">
+          <h2 id="files-title">Read it or run it</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Files, scrollable table"><table class="data-table text-table"><thead><tr><th scope="col">File</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/jail-attacks.js" target="_blank" rel="noopener">js/jail-attacks.js</a></th><td>The statistics</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/jail-attacks-page.js" target="_blank" rel="noopener">js/jail-attacks-page.js</a></th><td>The charts and controls</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/data/nyc-jails.json" target="_blank" rel="noopener">data/nyc-jails.json</a></th><td>The counts</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/nyc_jails_fetch.js" target="_blank" rel="noopener">analysis/nyc_jails_fetch.js</a></th><td>Download the data again</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/verify_jail_attacks.py" target="_blank" rel="noopener">analysis/verify_jail_attacks.py</a></th><td>The NumPy check</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/tests/jail.test.js" target="_blank" rel="noopener">tests/jail.test.js</a></th><td>Tests</td></tr></tbody></table></div>
+          <h3 class="brief-heading">Run it</h3>
+          <pre class="code-block" tabindex="0"><code>git clone https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject
+cd PersonalPortfolioProject
+node --test tests/jail.test.js
+pip install numpy
+python3 analysis/verify_jail_attacks.py
+node analysis/nyc_jails_fetch.js &gt; fresh.json   # needs a connection</code></pre>
+        </div>
+      </section>
+
+      <section class="case-section" id="references" aria-labelledby="references-title">
+        <div class="case-section-label"><span>6</span><p>References</p></div>
+        <div class="case-section-content">
+          <h2 id="references-title">What the methods rest on</h2>
+          <ul class="brief-list">
+            <li><a class="inline-link" href="https://data.cityofnewyork.us/Public-Safety/Inmate-Incidents-Slashing-and-Stabbing/gakf-suji" target="_blank" rel="noopener">New York City Department of Correction, Inmate Incidents: Slashing and Stabbing</a>. The incidents. The same service has the fights, arrivals and releases.</li>
+            <li><a class="inline-link" href="https://www.nyc.gov/assets/operations/downloads/pdf/mmr2025/doc.pdf" target="_blank" rel="noopener">Mayor’s Management Report, Department of Correction</a>. Yearly average of people held, and yearly totals.</li>
+            <li><a class="inline-link" href="https://www.nyc.gov/assets/boc/downloads/pdf/Meetings/2022/October/violence-statistics-october-2022.pdf" target="_blank" rel="noopener">Board of Correction, Violence Statistics, October 2022</a>. The separate monthly counts used as a check.</li>
+            <li><a class="inline-link" href="https://doi.org/10.2307/2985220" target="_blank" rel="noopener">Knox, The Detection of Space-Time Interactions, Journal of the Royal Statistical Society C 13(1), 1964</a>. Counting close pairs and comparing them with chance.</li>
+            <li><a class="inline-link" href="https://doi.org/10.1093/bjc/43.3.615" target="_blank" rel="noopener">Townsley, Homel and Chaseling, Infectious Burglaries: A Test of the Near Repeat Hypothesis, British Journal of Criminology 43(3), 2003</a>. The same question asked about burglaries.</li>
+            <li><a class="inline-link" href="https://doi.org/10.2202/1544-6115.1585" target="_blank" rel="noopener">Phipson and Smyth, Permutation P-values Should Never Be Zero, Statistical Applications in Genetics and Molecular Biology 9(1), 2010</a>. Why one is added to both counts.</li>
+          </ul>
+        </div>
+      </section>
+
+      <aside class="case-next" aria-label="Back to">
+        <div><p class="section-kicker">Back to</p><h2>Jail Attack Patterns</h2></div>
+        <a class="button button-light" href="../jail-attacks.html">Open the project <span aria-hidden="true">→</span></a>
+      </aside>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-identity">
+      <p>Carlos Gomez <span>/</span> Jail Attack Patterns, how it’s built</p>
+      <div class="footer-contact">
+        <a href="mailto:carlosdoescommerce@gmail.com">carlosdoescommerce@gmail.com</a>
+      </div>
+    </div>
+    <a href="#main-content">Back to top <span aria-hidden="true">↑</span></a>
+    <p class="site-note">This is a personal website. The views are my own and do not represent my employer, the U.S. Army or the Department of Defense.</p>
+  </footer>
+</body>
+</html>

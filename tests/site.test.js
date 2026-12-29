@@ -86,6 +86,6 @@ test("build steps are pinned to exact commits and versions", () => {
 test("the project library lists every project and its build page", () => {
   const library = read("projects.html");
   for (const page of pages.filter((p) => p.startsWith("notes/"))) assert.ok(library.includes(`href="${page}"`), page);
-  const shown = { intelligence: 8, security: 6, coursework: 3 };
+  const shown = { intelligence: 9, security: 7, coursework: 3 };
   for (const [category, count] of Object.entries(shown)) assert.equal(library.split(`data-category="${category}"`).length - 1, count, category);
 });

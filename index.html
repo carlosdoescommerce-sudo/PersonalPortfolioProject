@@ -224,8 +224,8 @@
           <h2>Finished Work</h2>
 
           <p>
-            Six to start with. Austin and Dallas use real public records. The
-            other cases are fictional.
+            Six to start with. Four use real public records or real attack
+            recordings. Red River and the SQL case are fictional.
           </p>
         </div>
       </div>
@@ -251,6 +251,52 @@
 
           <a class="card-link" href="austin-auto-theft.html">
             Open the map <span aria-hidden="true">→</span>
+          </a>
+        </article>
+
+        <article class="work-card reveal">
+          <div class="work-card-top">
+            <span>Security</span>
+            <span>Detection engineering</span>
+          </div>
+
+          <h3>Real Attack Test</h3>
+
+          <p>
+            Detection rules written on one set of recorded attacks, locked, then scored on 428 recordings from other people. The drop is the finding.
+          </p>
+
+          <ul class="tag-list" aria-label="Methods">
+            <li>Sigma</li>
+            <li>542 recordings</li>
+            <li>DuckDB</li>
+          </ul>
+
+          <a class="card-link" href="real-attack-test.html">
+            See the scores <span aria-hidden="true">→</span>
+          </a>
+        </article>
+
+        <article class="work-card reveal">
+          <div class="work-card-top">
+            <span>Intelligence</span>
+            <span>Crime analysis</span>
+          </div>
+
+          <h3>Jail Attack Patterns</h3>
+
+          <p>
+            After a stabbing, should a jail expect another? Nearly nine years of real New York City records, and a test that separates chains from bad months.
+          </p>
+
+          <ul class="tag-list" aria-label="Methods">
+            <li>Real data</li>
+            <li>Permutation test</li>
+            <li>Backtesting</li>
+          </ul>
+
+          <a class="card-link" href="jail-attacks.html">
+            Open the project <span aria-hidden="true">→</span>
           </a>
         </article>
 
@@ -303,52 +349,6 @@
         <article class="work-card reveal">
           <div class="work-card-top">
             <span>Intelligence</span>
-            <span>Link analysis</span>
-          </div>
-
-          <h3>Contact Pattern Analysis</h3>
-
-          <p>
-            Is one phone number passing messages between jail units? A permutation test checks the pattern against chance.
-          </p>
-
-          <ul class="tag-list" aria-label="Methods">
-            <li>Permutation test</li>
-            <li>Graph centrality</li>
-            <li>Call records</li>
-          </ul>
-
-          <a class="card-link" href="contact-analysis.html">
-            Open the project <span aria-hidden="true">→</span>
-          </a>
-        </article>
-
-        <article class="work-card reveal">
-          <div class="work-card-top">
-            <span>Security</span>
-            <span>Endpoint investigation</span>
-          </div>
-
-          <h3>Endpoint Lab</h3>
-
-          <p>
-            Rebuilds a morning on an office PC from process logs and finds a second victim before anything happens there.
-          </p>
-
-          <ul class="tag-list" aria-label="Methods">
-            <li>Process trees</li>
-            <li>Sigma rules</li>
-            <li>Stacking</li>
-          </ul>
-
-          <a class="card-link" href="endpoint-lab.html">
-            Open the lab <span aria-hidden="true">→</span>
-          </a>
-        </article>
-
-        <article class="work-card reveal">
-          <div class="work-card-top">
-            <span>Intelligence</span>
             <span>Open source</span>
           </div>
 
@@ -390,10 +390,10 @@
       </div>
 
       <dl class="proof-row reveal">
-        <div><dt>Automated tests</dt><dd>135</dd></div>
-        <div><dt>Python checks</dt><dd>9</dd></div>
-        <div><dt>Real police reports mapped</dt><dd>25,136</dd></div>
-        <div><dt>Attempts to break this site</dt><dd>121</dd></div>
+        <div><dt>Automated tests</dt><dd>151</dd></div>
+        <div><dt>Python checks</dt><dd>10</dd></div>
+        <div><dt>Real attack recordings tested</dt><dd>542</dd></div>
+        <div><dt>Attempts to break this site</dt><dd>126</dd></div>
       </dl>
 
       <a class="wide-link reveal" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject" target="_blank" rel="noopener">
@@ -419,9 +419,11 @@
           <div><dt>SQL</dt><dd><a class="inline-link" href="jail-records-sql.html">Jail Records in SQL</a><span>Joins, window functions, recursion and indexes</span></dd></div>
           <div><dt>28 CFR Part 23</dt><dd><a class="inline-link" href="jail-records-sql.html#rule">Jail Records in SQL</a><span>An audit of who may be kept in an intelligence file</span></dd></div>
           <div><dt>Link and call analysis</dt><dd><a class="inline-link" href="contact-analysis.html">Contact Pattern Analysis</a><span>Tested against chance, exported for link chart tools</span></dd></div>
+          <div><dt>Patterns over time</dt><dd><a class="inline-link" href="jail-attacks.html">Jail Attack Patterns</a><span>2,495 real incidents, change points and a tested forecast</span></dd></div>
           <div><dt>Statistics for small numbers</dt><dd><a class="inline-link" href="incident-rates.html">Jail Incident Rates</a><span>Exact tests, control chart and power</span></dd></div>
           <div><dt>Structured analysis</dt><dd><a class="inline-link" href="competing-hypotheses.html">Competing Hypotheses</a><span>Two methods, with ICD 203 likelihood terms</span></dd></div>
           <div><dt>Intelligence writing</dt><dd><a class="inline-link" href="dallas-ransomware-brief.html">Dallas Ransomware Brief</a><span>Key judgments, confidence levels and source notes</span></dd></div>
+          <div><dt>Detection engineering</dt><dd><a class="inline-link" href="real-attack-test.html">Real Attack Test</a><span>65 Sigma rules, scored on 542 recorded attacks</span></dd></div>
           <div><dt>KQL and alert tuning</dt><dd><a class="inline-link" href="detection-lab.html">Detection Lab</a><span>Eight rules, tested against 15 changed attacks</span></dd></div>
           <div><dt>Endpoint logs and Sigma</dt><dd><a class="inline-link" href="endpoint-lab.html">Endpoint Lab</a><span>Six rules checked with pySigma</span></dd></div>
           <div><dt>Packet and DNS analysis</dt><dd><a class="inline-link" href="dns-packet-lab.html">DNS Packet Lab</a><span>Raw bytes to a rebuilt file</span></dd></div>
@@ -465,6 +467,7 @@
     <a href="#main-content">
       Back to top <span aria-hidden="true">↑</span>
     </a>
+    <p class="site-note">This is a personal website. The views are my own and do not represent my employer, the U.S. Army or the Department of Defense.</p>
   </footer>
 </body>
 </html>

@@ -28,6 +28,7 @@ jobs:
       - run: python analysis/verify_incidents.py
       - run: python analysis/verify_contacts.py
       - run: python analysis/verify_austin.py
+      - run: python analysis/verify_jail_attacks.py
       - run: python analysis/verify_sql.py
       - run: python analysis/verify_sigma.py
       - run: python analysis/verify_role_match.py

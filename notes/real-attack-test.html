@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- head:start -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="canonical" href="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/notes/real-attack-test.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Carlos Gomez">
+  <meta property="og:title" content="How Real Attack Test is built">
+  <meta property="og:description" content="How the Real Attack Test project by Carlos Gomez works: the data path, the key code, the checks and the trade-offs.">
+  <meta property="og:url" content="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/notes/real-attack-test.html">
+  <meta property="og:image" content="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/previews/real-attack-test.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="How Real Attack Test is built">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <!-- head:end -->
+  <meta name="description" content="How the Real Attack Test project by Carlos Gomez works: the data path, the key code, the checks and the trade-offs.">
+  <title>How Real Attack Test is built | Carlos Gomez</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../case-study.css">
+  <link rel="stylesheet" href="../intel-projects.css">
+  <script src="../script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <a class="wordmark" href="../index.html" aria-label="CG Carlos Gomez, home">
+      <span class="wordmark-mark" aria-hidden="true">CG</span>
+      <span class="wordmark-text">Carlos Gomez</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="../index.html" data-nav="home">Home</a>
+      <a href="../projects.html" data-nav="projects">Projects</a>
+      <a href="../about.html" data-nav="about">About</a>
+      <a href="../resume.html" data-nav="resume">Resume</a>
+    </nav>
+
+    <button class="theme-button" id="theme-button" type="button" aria-label="Switch to dark theme">
+      <span class="theme-dot" aria-hidden="true"></span>
+      <span id="theme-label">Dark</span>
+    </button>
+  </header>
+
+  <main id="main-content">
+    <article class="case-study">
+      <header class="case-hero">
+        <a class="case-back" href="../real-attack-test.html">← Back to the project</a>
+        <p class="eyebrow">How it’s built · Making it hard to fool myself</p>
+        <div class="case-hero-grid"><div>
+          <h1>Real Attack Test</h1>
+          <p class="case-intro">Three public collections, seven normal computers, one query engine, and a written plan that was saved before each test.</p>
+        </div></div>
+      </header>
+
+      <section class="case-section" id="path" aria-labelledby="path-title">
+        <div class="case-section-label"><span>1</span><p>Path</p></div>
+        <div class="case-section-content">
+          <h2 id="path-title">From input to answer</h2>
+          <ol class="pipeline">
+            <li><strong>Collect</strong><span>A script downloads fixed versions of the recordings, the normal logs and the public rules.</span></li>
+            <li><strong>Load</strong><span>Event files and exported logs are read into one set of tables, one per kind of event. Nothing in them is ever run.</span></li>
+            <li><strong>Translate</strong><span>pySigma turns every rule into SQL. The same path is used for my rules and the public ones.</span></li>
+            <li><strong>Practice</strong><span>Rules are written on the first collection and quieted on three normal computers.</span></li>
+            <li><strong>Lock</strong><span>The plan and the rules are saved to the public history.</span></li>
+            <li><strong>Score</strong><span>The next collection is opened and every rule set is scored the same way.</span></li>
+            <li><strong>Repeat</strong><span>The lessons go into version 2, which is locked and scored on a third collection.</span></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="case-section" id="code" aria-labelledby="code-title">
+        <div class="case-section-label"><span>2</span><p>Code</p></div>
+        <div class="case-section-content">
+          <h2 id="code-title">The parts that matter</h2>
+          <h3 class="brief-heading">One rule</h3>
+          <p>Attackers often take over a Windows service instead of making a new one. This rule watches the setting that says which program a service starts.</p>
+          <pre class="code-block" tabindex="0"><code>title: Existing Service Told To Run Something Else
+id: 788c1018-23d1-5e8a-bb3b-8ba46eb45c86
+status: test
+description: The program behind a Windows service was changed to a shell or a file from a writable folder.
+author: Carlos Gomez
+date: '2026-12-29'
+tags:
+- attack.persistence
+- attack.t1543.003
+logsource:
+  category: registry_set
+  product: windows
+detection:
+  selection_key:
+    TargetObject|re: (?i)\\services\\[^\\]+\\(imagepath|parameters\\servicedll|failurecommand)$
+  selection_value:
+    Details|re: (?i)(powershell|%comspec%|cmd(\.exe)?\s*/|^"?[a-z]:\\users\\|\\temp\\|\\programdata\\|\\\\127\.0\.0\.1|admin\$|psexesvc|\\windows\\tasks\\)
+  filter_defender:
+    Details|contains:
+    - \ProgramData\Microsoft\Windows Defender\
+  condition: selection_key and selection_value and not filter_defender
+falsepositives:
+- Installers that run a service from ProgramData
+level: high</code></pre>
+          <p class="code-from">From <a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/detections/real-attacks/round-2/service-command-changed.yml" target="_blank" rel="noopener">detections/real-attacks/round-2/service-command-changed.yml</a></p>
+          <h3 class="brief-heading">Rules become SQL, carefully</h3>
+          <p>Changing the SQL with search and replace also changed text inside the rules, which broke eleven of them. The text is now taken out first and put back at the end.</p>
+          <pre class="code-block" tabindex="0"><code>def where(sql):
+    s, keep = sql.split(' WHERE ',1)[1], []
+    s = LIT.sub(lambda m: (keep.append(m[0]), f"\x01{len(keep)-1}\x02")[1], s)  # text stays untouched
+    s = re.sub(r'\bBinary\b', '"Binary"', s)
+    s = re.sub(r'\bLIKE\b','ILIKE',s)
+    s = re.sub(COL+r' REGEXP (\x01\d+\x02)', r'regexp_matches(\1,\2)', s)
+    s = re.sub(COL+r' IS NOT NULL', r"\1&lt;&gt;''", s); s = re.sub(COL+r' IS NULL', r"\1=''", s)
+    s = re.sub(COL+r'\s*=\s*(\x01\d+\x02)', r'lower(\1)=lower(\2)', s)
+    s = re.sub(COL+r'\s*=\s*(-?\d+)\b', r"\1='\2'", s)
+    s = re.sub(COL+r'\s*(&lt;=|&gt;=|&lt;|&gt;)\s*(-?\d+)\b', r"TRY_CAST(\1 AS DOUBLE)\2\3", s)
+    return re.sub('\x01(\\d+)\x02', lambda m: keep[int(m[1])], s)</code></pre>
+          <p class="code-from">From <a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/real_attacks/engine.py" target="_blank" rel="noopener">analysis/real_attacks/engine.py</a></p>
+          <h3 class="brief-heading">Compare only where they disagree</h3>
+          <p>When two rule sets catch the same recording, it says nothing about which is better. The test counts the recordings that only one of them caught.</p>
+          <pre class="code-block" tabindex="0"><code>def mcnemar(a, b, recordings):
+    """Two-sided exact test on the recordings that only one of the two rule sets caught."""
+    x, y = sum(r in a and r not in b for r in recordings), sum(r in b and r not in a for r in recordings)
+    n = x + y
+    return {"onlyFirst": x, "onlySecond": y, "p": min(1, 2 * sum(comb(n, i) for i in range(min(x, y) + 1)) / 2 ** n) if n else 1}</code></pre>
+          <p class="code-from">From <a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/real_attacks/score.py" target="_blank" rel="noopener">analysis/real_attacks/score.py</a></p>
+        </div>
+      </section>
+
+      <section class="case-section" id="checks" aria-labelledby="checks-title">
+        <div class="case-section-label"><span>3</span><p>Checks</p></div>
+        <div class="case-section-content">
+          <h2 id="checks-title">How it was checked</h2>
+          <ul class="brief-list">
+            <li>The order can be checked. The commit with each version of the rules is older than the results that use it.</li>
+            <li>A small test runs the page’s numbers against the results file, and another confirms every rule in the file exists and has the level and technique shown.</li>
+            <li>All 107 rule files pass the checks that come with pySigma. Its technique check needs a download, so the technique numbers were compared with the public rules instead.</li>
+            <li>In an earlier draft, one rule matched attack tools by their file names. It scored well because the lab’s files had those names, so it was cut back.</li>
+            <li>All three collections were scored a second time, with more detail saved. Every count of caught recordings came out the same.</li>
+            <li>ATT&amp;CK renumbered some techniques in 2026. The plan lists the tags that were updated afterward and the one score it changed.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="case-section" id="choices" aria-labelledby="choices-title">
+        <div class="case-section-label"><span>4</span><p>Choices</p></div>
+        <div class="case-section-content">
+          <h2 id="choices-title">Choices and trade-offs</h2>
+          <ul class="brief-list">
+            <li>My rules lost to the public ones, and the page says so first. Knowing when to use someone else’s work is part of the job.</li>
+            <li>A rule that fires on a side effect still counts in the main score. The stricter score is shown next to it so nobody has to take the generous one.</li>
+            <li>The normal computers were used up in round two. A third round would need new ones.</li>
+            <li>DuckDB was chosen because it can search 6.4 million normal events from plain files, with no server to set up.</li>
+            <li>Recordings are not stored in this project. Some have a license that would apply to the whole repository, and all of them are easy to download again.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="case-section" id="files" aria-labelledby="files-title">
+        <div class="case-section-label"><span>5</span><p>Files</p></div>
+        <div class="case-section-content">
+          <h2 id="files-title">Read it or run it</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Files, scrollable table"><table class="data-table text-table"><thead><tr><th scope="col">File</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/tree/main/detections/real-attacks/round-1" target="_blank" rel="noopener">detections/real-attacks/round-1</a></th><td>Version 1, 42 rules</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/tree/main/detections/real-attacks/round-2" target="_blank" rel="noopener">detections/real-attacks/round-2</a></th><td>Version 2, 65 rules</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/real_attacks/README.md" target="_blank" rel="noopener">analysis/real_attacks/README.md</a></th><td>The plan for both rounds</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/real_attacks/fetch.sh" target="_blank" rel="noopener">analysis/real_attacks/fetch.sh</a></th><td>Download everything</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/real_attacks/load.py" target="_blank" rel="noopener">analysis/real_attacks/load.py</a></th><td>Logs to tables</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/real_attacks/engine.py" target="_blank" rel="noopener">analysis/real_attacks/engine.py</a></th><td>Rules to SQL</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/real_attacks/score.py" target="_blank" rel="noopener">analysis/real_attacks/score.py</a></th><td>Scoring</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/data/real-attacks.json" target="_blank" rel="noopener">data/real-attacks.json</a></th><td>Results</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/tests/attacks.test.js" target="_blank" rel="noopener">tests/attacks.test.js</a></th><td>Tests</td></tr></tbody></table></div>
+          <h3 class="brief-heading">Run it</h3>
+          <pre class="code-block" tabindex="0"><code>git clone https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject
+cd PersonalPortfolioProject
+cd analysis/real_attacks
+pip install -r requirements.txt
+sh fetch.sh        # about 3 GB
+python load.py practice &amp;&amp; python load.py final &amp;&amp; python load.py third &amp;&amp; python load.py normal
+python score.py practice &amp;&amp; python score.py final &amp;&amp; python score.py third
+python export.py</code></pre>
+        </div>
+      </section>
+
+      <section class="case-section" id="references" aria-labelledby="references-title">
+        <div class="case-section-label"><span>6</span><p>References</p></div>
+        <div class="case-section-content">
+          <h2 id="references-title">What the methods rest on</h2>
+          <ul class="brief-list">
+            <li><a class="inline-link" href="https://github.com/SigmaHQ/sigma-specification" target="_blank" rel="noopener">Sigma Rules Specification, version 2</a>. The rule format.</li>
+            <li><a class="inline-link" href="https://attack.mitre.org/" target="_blank" rel="noopener">MITRE ATT&amp;CK</a>. Technique names and numbers, version 20.</li>
+            <li><a class="inline-link" href="https://doi.org/10.1007/BF02295996" target="_blank" rel="noopener">McNemar, Note on the Sampling Error of the Difference Between Correlated Proportions, Psychometrika 12(2), 1947</a>. Comparing two rule sets on the same recordings.</li>
+            <li><a class="inline-link" href="https://doi.org/10.1080/01621459.1927.10502953" target="_blank" rel="noopener">Wilson, Probable Inference, the Law of Succession, and Statistical Inference, Journal of the American Statistical Association 22, 1927</a>. The ranges on the chart.</li>
+          </ul>
+        </div>
+      </section>
+
+      <aside class="case-next" aria-label="Back to">
+        <div><p class="section-kicker">Back to</p><h2>Real Attack Test</h2></div>
+        <a class="button button-light" href="../real-attack-test.html">Open the project <span aria-hidden="true">→</span></a>
+      </aside>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-identity">
+      <p>Carlos Gomez <span>/</span> Real Attack Test, how it’s built</p>
+      <div class="footer-contact">
+        <a href="mailto:carlosdoescommerce@gmail.com">carlosdoescommerce@gmail.com</a>
+      </div>
+    </div>
+    <a href="#main-content">Back to top <span aria-hidden="true">↑</span></a>
+    <p class="site-note">This is a personal website. The views are my own and do not represent my employer, the U.S. Army or the Department of Defense.</p>
+  </footer>
+</body>
+</html>
