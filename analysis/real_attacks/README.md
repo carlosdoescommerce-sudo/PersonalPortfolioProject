@@ -41,3 +41,26 @@ that has a `windows-sysmon.log` of 20 MB or less. All Windows logs of 20 MB or l
 2. These folders are named by technique, so the stricter score is a rule that names the same technique, ignoring the part after the dot.
 3. These recordings come from working lab machines with their own background activity. A rule that fires in more than a quarter of the recordings is reacting to the lab and earns no credit. This applies to every rule set.
 4. The normal computers were all used by now, so noise in this round is a best case, not a test.
+
+# Changes after scoring
+
+Nothing in any rule's detection logic changed after the plan it was scored under. Two things around it did.
+
+1. **Technique numbers.** ATT&CK 19 renumbered several techniques in April 2026. T1562.002, T1562.004 and T1070.001 became T1685.001, T1686.003 and T1685.005.
+   Five rules in each round had old numbers in their tags and now have the new ones.
+2. **The stricter score in the third set.** Its folders are named with the old numbers, while the public rules already use the new ones, so correct answers were marked wrong.
+   Both numberings are now accepted, for every rule set. Before: 32 of 150 for round two and 80 for the public rules. After: 33 and 86.
+
+# Results
+
+Recordings caught by at least one medium or high rule, with 95% Wilson intervals. **Bold** marks recordings the rules had never seen.
+
+| Rules | Practice, 114 | Second, 278 | Third, 150 |
+| --- | --- | --- | --- |
+| Six older rules | **26 (23%)** | **0 (0%)** | **37 (25%)** |
+| Round one, 42 rules | 98 (86%, 78 to 91) | **105 (38%, 32 to 44)** | **87 (58%, 50 to 66)** |
+| Round two, 65 rules | 102 (89%, 82 to 94) | 165 (59%, 53 to 65) | **97 (65%, 57 to 72)** |
+| Public SigmaHQ rules, 2,340 | 98 (86%, 78 to 91) | 186 (67%, 61 to 72) | 124 (83%, 76 to 88) |
+
+**How much the noise limit matters.** Two round-two rules fired in 37 and 34 of the 150 third-set recordings, just under the limit of 37.5.
+A limit of 30 would take round two from 97 to 81 (54%) and round one from 87 to 71 (47%). The public rules would stay at 124.

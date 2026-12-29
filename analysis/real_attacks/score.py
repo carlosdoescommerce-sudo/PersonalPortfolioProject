@@ -26,7 +26,16 @@ SETS = {
     "older": [str(ROOT / "detections/sigma" / f) for f in ("double-extension-shortcut.yml", "hidden-encoded-powershell.yml", "task-from-user-folder.yml", "task-registered-user-script.yml", "powershell-dns-outside.yml", "any-encoded-powershell.yml")],
     "public": sorted(glob.glob(str(W / "sigma/rules/windows/**/*.yml"), recursive=True)),
 }
+# ATT&CK 19 renumbered these in April 2026. The folders use the old numbers and the public rules use the new ones.
+RENUMBERED = {"t1562": {"t1685", "t1686"}, "t1070.001": {"t1685"}}
 MEDIUM, HIGH = {"medium", "high", "critical"}, {"high", "critical"}
+
+
+def technique(recording):
+    """The technique a folder is named after, without the part after the dot, in both numberings."""
+    full = recording.split("/")[0].lower()
+    main = full.split(".")[0]
+    return {main} | RENUMBERED.get(main, set()) | RENUMBERED.get(full, set())
 
 
 def wilson(k, n, z=1.959964):
@@ -70,7 +79,7 @@ def main(which):
         for label, levels in (("medium", MEDIUM), ("high", HIGH)):
             got = {rec for rec, rs in per.items() if any(r["level"] in levels for r in rs)}
             # The stricter score: the rule names the same tactic, or in the third set the same technique, as the folder.
-            label_of = {r: ({r.split("/")[0].split(".")[0].lower()} if which == "third" else TACTICS.get(r.split("/")[0].replace("_", " ").lower())) for r in recordings}
+            label_of = {r: (technique(r) if which == "third" else TACTICS.get(r.split("/")[0].replace("_", " ").lower())) for r in recordings}
             tactic, tactical = set(), [r for r in recordings if label_of[r]]
             for rec in tactical:
                 named = lambda r: {t.replace("attack.", "").replace("_", "-").split(".")[0] for t in r["tags"]}
@@ -81,7 +90,7 @@ def main(which):
                             "noise": noise, "noisyRules": sum(1 for x in rows if x["level"] in levels and x["normal"])}
             caught[name, label] = got
         out["sets"][name] = {"rules": len(rules), "notRun": len(bad) + len(failed), "leftOut": skipped, "labNoise": lab, "score": score, "rows": sorted(rows, key=lambda x: (-x["recordings"], x["rule"])),
-                             "perRecording": {k: sorted({Path(r["path"]).stem + ":" + r["level"] for r in v}) for k, v in sorted(per.items())} if name != "public" else {k: len({r["id"] for r in v if r["level"] in MEDIUM}) for k, v in sorted(per.items())}}
+                             "perRecording": {k: sorted({Path(r["path"]).stem for r in v if r["level"] in MEDIUM}) for k, v in sorted(per.items())}}
     out["compare"] = {f"{n} {b} vs public {a}": mcnemar(caught[n, b], caught["public", a], recordings) for n in ("round1", "round2") for a, b in (("medium", "medium"), ("high", "medium"))}
     out["names"] = recordings
     out["missed"] = {k[0] + " " + k[1]: sorted(set(recordings) - v) for k, v in caught.items()}

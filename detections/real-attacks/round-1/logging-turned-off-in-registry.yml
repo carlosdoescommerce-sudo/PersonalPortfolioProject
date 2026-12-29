@@ -6,7 +6,7 @@ author: Carlos Gomez
 date: '2026-12-29'
 tags:
 - attack.defense-impairment
-- attack.t1562.002
+- attack.t1685.001
 logsource:
   category: registry_event
   product: windows

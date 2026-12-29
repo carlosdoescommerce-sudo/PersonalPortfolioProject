@@ -1,6 +1,6 @@
 #!/bin/sh
 # Download the public recordings, the normal-activity logs and the public rules, at fixed versions.
-# About 1.3 GB to download and 10 GB unpacked.
+# About 3 GB to download and 11 GB unpacked.
 set -e
 DATA="${REAL_ATTACK_DATA:-real-attack-data}"
 mkdir -p "$DATA/normal" && cd "$DATA"
@@ -16,7 +16,8 @@ if [ ! -d attack_data ]; then  # third set, large files fetched only for the fol
     for g in "$(dirname "$f")"/windows-*.log; do
       size=$(sed -n 's/^size //p' "$g" 2>/dev/null); [ -n "$size" ] && [ "$size" -le 20000000 ] && echo "$g"
     done
-  done | sort -u > use.txt && tr '\n' ',' < use.txt | sed 's/,$//' > include.txt && git lfs pull --include "$(cat include.txt)")
+  done | sort -u > use.txt
+    while read -r f; do curl -sSfL -o "$f" "https://media.githubusercontent.com/media/splunk/attack_data/5950536c6392deaf5332da997ce41c48f4ac4e05/$f"; done < use.txt)
 fi
 for m in win7-x86 win10-client win2022-evtx win11-client win11-client-2023 win2022-ad win2022-0-20348-azure; do
   [ -d "normal/$m" ] && continue
