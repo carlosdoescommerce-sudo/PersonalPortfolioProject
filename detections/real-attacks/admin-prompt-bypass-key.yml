@@ -1,0 +1,29 @@
+title: Admin Prompt Bypass Set Up In The Registry
+id: 0f6cd009-a4a1-5f62-8a36-c7a9fd9f7a74
+status: test
+description: A registry change makes a trusted Windows program start something else with full rights and no prompt.
+author: Carlos Gomez
+date: '2026-12-29'
+tags:
+- attack.privilege-escalation
+- attack.t1548.002
+logsource:
+  category: registry_event
+  product: windows
+detection:
+  selection:
+    TargetObject|re: (?i)\\(ms-settings|mscfile|exefile|folder|appx[0-9a-z]+)\\shell\\(open|runas)\\command
+  selection_other:
+    TargetObject|contains:
+    - \Environment\windir
+    - \Environment\COR_PROFILER
+    - \App Paths\control.exe
+  filter_installer:
+    Image|endswith:
+    - \msiexec.exe
+    - \tiworker.exe
+    - \svchost.exe
+  condition: 1 of selection* and not filter_installer
+falsepositives:
+- None known
+level: high

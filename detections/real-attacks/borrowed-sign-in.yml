@@ -1,0 +1,21 @@
+title: Sign-in With Borrowed Credentials
+id: ff557921-c31c-58b7-b138-a297830884e2
+status: test
+description: A program ran with a different identity for network use only. Stolen password hashes are used this way.
+author: Carlos Gomez
+date: '2026-12-29'
+tags:
+- attack.lateral-movement
+- attack.t1550.002
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4624
+    LogonType: 9
+    LogonProcessName|contains: seclogo
+  condition: selection
+falsepositives:
+- Administrators who use runas with netonly
+level: high

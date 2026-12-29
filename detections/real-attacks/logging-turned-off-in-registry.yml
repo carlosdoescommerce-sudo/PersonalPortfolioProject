@@ -1,0 +1,31 @@
+title: Logging Turned Off In The Registry
+id: 102af49f-616a-5cef-9549-a453b4a5e1e1
+status: test
+description: A registry change stopped the event log, moved a log file, or turned off command line or script logging.
+author: Carlos Gomez
+date: '2026-12-29'
+tags:
+- attack.defense-impairment
+- attack.t1562.002
+logsource:
+  category: registry_event
+  product: windows
+detection:
+  selection_off:
+    TargetObject|endswith:
+    - \Services\EventLog\Start
+    - \ProcessCreationIncludeCmdLine_Enabled
+    - \ScriptBlockLogging\EnableScriptBlockLogging
+    - \ModuleLogging\EnableModuleLogging
+    - \Transcription\EnableTranscripting
+    Details|contains:
+    - '0x00000000'
+    - '0x00000004'
+  selection_minint:
+    TargetObject|contains: \Control\MiniNt
+  selection_moved:
+    TargetObject|re: (?i)\\services\\eventlog\\(security|system|application)\\file$
+  condition: 1 of selection_*
+falsepositives:
+- Administrators who move log files to another disk
+level: high

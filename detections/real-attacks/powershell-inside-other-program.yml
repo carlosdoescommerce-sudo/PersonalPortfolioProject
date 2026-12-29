@@ -1,0 +1,46 @@
+title: PowerShell Engine Loaded By Another Program
+id: 0fbce5b0-3d65-5f3d-a61f-6d4a18924d75
+status: test
+description: The PowerShell engine was loaded by a program that is not PowerShell, so blocking powershell.exe would not have stopped it.
+author: Carlos Gomez
+date: '2026-12-29'
+tags:
+- attack.execution
+- attack.t1059.001
+logsource:
+  category: image_load
+  product: windows
+detection:
+  selection:
+    ImageLoaded|contains:
+    - System.Management.Automation.dll
+    - System.Management.Automation.ni.dll
+  filter_known:
+    Image|endswith:
+    - \powershell.exe
+    - \powershell_ise.exe
+    - \pwsh.exe
+    - \wsmprovhost.exe
+    - \sdiagnhost.exe
+    - \mmc.exe
+    - \servermanager.exe
+    - \mscorsvw.exe
+    - \ngen.exe
+    - \ngentask.exe
+    - \compattelrunner.exe
+    - \dsac.exe
+    - \sqlps.exe
+    - \tiworker.exe
+    - \wmiprvse.exe
+    - \monitoringhost.exe
+    - \devenv.exe
+  filter_programs:
+    Image|startswith:
+    - C:\Program Files\
+    - C:\Program Files (x86)\
+    - C:\WindowsAzure\
+    - C:\Packages\
+  condition: selection and not 1 of filter_*
+falsepositives:
+- Management software built on PowerShell
+level: medium

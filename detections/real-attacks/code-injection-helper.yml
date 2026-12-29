@@ -1,0 +1,25 @@
+title: Windows Helper Used To Inject Code
+id: 5db8255e-17d9-5a8e-8978-865de5c29ffa
+status: test
+description: A Windows program was started with an option that loads a library into another process.
+author: Carlos Gomez
+date: '2026-12-29'
+tags:
+- attack.stealth
+- attack.t1055.001
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_mav:
+    CommandLine|contains: /INJECTRUNNING
+  selection_wu:
+    CommandLine|contains|all:
+    - UpdateDeploymentProvider
+    - RunHandlerComServer
+  filter_update:
+    CommandLine|contains: UpdateDeploymentProvider UpdateDeploymentProvider.dll
+  condition: 1 of selection_* and not filter_update
+falsepositives:
+- None known
+level: high

@@ -1,0 +1,43 @@
+title: Program In A Writable Folder Talks To Company Servers
+id: 7dd03820-058e-5881-bee8-4b1f96295ad0
+status: test
+description: A program in a folder people can write to connected to the directory, file sharing or remote control ports.
+author: Carlos Gomez
+date: '2026-12-29'
+tags:
+- attack.discovery
+- attack.t1018
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Initiated: 'true'
+    Image|contains:
+    - \ProgramData\
+    - \Users\Public\
+    - \AppData\
+    - \Desktop\
+    - \Downloads\
+    - \Windows\Tasks\
+    - \Windows\Temp\
+    - \Temp\
+    DestinationPort:
+    - 88
+    - 135
+    - 139
+    - 389
+    - 445
+    - 636
+    - 3268
+    - 5985
+    - 5986
+  filter_local:
+    DestinationIp:
+    - 127.0.0.1
+    - ::1
+    - 0:0:0:0:0:0:0:1
+  condition: selection and not filter_local
+falsepositives:
+- Portable administrator tools
+level: high

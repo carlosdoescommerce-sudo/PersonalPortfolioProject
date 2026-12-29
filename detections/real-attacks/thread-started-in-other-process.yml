@@ -1,0 +1,39 @@
+title: Thread Started In Another Program
+id: 5d85e7e6-a771-543d-9619-b9d1e5b56cc1
+status: test
+description: A program started a thread inside a different program. Injection works this way.
+author: Carlos Gomez
+date: '2026-12-29'
+tags:
+- attack.stealth
+- attack.t1055.002
+logsource:
+  category: create_remote_thread
+  product: windows
+detection:
+  selection:
+    SourceImage|contains: \
+  filter_system:
+    SourceImage|endswith:
+    - \csrss.exe
+    - \wininit.exe
+    - \winlogon.exe
+    - \services.exe
+    - \svchost.exe
+    - \wmiprvse.exe
+    - \msmpeng.exe
+    - \werfault.exe
+    - \dwm.exe
+    - \vmtoolsd.exe
+    - \lsass.exe
+    - \smss.exe
+    - \sysmon.exe
+    - \sysmon64.exe
+  filter_programs:
+    SourceImage|startswith:
+    - C:\Program Files\
+    - C:\Program Files (x86)\
+  condition: selection and not 1 of filter_*
+falsepositives:
+- Debuggers and accessibility software
+level: high

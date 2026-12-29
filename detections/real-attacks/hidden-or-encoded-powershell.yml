@@ -1,0 +1,28 @@
+title: Hidden Or Encoded PowerShell
+id: ecbf900e-9342-53c3-974b-c33dc3fe00d8
+status: test
+description: PowerShell started with no window or with an encoded command. The parent does not matter, because attack tools start it from many places.
+author: Carlos Gomez
+date: '2026-12-29'
+tags:
+- attack.execution
+- attack.t1059.001
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_shell:
+  - Image|endswith:
+    - \powershell.exe
+    - \pwsh.exe
+  - OriginalFileName:
+    - PowerShell.EXE
+    - pwsh.dll
+  selection_hidden:
+    CommandLine|re: (?i)\s[-/]w[a-z]*\s+(hidden|1)\b
+  selection_encoded:
+    CommandLine|re: (?i)\s[-/]e(c|n[a-z]*)?\s+[a-z0-9+/=]{16,}
+  condition: selection_shell and 1 of selection_hidden or selection_shell and selection_encoded
+falsepositives:
+- Management agents that start hidden scripts
+level: high

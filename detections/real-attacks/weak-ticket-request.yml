@@ -1,0 +1,28 @@
+title: Sign-in Ticket Requested With Weak Encryption
+id: 67bdd51c-dc2a-5cd4-8db1-e01f7d3cdac0
+status: test
+description: An account asked for a sign-in ticket with an encryption type that Windows no longer uses by default. Tools that work from a stolen hash often do.
+author: Carlos Gomez
+date: '2026-12-29'
+tags:
+- attack.lateral-movement
+- attack.t1550.003
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID:
+    - 4768
+    - 4769
+    TicketEncryptionType:
+    - '0x17'
+    - '0x18'
+    - '0x1'
+    - '0x3'
+  filter_machine:
+    TargetUserName|endswith: $
+  condition: selection and not filter_machine
+falsepositives:
+- Old servers and appliances
+level: medium

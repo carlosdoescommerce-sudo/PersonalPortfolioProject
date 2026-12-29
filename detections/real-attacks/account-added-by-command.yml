@@ -1,0 +1,23 @@
+title: Account Added By Command
+id: d806e0dd-fcd3-57fa-9212-853f44941283
+status: test
+description: A command created an account or put one in a group.
+author: Carlos Gomez
+date: '2026-12-29'
+tags:
+- attack.persistence
+- attack.t1136.001
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith:
+    - \net.exe
+    - \net1.exe
+    - \wmic.exe
+    CommandLine|re: (?i)\b(user|group|localgroup)\b.*/add
+  condition: selection
+falsepositives:
+- Setup scripts that create service accounts
+level: high

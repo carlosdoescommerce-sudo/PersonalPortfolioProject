@@ -1,0 +1,25 @@
+title: Program Copied In From Another Computer
+id: f7336c34-bfa7-5795-bef7-b3cdacb9af94
+status: test
+description: A program or script was written by the file sharing service, so it came from another computer.
+author: Carlos Gomez
+date: '2026-12-29'
+tags:
+- attack.lateral-movement
+- attack.t1570
+logsource:
+  category: file_event
+  product: windows
+detection:
+  selection:
+    Image: System
+    TargetFilename|re: (?i)\.(exe|dll|ps1|bat|vbs|js|sct|hta|xml|scr)$
+  filter_policy:
+    TargetFilename|contains:
+    - \SYSVOL\
+    - \GroupPolicy\
+    - \System Volume Information\
+  condition: selection and not filter_policy
+falsepositives:
+- Software sent out by a management server
+level: medium

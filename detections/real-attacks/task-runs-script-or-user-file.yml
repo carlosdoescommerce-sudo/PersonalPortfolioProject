@@ -1,0 +1,24 @@
+title: Scheduled Task Made To Run A Script Or User File
+id: feca157c-2478-5919-ad1f-ed22fb66a298
+status: test
+description: A command made a scheduled task that runs a shell, a script or a file from a writable folder.
+author: Carlos Gomez
+date: '2026-12-29'
+tags:
+- attack.persistence
+- attack.t1053.005
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_tool:
+    Image|endswith: \schtasks.exe
+    CommandLine|re: (?i)/(create|change)
+  selection_what:
+    CommandLine|re: (?i)(powershell|cmd(\.exe)?\s*/c|wscript|cscript|mshta|rundll32|regsvr32|\\appdata\\|\\programdata\\|\\users\\public\\|\\temp\\|\.vbs|\.ps1|\.js\b|\.bat|\.hta)
+  filter_office:
+    CommandLine|contains: \ProgramData\Microsoft\ClickToRun\
+  condition: selection_tool and selection_what and not filter_office
+falsepositives:
+- Software that updates itself with a script
+level: high
