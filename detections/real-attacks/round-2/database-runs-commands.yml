@@ -1,0 +1,22 @@
+title: Database Allowed To Run Windows Commands
+id: edb40e92-c159-5f70-9415-7e00895f7ca5
+status: test
+description: SQL Server was set to run Windows commands, or refused to because the option is off.
+author: Carlos Gomez
+date: '2026-12-29'
+tags:
+- attack.execution
+- attack.t1059.003
+logsource:
+  product: windows
+  service: application
+detection:
+  selection:
+    EventID:
+    - 15457
+    - 15281
+    Data|contains: xp_cmdshell
+  condition: selection
+falsepositives:
+- Old database jobs
+level: high

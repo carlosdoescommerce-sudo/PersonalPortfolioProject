@@ -1,0 +1,28 @@
+title: Account Lookup From A Shell
+id: c6f17756-2b65-5304-ac87-4418a0297566
+status: test
+description: A shell or script asked who the administrators are or which groups the user belongs to. One lookup is weak evidence. It matters next to other alerts.
+author: Carlos Gomez
+date: '2026-12-29'
+tags:
+- attack.discovery
+- attack.t1087
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_net:
+    Image|endswith:
+    - \net.exe
+    - \net1.exe
+    CommandLine|re: (?i)\s(user|group|localgroup|accounts|view)\b
+  selection_who:
+    Image|endswith: \whoami.exe
+  selection_other:
+    CommandLine|re: (?i)(nltest|dsquery|quser|qwinsta|net\s+session|systeminfo)
+  filter_change:
+    CommandLine|re: (?i)/(add|delete|active)
+  condition: 1 of selection_* and not filter_change
+falsepositives:
+- Administrators and support staff
+level: low

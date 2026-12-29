@@ -1,0 +1,38 @@
+title: Sign-in From This Computer Dressed As A Network Sign-in
+id: 335454e6-734b-5f1d-9069-b1a1732290e0
+status: test
+description: A remote desktop or anonymous sign-in came from the computer itself. Tunnels and some privilege attacks look like this.
+author: Carlos Gomez
+date: '2026-12-29'
+tags:
+- attack.lateral-movement
+- attack.t1021.001
+logsource:
+  product: windows
+  service: security
+detection:
+  selection_rdp:
+    EventID: 4624
+    LogonType: 10
+    IpAddress:
+    - 127.0.0.1
+    - ::1
+  selection_anon:
+    EventID: 4624
+    LogonType: 3
+    TargetUserName: ANONYMOUS LOGON
+    IpAddress:
+    - 127.0.0.1
+    - ::1
+  selection_net:
+    EventID: 4624
+    LogonType: 3
+    IpAddress:
+    - 127.0.0.1
+    - ::1
+    LogonProcessName|contains: NtLmSsp
+    TargetUserName|re: (?i)(administrator|\$$)
+  condition: 1 of selection_*
+falsepositives:
+- Test setups
+level: high

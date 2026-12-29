@@ -1,0 +1,22 @@
+title: Account Named Like A Computer
+id: bb8cda5c-2408-5c21-affe-b6df94f1669d
+status: test
+description: A person made an account whose name ends in a dollar sign, so it looks like a computer.
+author: Carlos Gomez
+date: '2026-12-29'
+tags:
+- attack.stealth
+- attack.t1036
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4720
+    TargetUserName|endswith: $
+  filter_home:
+    TargetUserName: HomeGroupUser$
+  condition: selection and not filter_home
+falsepositives:
+- None known
+level: high

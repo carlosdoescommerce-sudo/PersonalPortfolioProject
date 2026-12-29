@@ -1,6 +1,6 @@
 """Score three rule sets on the practice and final recordings, following README.md.
 
-Usage: python score.py practice | final      Writes results-<set>.json in the data folder.
+Usage: python score.py practice | final | third      Writes results-<set>.json in the data folder.
 """
 import glob
 import json
@@ -21,7 +21,8 @@ TACTICS = {
     "lateral movement": {"lateral-movement"}, "persistence": {"persistence"}, "privilege escalation": {"privilege-escalation"},
 }
 SETS = {
-    "new": sorted(glob.glob(str(ROOT / "detections/real-attacks/*.yml"))),
+    "round1": sorted(glob.glob(str(ROOT / "detections/real-attacks/round-1/*.yml"))),
+    "round2": sorted(glob.glob(str(ROOT / "detections/real-attacks/round-2/*.yml"))),
     "older": [str(ROOT / "detections/sigma" / f) for f in ("double-extension-shortcut.yml", "hidden-encoded-powershell.yml", "task-from-user-folder.yml", "task-registered-user-script.yml", "powershell-dns-outside.yml", "any-encoded-powershell.yml")],
     "public": sorted(glob.glob(str(W / "sigma/rules/windows/**/*.yml"), recursive=True)),
 }
@@ -45,13 +46,15 @@ def main(which):
     log = json.load(open(W / f"load-{which}.json"))
     recordings = sorted({r for _, r, _ in log})
     usable = {r for _, r, n in log if any(k not in ("all", "bad") and not k.startswith("error") for k in n)}
-    machines = TUNED if which == "practice" else HELD
+    machines = {"practice": TUNED, "final": HELD, "third": TUNED + HELD}[which]
     out = {"set": which, "recordings": len(recordings), "unusable": sorted(set(recordings) - usable), "machines": machines, "sets": {}}
     caught = {}
     for name, files in SETS.items():
         rules, bad = load(files)
         hits, failed = run(rules, [which] + machines)
         skipped = [r["title"] for r in rules if CLEARED.search(r["title"])]
+        lab = [r["title"] for r in rules if which == "third" and sum(k[0] == which for k in hits.get(r["id"], {})) > len(recordings) / 4 and r["title"] not in skipped]
+        skipped += lab
         rows, per = [], {}
         for r in rules:
             if r["title"] in skipped:
@@ -66,18 +69,20 @@ def main(which):
         score = {}
         for label, levels in (("medium", MEDIUM), ("high", HIGH)):
             got = {rec for rec, rs in per.items() if any(r["level"] in levels for r in rs)}
-            tactic, tactical = set(), [r for r in recordings if re.split(r"[/_]", r)[0].lower() and r.split("/")[0].replace("_", " ").lower() in TACTICS]
+            # The stricter score: the rule names the same tactic, or in the third set the same technique, as the folder.
+            label_of = {r: ({r.split("/")[0].split(".")[0].lower()} if which == "third" else TACTICS.get(r.split("/")[0].replace("_", " ").lower())) for r in recordings}
+            tactic, tactical = set(), [r for r in recordings if label_of[r]]
             for rec in tactical:
-                want = TACTICS[rec.split("/")[0].replace("_", " ").lower()]
-                if any(r["level"] in levels and want & {t.replace("attack.", "").replace("_", "-") for t in r["tags"]} for r in per.get(rec, [])):
+                named = lambda r: {t.replace("attack.", "").replace("_", "-").split(".")[0] for t in r["tags"]}
+                if any(r["level"] in levels and label_of[rec] & named(r) for r in per.get(rec, [])):
                     tactic.add(rec)
             noise = {m: sum(x["byMachine"][m] for x in rows if x["level"] in levels) for m in machines}
             score[label] = {"caught": len(got), "range": wilson(len(got), len(recordings)), "sameTactic": len(tactic), "tacticOf": len(tactical), "tacticRange": wilson(len(tactic), len(tactical)),
                             "noise": noise, "noisyRules": sum(1 for x in rows if x["level"] in levels and x["normal"])}
             caught[name, label] = got
-        out["sets"][name] = {"rules": len(rules), "notRun": len(bad) + len(failed), "leftOut": skipped, "score": score, "rows": sorted(rows, key=lambda x: (-x["recordings"], x["rule"])),
+        out["sets"][name] = {"rules": len(rules), "notRun": len(bad) + len(failed), "leftOut": skipped, "labNoise": lab, "score": score, "rows": sorted(rows, key=lambda x: (-x["recordings"], x["rule"])),
                              "perRecording": {k: sorted({Path(r["path"]).stem + ":" + r["level"] for r in v}) for k, v in sorted(per.items())} if name != "public" else {k: len({r["id"] for r in v if r["level"] in MEDIUM}) for k, v in sorted(per.items())}}
-    out["compare"] = {f"new {b} vs public {a}": mcnemar(caught["new", b], caught["public", a], recordings) for a, b in (("medium", "medium"), ("high", "medium"))}
+    out["compare"] = {f"{n} {b} vs public {a}": mcnemar(caught[n, b], caught["public", a], recordings) for n in ("round1", "round2") for a, b in (("medium", "medium"), ("high", "medium"))}
     out["names"] = recordings
     out["missed"] = {k[0] + " " + k[1]: sorted(set(recordings) - v) for k, v in caught.items()}
     json.dump(out, open(W / f"results-{which}.json", "w"), indent=1)

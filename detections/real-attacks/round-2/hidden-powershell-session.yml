@@ -1,0 +1,19 @@
+title: PowerShell Session Started Hidden
+id: b897bc84-bb5e-510c-b1c6-569ddf16b297
+status: test
+description: The older PowerShell log recorded a session that was started hidden or from encoded text.
+author: Carlos Gomez
+date: '2026-12-29'
+tags:
+- attack.execution
+- attack.t1059.001
+logsource:
+  category: ps_classic_start
+  product: windows
+detection:
+  selection:
+    Data|re: (?i)HostApplication=.*(\s[-/]w[a-z]*\s+(hidden|1)\b|\s[-/]e(c|n[a-z]*)?\s+[a-z0-9+/=]{40,}|frombase64string|io\.memorystream)
+  condition: selection
+falsepositives:
+- Management agents that start hidden scripts
+level: high

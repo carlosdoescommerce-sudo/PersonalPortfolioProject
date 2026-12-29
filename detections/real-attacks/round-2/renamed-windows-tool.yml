@@ -1,0 +1,39 @@
+title: Windows Tool Under Another Name
+id: c1071cb3-4d38-57b9-9336-f98c85d4e7c6
+status: test
+description: The name built into the file belongs to a well known Windows or administrator tool, but the file was renamed.
+author: Carlos Gomez
+date: '2026-12-29'
+tags:
+- attack.stealth
+- attack.t1036.003
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_ps:
+    OriginalFileName:
+    - PowerShell.EXE
+    - pwsh.dll
+  selection_cmd:
+    OriginalFileName: Cmd.Exe
+  selection_reg:
+    OriginalFileName: REGSVR32.EXE
+  selection_run:
+    OriginalFileName: RUNDLL32.EXE
+  selection_hta:
+    OriginalFileName: MSHTA.EXE
+  selection_pse:
+    OriginalFileName:
+    - psexec.c
+    - psexesvc.exe
+  selection_dump:
+    OriginalFileName: procdump
+  selection_cert:
+    OriginalFileName: CertUtil.exe
+  filter_name:
+    Image|re: (?i)\\(powershell|pwsh|cmd|regsvr32|rundll32|mshta|psexec(64)?|psexesvc|procdump(64)?|certutil|cmd32)\.exe$
+  condition: 1 of selection_* and not filter_name
+falsepositives:
+- None known
+level: high

@@ -1,0 +1,23 @@
+title: Password Dump Or Startup Script Saved
+id: e0f98093-ea90-5ab4-8b36-f513be118f91
+status: test
+description: A file was saved that looks like a copy of password memory, the account database, or a script in the startup folder.
+author: Carlos Gomez
+date: '2026-12-29'
+tags:
+- attack.credential-access
+- attack.t1003
+logsource:
+  category: file_event
+  product: windows
+detection:
+  selection_dump:
+    TargetFilename|re: (?i)(lsass[^\\]*\.dmp|\\ntds\.dit|\\sam$|\\secrets$)
+  selection_start:
+    TargetFilename|re: (?i)\\start menu\\programs\\startup\\[^\\]+\.(hta|js|vbs|bat|cmd|ps1|exe|lnk|scr)$
+  filter_dc:
+    TargetFilename|startswith: C:\Windows\NTDS\
+  condition: 1 of selection_* and not filter_dc
+falsepositives:
+- Programs that add a startup shortcut
+level: high

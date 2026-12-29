@@ -1,8 +1,8 @@
 """Read recordings and normal-activity logs into one table per kind of event.
 
-Usage: python load.py practice | normal | final      Needs: evtx, pyarrow
+Usage: python load.py practice | normal | final | third      Needs: evtx, pyarrow
 """
-import io, json, os, re, sys, zipfile
+import html, io, json, os, re, sys, zipfile
 from collections import defaultdict
 from multiprocessing import Pool
 from pathlib import Path
@@ -79,7 +79,22 @@ def from_evtx(a):
             k.add(s.get('Channel') or '', int(eid), d.get('UtcTime') or s['TimeCreated']['#attributes']['SystemTime'], s.get('Computer') or '', d)
     except Exception as x: k.n['error:'+str(x)[:60]] += 1
     k.flush(); return (src, rec, dict(k.n))
+TAG = re.compile(r"<Data Name='([^']*)'(?:/>|>(.*?)</Data>)", re.S)
+def from_xml(src, rec, paths):
+    k = Sink(src, rec)
+    for p in paths:
+        text = Path(p).read_text(encoding='utf-8', errors='replace')
+        for e in re.finditer(r"<Event xmlns=.*?</Event>", text, re.S):
+            e = e[0]
+            head = lambda x: (re.search(x, e) or [None, ''])[1]
+            eid, ch = head(r"<EventID[^>]*>(\d+)<"), head(r"<Channel>([^<]*)<")
+            if not eid: k.n['bad'] += 1; continue
+            d = {a: html.unescape(b or '') for a, b in TAG.findall(e)}
+            d['Provider_Name'] = head(r"<Provider Name='([^']*)'")
+            k.add(ch, int(eid), d.get('UtcTime') or head(r"SystemTime='([^']*)'"), head(r"<Computer>([^<]*)<"), d)
+    k.flush(); return (src, rec, dict(k.n))
 def job(a):
+    if a[0] == 'xml': return from_xml(*a[1:])
     if a[0] == 'zip':
         _, src, rec, path, member = a
         with zipfile.ZipFile(path) as z, z.open(member) as f: return from_json(src, rec, io.TextIOWrapper(f, 'utf-8', errors='replace'))
@@ -98,6 +113,10 @@ if __name__ == '__main__':
     elif what == 'final':
         R = W/'EVTX-ATTACK-SAMPLES'
         for p in sorted(R.rglob('*.evtx')): jobs.append(('evtx','final',str(p.relative_to(R))[:-5],p))
+    elif what == 'third':
+        R = W/'attack_data/datasets/attack_techniques'
+        for d in sorted({Path(x).parent for x in (W/'attack_data/use.txt').read_text().split()}):
+            jobs.append(('xml','third',str((W/'attack_data'/d).relative_to(R)),sorted((W/'attack_data'/d).glob('windows-*.log'))))
     out = []
     with Pool(2) as pool:
         for r in pool.imap_unordered(job, jobs): out.append(r)

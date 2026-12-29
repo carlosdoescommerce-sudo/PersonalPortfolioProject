@@ -1,0 +1,20 @@
+title: COM Object Redirected To A User File
+id: 53a4445d-d446-5cbd-ada6-d8303bb5eb9f
+status: test
+description: A registry change points a shared Windows component at a file in a folder people can write to.
+author: Carlos Gomez
+date: '2026-12-29'
+tags:
+- attack.persistence
+- attack.t1546.015
+logsource:
+  category: registry_set
+  product: windows
+detection:
+  selection:
+    TargetObject|re: (?i)\\clsid\\\{[^}]+\}\\(inprocserver32|localserver32|treatas|scriptleturl|inprochandler32)
+    Details|re: (?i)(\\users\\public\\|\\temp\\|\\programdata\\[^\\]+$|\\appdata\\roaming\\[^\\]+$|\.sct|https?:|\\desktop\\|\\downloads\\)
+  condition: selection
+falsepositives:
+- Programs installed for one user
+level: medium

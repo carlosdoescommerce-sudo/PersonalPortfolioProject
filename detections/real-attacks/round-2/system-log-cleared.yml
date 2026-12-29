@@ -1,0 +1,19 @@
+title: System Or Application Log Cleared
+id: c504935a-6db4-5975-9589-89b4a49acb93
+status: test
+description: A Windows log other than Security was cleared.
+author: Carlos Gomez
+date: '2026-12-29'
+tags:
+- attack.defense-impairment
+- attack.t1070.001
+logsource:
+  product: windows
+  service: system
+detection:
+  selection:
+    EventID: 104
+  condition: selection
+falsepositives:
+- Building a new computer image
+level: medium

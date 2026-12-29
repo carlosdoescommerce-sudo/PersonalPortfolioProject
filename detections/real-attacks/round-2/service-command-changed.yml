@@ -1,0 +1,24 @@
+title: Existing Service Told To Run Something Else
+id: 788c1018-23d1-5e8a-bb3b-8ba46eb45c86
+status: test
+description: The program behind a Windows service was changed to a shell or a file from a writable folder.
+author: Carlos Gomez
+date: '2026-12-29'
+tags:
+- attack.persistence
+- attack.t1543.003
+logsource:
+  category: registry_set
+  product: windows
+detection:
+  selection_key:
+    TargetObject|re: (?i)\\services\\[^\\]+\\(imagepath|parameters\\servicedll|failurecommand)$
+  selection_value:
+    Details|re: (?i)(powershell|%comspec%|cmd(\.exe)?\s*/|^"?[a-z]:\\users\\|\\temp\\|\\programdata\\|\\\\127\.0\.0\.1|admin\$|psexesvc|\\windows\\tasks\\)
+  filter_defender:
+    Details|contains:
+    - \ProgramData\Microsoft\Windows Defender\
+  condition: selection_key and selection_value and not filter_defender
+falsepositives:
+- Installers that run a service from ProgramData
+level: high

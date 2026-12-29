@@ -1,0 +1,25 @@
+title: Startup Or Shell Setting Changed
+id: d26c05af-8cd3-519c-9958-efbf52b84c29
+status: test
+description: A registry change altered the program that Windows starts as the desktop, or the folder it starts programs from.
+author: Carlos Gomez
+date: '2026-12-29'
+tags:
+- attack.persistence
+- attack.t1547
+logsource:
+  category: registry_set
+  product: windows
+detection:
+  selection_shell:
+    TargetObject|re: (?i)\\winlogon\\(shell|userinit|vmapplet|taskman)$
+  selection_folder:
+    TargetObject|re: (?i)\\(user )?shell folders\\(common )?startup$
+  selection_boot:
+    TargetObject|re: (?i)\\session manager\\(bootexecute|setupexecute|execute|s0initialcommand)$
+  filter_normal:
+    Details|re: (?i)^("?explorer\.exe"?|(c:\\windows\\system32\\)?userinit\.exe,?|.*\\start menu\\programs\\startup|autocheck autochk.*|\(empty\)|binary data|systempropertiesperformance.*)$
+  condition: 1 of selection_* and not filter_normal
+falsepositives:
+- Kiosk computers
+level: high

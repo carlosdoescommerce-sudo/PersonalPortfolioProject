@@ -1,0 +1,21 @@
+title: Firewall Opened For Incoming Traffic
+id: 4efd18a9-092a-5723-aa0c-2aaa16dd7b41
+status: test
+description: A command added a rule that lets other computers in, or turned the firewall off.
+author: Carlos Gomez
+date: '2026-12-29'
+tags:
+- attack.defense-impairment
+- attack.t1562.004
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_netsh:
+    Image|endswith: \netsh.exe
+  selection_add:
+    CommandLine|re: (?i)(add\s+rule.*action=allow|firewall\s+(add|set)\s+(portopening|allowedprogram|opmode)|set\s+\w+\s+state\s+off)
+  condition: selection_netsh and selection_add
+falsepositives:
+- Installers for software that accepts connections
+level: low

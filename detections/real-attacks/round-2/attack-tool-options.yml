@@ -1,0 +1,19 @@
+title: Options Used By Well Known Attack Tools
+id: 39d1fd44-578e-53c1-b8f5-a6304bb44d81
+status: test
+description: The command line has options that only well known attack tools use. Renaming the file does not remove them, but rebuilding the tool does.
+author: Carlos Gomez
+date: '2026-12-29'
+tags:
+- attack.execution
+- attack.t1059
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    CommandLine|re: (?i)(sekurlsa|lsadump|kerberos::|privilege::debug|token::elevate|asktgt|/createnetonly|kerberoast|asreproast|s4u\b.*/impersonate|invoke-(mimikatz|bloodhound|kerberoast|webrequest\s+-uri\s+http.*\|\s*iex)|-collectionmethod|get-objectacl|get-domain\w+|\s-t\s+\*\s+-p\s|-group=(all|user|system))
+  condition: selection
+falsepositives:
+- Security testers
+level: high

@@ -1,0 +1,20 @@
+title: File Hidden From View By Command
+id: 393e6eb5-654a-53ae-b826-a5e891d184c5
+status: test
+description: A command marked a file as hidden or as a system file.
+author: Carlos Gomez
+date: '2026-12-29'
+tags:
+- attack.stealth
+- attack.t1564.001
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith: \attrib.exe
+    CommandLine|re: (?i)\+[hs]\b
+  condition: selection
+falsepositives:
+- Installers
+level: low

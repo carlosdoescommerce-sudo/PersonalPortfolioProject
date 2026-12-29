@@ -1,0 +1,31 @@
+title: Account Created Or Made An Administrator
+id: f85445d9-55a5-503f-9e5b-2c3cd66a79b5
+status: test
+description: A new account was created, or one was added to a group that has control of the computer.
+author: Carlos Gomez
+date: '2026-12-29'
+tags:
+- attack.persistence
+- attack.t1136
+logsource:
+  product: windows
+  service: security
+detection:
+  selection_new:
+    EventID: 4720
+  selection_group:
+    EventID:
+    - 4728
+    - 4732
+    - 4756
+    TargetUserName:
+    - Administrators
+    - Domain Admins
+    - Enterprise Admins
+    - Remote Desktop Users
+  filter_setup:
+    SubjectUserName|endswith: $
+  condition: 1 of selection_* and not filter_setup
+falsepositives:
+- New staff
+level: medium

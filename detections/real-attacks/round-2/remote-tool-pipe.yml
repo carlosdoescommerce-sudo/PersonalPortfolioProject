@@ -1,0 +1,19 @@
+title: Remote Control Tool Pipe
+id: e094b4d1-c403-5996-851e-7c9dcfe40b68
+status: test
+description: A named pipe used by a remote control tool appeared.
+author: Carlos Gomez
+date: '2026-12-29'
+tags:
+- attack.lateral-movement
+- attack.t1021.002
+logsource:
+  category: pipe_created
+  product: windows
+detection:
+  selection:
+    PipeName|re: (?i)(psexesvc|paexec|remcom|csexec|\\msagent_|\\postex_|\\status_[0-9a-f]{2}|gruntsvc)
+  condition: selection
+falsepositives:
+- Administrators who use PsExec
+level: high

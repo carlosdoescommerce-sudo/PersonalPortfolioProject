@@ -1,0 +1,30 @@
+title: Another Computer Controlled By Command
+id: d65c225f-151c-5357-a8aa-03e9d2de1ae2
+status: test
+description: A command started a program, service or task on another computer.
+author: Carlos Gomez
+date: '2026-12-29'
+tags:
+- attack.lateral-movement
+- attack.t1021
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_wmic:
+    Image|endswith: \wmic.exe
+    CommandLine|re: '(?i)/node:'
+  selection_ps:
+    CommandLine|re: (?i)(psexec(64)?(\.exe)?["\s].*(\\\\|-s\b)|winrs(\.exe)?\s+[-/]r|invoke-command.*-computername|enter-pssession)
+  selection_sc:
+    Image|endswith: \sc.exe
+    CommandLine|re: \s\\\\[\w.-]+\s
+  selection_task:
+    Image|endswith: \schtasks.exe
+    CommandLine|re: (?i)\s/s\s
+  selection_svc:
+    Image|endswith: \psexesvc.exe
+  condition: 1 of selection_*
+falsepositives:
+- Administrators who manage computers from a command line
+level: medium

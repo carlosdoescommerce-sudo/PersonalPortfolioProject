@@ -1,0 +1,29 @@
+title: Startup Entry Runs A Script Or User File
+id: c35c4074-1d44-5123-a45b-e67c2f930475
+status: test
+description: A registry value that Windows runs at sign-in now points to a shell, a script or a writable folder.
+author: Carlos Gomez
+date: '2026-12-29'
+tags:
+- attack.persistence
+- attack.t1547.001
+logsource:
+  category: registry_set
+  product: windows
+detection:
+  selection_key:
+    TargetObject|contains:
+    - \CurrentVersion\Run
+    - \CurrentVersion\Policies\Explorer\Run
+    - \Winlogon\Shell
+    - \Winlogon\Userinit
+    - \UserInitMprLogonScript
+    - \CurrentVersion\Windows\Load
+  selection_value:
+    Details|re: (?i)(powershell|cmd(\.exe)?\s*/c|wscript|cscript|mshta|rundll32|regsvr32|\\users\\public\\|\\temp\\|\.vbs|\.ps1|\.js\b|\.bat|\.hta|iex)
+  selection_logon:
+    TargetObject|contains: \UserInitMprLogonScript
+  condition: selection_key and selection_value or selection_logon
+falsepositives:
+- Software that starts from a temporary folder after an update
+level: high

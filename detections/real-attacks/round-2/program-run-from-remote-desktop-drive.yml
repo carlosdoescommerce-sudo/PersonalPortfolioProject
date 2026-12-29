@@ -1,0 +1,21 @@
+title: Program Run From A Remote Desktop Drive
+id: fe401f02-2a4e-59b4-9424-8c8ba5df0562
+status: test
+description: A program was started from the drive that a remote desktop session shares.
+author: Carlos Gomez
+date: '2026-12-29'
+tags:
+- attack.lateral-movement
+- attack.t1021.001
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_path:
+    Image|contains: \\tsclient\
+  selection_cmd:
+    CommandLine|contains: \\tsclient\
+  condition: 1 of selection_*
+falsepositives:
+- Support staff copying tools
+level: high

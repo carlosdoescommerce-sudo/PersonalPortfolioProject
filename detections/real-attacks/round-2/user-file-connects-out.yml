@@ -1,0 +1,25 @@
+title: Program In A Shared Writable Folder Connects Out
+id: d3250773-a2bb-550e-8654-8a3745dcb177
+status: test
+description: A program sitting in ProgramData, Public, the desktop or a temporary folder opened a network connection.
+author: Carlos Gomez
+date: '2026-12-29'
+tags:
+- attack.command-and-control
+- attack.t1071.001
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Initiated: 'true'
+    Image|re: (?i)(\\programdata\\[^\\]+\.exe$|\\users\\public\\|\\desktop\\|\\perflogs\\|\\users\\[^\\]+\\music\\)
+  filter_local:
+    DestinationIp:
+    - 127.0.0.1
+    - ::1
+    - 0:0:0:0:0:0:0:1
+  condition: selection and not filter_local
+falsepositives:
+- Programs run straight from the desktop
+level: medium

@@ -1,0 +1,56 @@
+title: Windows Helper Used To Run Another Program
+id: f7830a3b-42d3-5c1d-9b9f-d9be571b45ba
+status: test
+description: A lesser known Windows helper was used to start a program or load a library, which hides who really asked for it.
+author: Carlos Gomez
+date: '2026-12-29'
+tags:
+- attack.stealth
+- attack.t1218
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_run:
+    Image|endswith: \rundll32.exe
+    CommandLine|re: (?i)(zipfldr|url\.dll|ieframe|shdocvw|advpack|ieadvpack|pcwutl|syssetup|setupapi|mshtml|desk\.cpl|dfshim|comsvcs|photoviewer|shimgvw|launchapplication|routethecall|registerocx|openurl|fileprotocolhandler|installhinfsection|launchinfsection|javascript)
+  selection_proxy:
+    Image|endswith:
+    - \pcalua.exe
+    - \msxsl.exe
+    - \xwizard.exe
+    - \desktopimgdownldr.exe
+    - \presentationhost.exe
+    - \ieexec.exe
+    - \vshadow.exe
+    - \bginfo.exe
+    - \syncappvpublishingserver.exe
+    - \scriptrunner.exe
+    - \tttracer.exe
+    - \cdb.exe
+    - \msdt.exe
+  selection_ftp:
+    Image|endswith: \ftp.exe
+    CommandLine|contains:
+    - '-s:'
+    - '/s:'
+  selection_forfiles:
+    Image|endswith: \forfiles.exe
+    CommandLine|contains: /c
+  selection_explorer:
+    Image|endswith: \explorer.exe
+    CommandLine|re: (?i)/root,|\.exe"?\s+"?[a-z]:\\.*\.(exe|lnk|js|vbs|hta)
+  selection_wusa:
+    Image|endswith: \wusa.exe
+    CommandLine|contains: /extract
+  selection_unattend:
+    CommandLine|contains:
+    - /apply-unattend
+    - oemsetup.xml
+  filter_first:
+    CommandLine|contains:
+    - setupapi.dll,InstallHinfSection DefaultInstall 132 C:\Program Files
+  condition: 1 of selection_* and not filter_first
+falsepositives:
+- Old hardware installers
+level: high

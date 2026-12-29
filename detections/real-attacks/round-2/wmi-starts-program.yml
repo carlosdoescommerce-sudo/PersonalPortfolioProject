@@ -1,0 +1,45 @@
+title: WMI Starts A Program
+id: 37140fce-41cd-5c1f-b94d-0f8e1827c271
+status: test
+description: The WMI service started a shell or a program from a folder people can write to. This is how a program is started on another computer over WMI.
+author: Carlos Gomez
+date: '2026-12-29'
+tags:
+- attack.execution
+- attack.t1047
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_parent:
+    ParentImage|endswith: \wmiprvse.exe
+  selection_child:
+    Image|endswith:
+    - \powershell.exe
+    - \pwsh.exe
+    - \cmd.exe
+    - \net.exe
+    - \rundll32.exe
+    - \regsvr32.exe
+    - \mshta.exe
+    - \wscript.exe
+    - \cscript.exe
+    - \whoami.exe
+    - \notepad.exe
+    - \msbuild.exe
+  selection_path:
+    Image|contains:
+    - \ProgramData\
+    - \Users\Public\
+    - \AppData\
+    - \Desktop\
+    - \Downloads\
+    - \Windows\Tasks\
+    - \Windows\Temp\
+    - \Temp\
+  filter_dism:
+    Image|endswith: \dismhost.exe
+  condition: (selection_parent and selection_child or selection_parent and selection_path) and not filter_dism
+falsepositives:
+- Inventory tools that run commands over WMI
+level: high

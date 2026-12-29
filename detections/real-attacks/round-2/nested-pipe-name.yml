@@ -1,0 +1,19 @@
+title: Pipe Name Made To Trick A System Service
+id: 612682cf-619c-55d1-ad1a-fd1ca3684cf7
+status: test
+description: A program made a pipe with another pipe name inside it. Tools that trick a system service into signing in to them do this.
+author: Carlos Gomez
+date: '2026-12-29'
+tags:
+- attack.privilege-escalation
+- attack.t1134.001
+logsource:
+  category: pipe_created
+  product: windows
+detection:
+  selection:
+    PipeName|re: (?i)\\[^\\]+\\pipe\\(spoolss|epmapper|srvsvc|srvsvc|lsarpc|netdfs|efsrpc|samr)
+  condition: selection
+falsepositives:
+- None known
+level: high

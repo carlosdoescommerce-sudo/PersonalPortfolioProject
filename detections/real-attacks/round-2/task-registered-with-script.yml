@@ -1,0 +1,29 @@
+title: Scheduled Task Registered To Run A Script
+id: b12a64aa-77a9-5483-a81c-bd757678a3a8
+status: test
+description: Windows recorded a new or changed task that runs a shell, a script or a file from a writable folder. It works however the task was made.
+author: Carlos Gomez
+date: '2026-12-29'
+tags:
+- attack.persistence
+- attack.t1053.005
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID:
+    - 4698
+    - 4702
+  selection_what:
+    TaskContent|re: (?i)(powershell|cmd(\.exe)?&lt;|<command>[^<]*(cmd|wscript|cscript|mshta|rundll32|regsvr32)|\\appdata\\|\\programdata\\|\\users\\public\\|\\temp\\|\.vbs|\.ps1|\.hta)
+  filter_ms:
+    TaskName|startswith:
+    - \Microsoft\
+    - \OneDrive
+    - \GoogleUpdate
+    - \MicrosoftEdge
+  condition: selection and selection_what and not filter_ms
+falsepositives:
+- Software that updates itself with a script
+level: high

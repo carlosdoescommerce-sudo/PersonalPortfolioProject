@@ -1,0 +1,21 @@
+title: New Service Runs A Shell, A Script Or A Shared File
+id: 90c9406a-5172-5a9b-b56a-89e599c88f90
+status: test
+description: A new Windows service runs a shell, encoded text, or a file from a share or temporary folder.
+author: Carlos Gomez
+date: '2026-12-29'
+tags:
+- attack.persistence
+- attack.t1543.003
+logsource:
+  product: windows
+  service: system
+detection:
+  selection:
+    EventID: 7045
+  selection_path:
+    ImagePath|re: (?i)(powershell|%comspec%|cmd(\.exe)?\s*/|\\\\127\.0\.0\.1|\\\\localhost|admin\$|\\temp\\|\\programdata\\[^\\]+\.exe|^"?[a-z]:\\users\\|frombase64|rundll32|psexesvc|^\\\\|^%systemroot%\\[a-z]{8}\.exe)
+  condition: selection and selection_path
+falsepositives:
+- Remote support tools that install from a share
+level: high

@@ -1,0 +1,35 @@
+title: Admin Share Or Control Pipe Used From The Network
+id: f1b3b33d-d247-539f-a668-56bad0359667
+status: test
+description: Another computer used the hidden admin share or the pipe that controls services, tasks or the registry.
+author: Carlos Gomez
+date: '2026-12-29'
+tags:
+- attack.lateral-movement
+- attack.t1021.002
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 5145
+  selection_pipe:
+    RelativeTargetName:
+    - svcctl
+    - atsvc
+    - winreg
+    - PSEXESVC
+  selection_file:
+    ShareName|endswith:
+    - ADMIN$
+    - C$
+    RelativeTargetName|re: (?i)\.(exe|dll|bat|ps1|xml|vbs|sct)$
+  filter_local:
+    IpAddress:
+    - 127.0.0.1
+    - ::1
+    - '-'
+  condition: selection and 1 of selection_pipe and not filter_local or selection and selection_file and not filter_local
+falsepositives:
+- Management servers
+level: medium

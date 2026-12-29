@@ -1,0 +1,24 @@
+title: WMI Trigger Made
+id: a77dac33-972a-5b94-bdab-1f735f204fb8
+status: test
+description: A WMI filter, action or link between them was created. Together they run code when something happens, with no file in a startup folder.
+author: Carlos Gomez
+date: '2026-12-29'
+tags:
+- attack.persistence
+- attack.t1546.003
+logsource:
+  category: wmi_event
+  product: windows
+detection:
+  selection:
+    EventID:
+    - 19
+    - 20
+    - 21
+  filter_known:
+    Consumer|contains: SCM Event Log Consumer
+  condition: selection and not filter_known
+falsepositives:
+- Monitoring products that use WMI triggers
+level: high

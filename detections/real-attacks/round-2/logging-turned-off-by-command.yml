@@ -1,0 +1,31 @@
+title: Logging Turned Off By Command
+id: 7e599af6-5f13-5676-b10b-9a28038123e2
+status: test
+description: A command cleared a log or turned off part of Windows logging.
+author: Carlos Gomez
+date: '2026-12-29'
+tags:
+- attack.defense-impairment
+- attack.t1562.002
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_wevt:
+    Image|endswith: \wevtutil.exe
+    CommandLine|re: (?i)\s(cl|clear-log|sl|set-log)\s
+  selection_audit:
+    Image|endswith: \auditpol.exe
+    CommandLine|contains:
+    - disable
+    - /clear
+    - /remove
+  selection_reg:
+    Image|endswith: \reg.exe
+    CommandLine|re: (?i)\sadd\s.*(services\\+eventlog|control\\+minint|ProcessCreationIncludeCmdLine|EnableScriptBlockLogging)
+  selection_svc:
+    CommandLine|re: (?i)(sc(\.exe)?\s+(stop|config)|net1?\s+stop|(stop|set)-service.*)\s*"?(eventlog|sysmon)
+  condition: 1 of selection_*
+falsepositives:
+- Setup scripts that change audit policy
+level: high

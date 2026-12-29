@@ -1,0 +1,28 @@
+title: Administrator List Read
+id: d527aea0-0ca7-5fd3-b43a-6a6f18d2643b
+status: test
+description: A program other than the usual Windows ones read who is in the administrators group.
+author: Carlos Gomez
+date: '2026-12-29'
+tags:
+- attack.discovery
+- attack.t1069.001
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID:
+    - 4798
+    - 4799
+    - 4661
+  filter_known:
+    CallerProcessName|startswith:
+    - C:\Windows\System32\
+    - C:\Program Files
+  filter_machine:
+    SubjectUserName|endswith: $
+  condition: selection and not 1 of filter_*
+falsepositives:
+- Management software
+level: low

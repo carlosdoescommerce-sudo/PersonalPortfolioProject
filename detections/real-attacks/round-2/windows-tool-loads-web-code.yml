@@ -1,0 +1,53 @@
+title: Windows Tool Loads Code From The Web
+id: d824be02-776f-5c39-b14f-7836ccd7d65e
+status: test
+description: A signed Windows program was given a web address or script text on its command line. The program is trusted, so the code it loads often is too.
+author: Carlos Gomez
+date: '2026-12-29'
+tags:
+- attack.stealth
+- attack.t1218
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_tool:
+    Image|endswith:
+    - \desktopimgdownldr.exe
+    - \msxsl.exe
+    - \xwizard.exe
+    - \ieexec.exe
+    - \presentationhost.exe
+    - \regsvr32.exe
+    - \rundll32.exe
+    - \mshta.exe
+    - \msbuild.exe
+    - \installutil.exe
+    - \cmstp.exe
+    - \wmic.exe
+    - \control.exe
+    - \mavinject.exe
+    - \register-cimprovider.exe
+    - \wuauclt.exe
+    - \hh.exe
+    - \regasm.exe
+    - \regsvcs.exe
+    - \odbcconf.exe
+    - \certutil.exe
+    - \bitsadmin.exe
+    - \msiexec.exe
+    - \forfiles.exe
+    - \pcalua.exe
+  selection_web:
+    CommandLine|contains:
+    - http://
+    - https://
+    - 'javascript:'
+    - 'vbscript:'
+    - ftp://
+  filter_msi:
+    Image|endswith: \msiexec.exe
+  condition: selection_tool and selection_web and not filter_msi
+falsepositives:
+- Installers that call these tools with a web address
+level: high

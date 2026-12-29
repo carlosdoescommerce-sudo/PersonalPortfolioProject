@@ -1,0 +1,25 @@
+title: Script Loads Code Into Memory
+id: e43ed0ac-9976-5229-8771-15bf5b3b5f69
+status: test
+description: A PowerShell script used commands that download and run code, or call Windows memory functions directly.
+author: Carlos Gomez
+date: '2026-12-29'
+tags:
+- attack.execution
+- attack.t1059.001
+logsource:
+  category: ps_script
+  product: windows
+detection:
+  selection_run:
+    ScriptBlockText|re: (?i)(downloadstring|downloaddata|getdelegateforfunctionpointer|virtualalloc|writeprocessmemory|createremotethread|amsiutils|amsiinitfailed|cachedgrouppolicysettings|minidumpwritedump|getmodulehandle|\[runtime\.interopservices\.marshal\]::copy)
+  selection_load:
+    ScriptBlockText|re: (?is)frombase64string.{0,400}(reflection\.assembly|\.load\(|deflatestream|gzipstream|iex|invoke-expression)
+  filter_ms:
+    Path|contains:
+    - \WindowsPowerShell\Modules\
+    - \Program Files\
+  condition: 1 of selection_* and not filter_ms
+falsepositives:
+- Some installers and administrator tools
+level: high

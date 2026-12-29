@@ -1,0 +1,21 @@
+title: Remote PowerShell Session Starts A Program
+id: 7e72e75f-51fe-5820-adbf-cdddacf8bdc4
+status: test
+description: A remote PowerShell session started another program on this computer.
+author: Carlos Gomez
+date: '2026-12-29'
+tags:
+- attack.lateral-movement
+- attack.t1021.006
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    ParentImage|endswith: \wsmprovhost.exe
+  filter_error:
+    Image|endswith: \werfault.exe
+  condition: selection and not filter_error
+falsepositives:
+- Administrators who manage servers with remote PowerShell
+level: medium

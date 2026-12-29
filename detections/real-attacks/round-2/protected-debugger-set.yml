@@ -1,0 +1,25 @@
+title: Debugger Or Crash Action Attached To A Program
+id: 029bab6a-11d9-599a-945a-b5c396612949
+status: test
+description: A registry change makes Windows start another program when a chosen one starts, crashes or closes.
+author: Carlos Gomez
+date: '2026-12-29'
+tags:
+- attack.privilege-escalation
+- attack.t1546.012
+logsource:
+  category: registry_event
+  product: windows
+detection:
+  selection_debug:
+    TargetObject|re: (?i)\\image file execution options\\[^\\]+\\(debugger|verifierdlls)$
+  selection_exit:
+    TargetObject|re: (?i)\\silentprocessexit\\[^\\]+\\(monitorprocess|reportingmode)$
+  filter_ms:
+    Details:
+    - ''
+    - (Empty)
+  condition: 1 of selection_* and not filter_ms
+falsepositives:
+- Developers debugging a program
+level: high

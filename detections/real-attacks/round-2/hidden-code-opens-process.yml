@@ -1,0 +1,36 @@
+title: Code With No File Opens Another Process
+id: 117db69d-cc27-5771-8e45-45647e5cfe90
+status: test
+description: The call that opened another process came from memory that no file on disk accounts for. Code loaded straight into memory looks like this.
+author: Carlos Gomez
+date: '2026-12-29'
+tags:
+- attack.stealth
+- attack.t1055
+logsource:
+  category: process_access
+  product: windows
+detection:
+  selection:
+    CallTrace|contains: UNKNOWN(
+    GrantedAccess|re: (?i)^0x(1f[0-9a-f]{4}|143a|1438|147a|102a|2a)$
+  filter_explorer:
+    SourceImage|endswith: \explorer.exe
+    GrantedAccess: '0x1410'
+  filter_apps:
+    SourceImage|contains:
+    - \Program Files
+    - \AppData\Local\Programs\
+  filter_installer:
+    SourceImage|contains:
+    - \Temp\
+    - \procexp
+  filter_net:
+    CallTrace|contains:
+    - \assembly\NativeImages
+    - \Microsoft.NET\
+    - clr.dll
+  condition: selection and not 1 of filter_*
+falsepositives:
+- Programs that build code as they run, such as browsers
+level: medium

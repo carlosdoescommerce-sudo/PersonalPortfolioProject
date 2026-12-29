@@ -1,0 +1,28 @@
+title: Program Run From A Look-alike System Folder
+id: 62e84916-5674-5486-9b22-c7f06ed413ac
+status: test
+description: A program ran from a folder made to look like the Windows folder, or a core Windows program name was used somewhere else.
+author: Carlos Gomez
+date: '2026-12-29'
+tags:
+- attack.stealth
+- attack.t1036.005
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_space:
+    Image|re: (?i)^[a-z]:\\windows \\
+  selection_name:
+    Image|re: (?i)\\(svchost|lsass|csrss|services|winlogon|smss|wininit|spoolsv|taskhostw|lsm|dllhost)\.exe$
+  filter_real:
+    Image|re: (?i)^([a-z]:|\\systemroot|\\device\\[^\\]+)?\\windows\\(system32|syswow64|winsxs|servicing|softwaredistribution)\\
+  filter_empty:
+    Image:
+    - ''
+    - smss.exe
+    - csrss.exe
+  condition: selection_space or selection_name and not 1 of filter_*
+falsepositives:
+- Installers that unpack Windows files
+level: high

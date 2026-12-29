@@ -1,0 +1,19 @@
+title: Hidden Or New Account Written To The Registry
+id: 06f157d8-f501-5260-a7c5-5cc06303b14b
+status: test
+description: The account database in the registry got a new name. A name ending in a dollar sign is hidden from normal lists.
+author: Carlos Gomez
+date: '2026-12-29'
+tags:
+- attack.persistence
+- attack.t1136.001
+logsource:
+  category: registry_event
+  product: windows
+detection:
+  selection:
+    TargetObject|re: (?i)\\sam\\sam\\domains\\account\\users\\names\\[^\\]+\$
+  condition: selection
+falsepositives:
+- None known
+level: medium

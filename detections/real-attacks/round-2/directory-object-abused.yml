@@ -1,0 +1,39 @@
+title: Directory Account Or Permission Changed
+id: 566add20-5437-5d5f-a02b-bb8387a96ea9
+status: test
+description: Someone reset another account password, gave an account a service name, added an old identity to it, or changed who may copy the domain.
+author: Carlos Gomez
+date: '2026-12-29'
+tags:
+- attack.persistence
+- attack.t1098
+logsource:
+  product: windows
+  service: security
+detection:
+  selection_reset:
+    EventID:
+    - 4724
+    - 4794
+    - 4765
+    - 4766
+  selection_spn:
+    EventID:
+    - 4738
+    - 4742
+    ServicePrincipalNames|re: (?i)[a-z0-9]+/[a-z0-9]
+  selection_acl:
+    EventID: 5136
+    AttributeLDAPDisplayName:
+    - ntSecurityDescriptor
+    - servicePrincipalName
+    - msDS-KeyCredentialLink
+    - msDS-AllowedToActOnBehalfOfOtherIdentity
+    - scriptPath
+    - gPCMachineExtensionNames
+  filter_self:
+    SubjectUserName|endswith: $
+  condition: 1 of selection_* and not filter_self
+falsepositives:
+- Account administrators
+level: medium

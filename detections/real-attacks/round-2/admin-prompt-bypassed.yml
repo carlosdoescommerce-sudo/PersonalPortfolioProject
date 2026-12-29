@@ -1,0 +1,64 @@
+title: Trusted Program Started A Shell With Full Rights
+id: 5e6f02cb-4308-592c-b2b2-1f02323465d2
+status: test
+description: A Windows program that gets full rights with no prompt started a shell or a program from a user folder.
+author: Carlos Gomez
+date: '2026-12-29'
+tags:
+- attack.privilege-escalation
+- attack.t1548.002
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_parent:
+    ParentImage|endswith:
+    - \fodhelper.exe
+    - \eventvwr.exe
+    - \sdclt.exe
+    - \wsreset.exe
+    - \computerdefaults.exe
+    - \compmgmtlauncher.exe
+    - \slui.exe
+    - \cliconfg.exe
+    - \pkgmgr.exe
+    - \sysprep.exe
+    - \mcx2prov.exe
+    - \migwiz.exe
+    - \perfmon.exe
+    - \dccw.exe
+    - \consent.exe
+    - \changepk.exe
+    - \winsat.exe
+    - \taskmgr.exe
+    - \inetmgr.exe
+    - \infdefaultinstall.exe
+    - \osk.exe
+    - \sethc.exe
+    - \utilman.exe
+    - \cttune.exe
+    - \credwiz.exe
+  selection_child:
+    Image|endswith:
+    - \cmd.exe
+    - \powershell.exe
+    - \control.exe
+    - \mshta.exe
+    - \wscript.exe
+    - \cscript.exe
+    - \rundll32.exe
+  selection_path:
+    Image|contains:
+    - \Users\
+    - \ProgramData\
+    - \Temp\
+  selection_dll:
+    ParentImage|endswith: \dllhost.exe
+    ParentCommandLine|re: (?i)(3E5FC7F9-9A51-4367-9063-A120244FBEC7|D2E7041B-2927-42FB-8E9F-7CE93B6DC937|3E000D72-A845-4CD9-BD83-80C07C3B881F|E9495B87-D950-4AB5-87A5-FF6D70BF3E90)
+    Image|endswith:
+    - \cmd.exe
+    - \powershell.exe
+  condition: selection_parent and selection_child or selection_parent and selection_path or selection_dll
+falsepositives:
+- None known
+level: high

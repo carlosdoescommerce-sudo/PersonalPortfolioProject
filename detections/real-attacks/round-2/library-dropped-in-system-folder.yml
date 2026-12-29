@@ -1,0 +1,23 @@
+title: Library Dropped In The System Folder
+id: d7755864-6fb3-576e-8552-76702f895582
+status: test
+description: A program that does not install Windows updates saved a library in the Windows system folder, where trusted programs will load it.
+author: Carlos Gomez
+date: '2026-12-29'
+tags:
+- attack.privilege-escalation
+- attack.t1574.001
+logsource:
+  category: file_event
+  product: windows
+detection:
+  selection:
+    TargetFilename|re: (?i)^c:\\windows\\(system32|syswow64)\\([^\\]+\\)?[^\\]+\.(dll|exe|ocx)$
+  selection_who:
+    Image|re: (?i)(\\users\\|\\temp\\|\\programdata\\|\\(cmd|powershell|wusa|dllhost|makecab|spoolsv|rundll32|python|explorer|wscript|cscript|consent)\.exe$)
+  filter_setup:
+    Image|re: (?i)(setup|install|\.tmp$|dismhost|vc_?redist|redist)
+  condition: selection and selection_who and not filter_setup
+falsepositives:
+- Installers
+level: high

@@ -1,0 +1,27 @@
+title: Print Or Lookup Service Told To Load A Library
+id: f93f0f40-0fbd-5e96-b701-f9b3ce25176a
+status: test
+description: A registry change made a system service load a library from an unusual place.
+author: Carlos Gomez
+date: '2026-12-29'
+tags:
+- attack.privilege-escalation
+- attack.t1547.010
+logsource:
+  category: registry_set
+  product: windows
+detection:
+  selection_print:
+    TargetObject|re: (?i)\\print\\(monitors|environments|printers)\\.*(driver|datafile|configuration file|spooldirectory|manufacturer)$
+    Details|re: (?i)(\\users\\|\\temp\\|\\programdata\\|\\\\|\.\.)
+  selection_ntds:
+    TargetObject|contains:
+    - \Services\NTDS\DirectoryServiceExtPt
+    - \Services\NTDS\LsaDbExtPt
+    - \Services\DNS\Parameters\ServerLevelPluginDll
+    - \Control\Lsa\Notification Packages
+    - \Control\Lsa\Security Packages
+  condition: 1 of selection_*
+falsepositives:
+- Printer software
+level: high

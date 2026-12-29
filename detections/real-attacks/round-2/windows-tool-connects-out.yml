@@ -1,0 +1,43 @@
+title: Windows Tool Or Shell Connects Out
+id: 0d957986-1f18-546b-bd20-7e9bea29648b
+status: test
+description: A shell, a script host or a signed Windows helper opened a network connection.
+author: Carlos Gomez
+date: '2026-12-29'
+tags:
+- attack.command-and-control
+- attack.t1071.001
+logsource:
+  category: network_connection
+  product: windows
+detection:
+  selection:
+    Initiated: 'true'
+    Image|endswith:
+    - \powershell.exe
+    - \pwsh.exe
+    - \wscript.exe
+    - \cscript.exe
+    - \mshta.exe
+    - \regsvr32.exe
+    - \rundll32.exe
+    - \msbuild.exe
+    - \installutil.exe
+    - \cmstp.exe
+    - \notepad.exe
+    - \wmic.exe
+    - \certutil.exe
+    - \hh.exe
+    - \regasm.exe
+    - \calc.exe
+  filter_local:
+    DestinationIp:
+    - 127.0.0.1
+    - ::1
+    - 0:0:0:0:0:0:0:1
+  filter_ps7:
+    Image|startswith: C:\Program Files\
+  condition: selection and not 1 of filter_*
+falsepositives:
+- Scripts that download updates
+level: medium
