@@ -1,0 +1,627 @@
+{
+ "methods": {
+  "Shared words": {
+   "hidden": {
+    "trials": 420,
+    "first": 77,
+    "top3": 180
+   },
+   "outside": {
+    "trials": 22,
+    "first": 3,
+    "top3": 10,
+    "range": [
+     0.269,
+     0.653
+    ]
+   }
+  },
+  "TF-IDF": {
+   "hidden": {
+    "trials": 420,
+    "first": 153,
+    "top3": 302
+   },
+   "outside": {
+    "trials": 22,
+    "first": 12,
+    "top3": 18,
+    "range": [
+     0.615,
+     0.927
+    ]
+   }
+  },
+  "BM25": {
+   "hidden": {
+    "trials": 420,
+    "first": 114,
+    "top3": 246
+   },
+   "outside": {
+    "trials": 22,
+    "first": 8,
+    "top3": 12,
+    "range": [
+     0.347,
+     0.731
+    ]
+   }
+  },
+  "LSA": {
+   "hidden": {
+    "trials": 420,
+    "first": 182,
+    "top3": 336
+   },
+   "outside": {
+    "trials": 22,
+    "first": 10,
+    "top3": 16,
+    "range": [
+     0.518,
+     0.868
+    ]
+   }
+  },
+  "Word vectors": {
+   "hidden": {
+    "trials": 420,
+    "first": 159,
+    "top3": 267
+   },
+   "outside": {
+    "trials": 22,
+    "first": 14,
+    "top3": 17,
+    "range": [
+     0.566,
+     0.899
+    ]
+   }
+  },
+  "TF-IDF + word vectors": {
+   "hidden": {
+    "trials": 420,
+    "first": 185,
+    "top3": 305
+   },
+   "outside": {
+    "trials": 22,
+    "first": 13,
+    "top3": 17,
+    "range": [
+     0.566,
+     0.899
+    ]
+   }
+  },
+  "TF-IDF + BM25 + LSA + vectors": {
+   "hidden": {
+    "trials": 420,
+    "first": 147,
+    "top3": 301
+   },
+   "outside": {
+    "trials": 22,
+    "first": 10,
+    "top3": 17,
+    "range": [
+     0.566,
+     0.899
+    ]
+   }
+  }
+ },
+ "best": "TF-IDF",
+ "gain": 0,
+ "loss": 0,
+ "p": 1.0,
+ "jobs": [
+  {
+   "soc": "15-1212.00",
+   "title": "Information Security Analysts",
+   "tasks": 11,
+   "top": [
+    "Systems Security Management",
+    "Systems Administration",
+    "Cybersecurity Architecture"
+   ],
+   "place": {
+    "Shared words": 3,
+    "TF-IDF": 1,
+    "BM25": 3,
+    "LSA": 2,
+    "Word vectors": 3,
+    "TF-IDF + word vectors": 5,
+    "TF-IDF + BM25 + LSA + vectors": 3
+   },
+   "expected": [
+    "Defensive Cybersecurity",
+    "Systems Security Analysis",
+    "Systems Security Management",
+    "Cybersecurity Policy and Planning"
+   ]
+  },
+  {
+   "soc": "15-1299.04",
+   "title": "Penetration Testers",
+   "tasks": 22,
+   "top": [
+    "Vulnerability Analysis",
+    "Defensive Cybersecurity",
+    "Systems Testing and Evaluation"
+   ],
+   "place": {
+    "Shared words": 1,
+    "TF-IDF": 1,
+    "BM25": 2,
+    "LSA": 1,
+    "Word vectors": 3,
+    "TF-IDF + word vectors": 1,
+    "TF-IDF + BM25 + LSA + vectors": 2
+   },
+   "expected": [
+    "Vulnerability Analysis",
+    "Security Control Assessment"
+   ]
+  },
+  {
+   "soc": "15-1299.05",
+   "title": "Information Security Engineers",
+   "tasks": 20,
+   "top": [
+    "Secure Systems Development",
+    "Systems Security Management",
+    "Security Control Assessment"
+   ],
+   "place": {
+    "Shared words": 2,
+    "TF-IDF": 1,
+    "BM25": 1,
+    "LSA": 2,
+    "Word vectors": 12,
+    "TF-IDF + word vectors": 5,
+    "TF-IDF + BM25 + LSA + vectors": 1
+   },
+   "expected": [
+    "Cybersecurity Architecture",
+    "Secure Systems Development",
+    "Systems Security Analysis"
+   ]
+  },
+  {
+   "soc": "15-1299.06",
+   "title": "Digital Forensics Analysts",
+   "tasks": 20,
+   "top": [
+    "Digital Forensics",
+    "Digital Evidence Analysis",
+    "Incident Response"
+   ],
+   "place": {
+    "Shared words": 2,
+    "TF-IDF": 1,
+    "BM25": 1,
+    "LSA": 1,
+    "Word vectors": 1,
+    "TF-IDF + word vectors": 1,
+    "TF-IDF + BM25 + LSA + vectors": 1
+   },
+   "expected": [
+    "Digital Forensics",
+    "Digital Evidence Analysis",
+    "Cybercrime Investigation"
+   ]
+  },
+  {
+   "soc": "15-1244.00",
+   "title": "Network and Computer Systems Administrators",
+   "tasks": 20,
+   "top": [
+    "Network Operations",
+    "Technical Support",
+    "Systems Administration"
+   ],
+   "place": {
+    "Shared words": 3,
+    "TF-IDF": 1,
+    "BM25": 1,
+    "LSA": 1,
+    "Word vectors": 1,
+    "TF-IDF + word vectors": 1,
+    "TF-IDF + BM25 + LSA + vectors": 1
+   },
+   "expected": [
+    "Network Operations",
+    "Systems Administration"
+   ]
+  },
+  {
+   "soc": "15-1241.00",
+   "title": "Computer Network Architects",
+   "tasks": 33,
+   "top": [
+    "Systems Administration",
+    "Secure Systems Development",
+    "Technical Support"
+   ],
+   "place": {
+    "Shared words": 4,
+    "TF-IDF": 5,
+    "BM25": 7,
+    "LSA": 6,
+    "Word vectors": 1,
+    "TF-IDF + word vectors": 3,
+    "TF-IDF + BM25 + LSA + vectors": 4
+   },
+   "expected": [
+    "Cybersecurity Architecture",
+    "Enterprise Architecture",
+    "Network Operations"
+   ]
+  },
+  {
+   "soc": "15-1242.00",
+   "title": "Database Administrators",
+   "tasks": 18,
+   "top": [
+    "Secure Software Development",
+    "Secure Systems Development",
+    "Database Administration"
+   ],
+   "place": {
+    "Shared words": 31,
+    "TF-IDF": 3,
+    "BM25": 27,
+    "LSA": 5,
+    "Word vectors": 1,
+    "TF-IDF + word vectors": 2,
+    "TF-IDF + BM25 + LSA + vectors": 3
+   },
+   "expected": [
+    "Database Administration"
+   ]
+  },
+  {
+   "soc": "15-1243.00",
+   "title": "Database Architects",
+   "tasks": 25,
+   "top": [
+    "Secure Systems Development",
+    "Secure Software Development",
+    "Database Administration"
+   ],
+   "place": {
+    "Shared words": 10,
+    "TF-IDF": 3,
+    "BM25": 10,
+    "LSA": 2,
+    "Word vectors": 1,
+    "TF-IDF + word vectors": 1,
+    "TF-IDF + BM25 + LSA + vectors": 3
+   },
+   "expected": [
+    "Database Administration",
+    "Enterprise Architecture"
+   ]
+  },
+  {
+   "soc": "15-2051.00",
+   "title": "Data Scientists",
+   "tasks": 16,
+   "top": [
+    "Data Analysis",
+    "Technology Research and Development",
+    "Secure Software Development"
+   ],
+   "place": {
+    "Shared words": 2,
+    "TF-IDF": 1,
+    "BM25": 1,
+    "LSA": 1,
+    "Word vectors": 1,
+    "TF-IDF + word vectors": 1,
+    "TF-IDF + BM25 + LSA + vectors": 1
+   },
+   "expected": [
+    "Data Analysis"
+   ]
+  },
+  {
+   "soc": "15-2051.01",
+   "title": "Business Intelligence Analysts",
+   "tasks": 17,
+   "top": [
+    "Product Support Management",
+    "Security Control Assessment",
+    "Systems Requirements Planning"
+   ],
+   "place": {
+    "Shared words": 24,
+    "TF-IDF": 17,
+    "BM25": 8,
+    "LSA": 18,
+    "Word vectors": 7,
+    "TF-IDF + word vectors": 9,
+    "TF-IDF + BM25 + LSA + vectors": 17
+   },
+   "expected": [
+    "Data Analysis",
+    "Knowledge Management"
+   ]
+  },
+  {
+   "soc": "15-1252.00",
+   "title": "Software Developers",
+   "tasks": 17,
+   "top": [
+    "Secure Software Development",
+    "Secure Systems Development",
+    "Software Security Assessment"
+   ],
+   "place": {
+    "Shared words": 1,
+    "TF-IDF": 1,
+    "BM25": 1,
+    "LSA": 1,
+    "Word vectors": 1,
+    "TF-IDF + word vectors": 1,
+    "TF-IDF + BM25 + LSA + vectors": 1
+   },
+   "expected": [
+    "Secure Software Development",
+    "Secure Systems Development"
+   ]
+  },
+  {
+   "soc": "15-1253.00",
+   "title": "Software Quality Assurance Analysts and Testers",
+   "tasks": 30,
+   "top": [
+    "Secure Software Development",
+    "Systems Testing and Evaluation",
+    "Technical Support"
+   ],
+   "place": {
+    "Shared words": 10,
+    "TF-IDF": 2,
+    "BM25": 11,
+    "LSA": 2,
+    "Word vectors": 1,
+    "TF-IDF + word vectors": 1,
+    "TF-IDF + BM25 + LSA + vectors": 2
+   },
+   "expected": [
+    "Systems Testing and Evaluation",
+    "Software Security Assessment"
+   ]
+  },
+  {
+   "soc": "15-1232.00",
+   "title": "Computer User Support Specialists",
+   "tasks": 16,
+   "top": [
+    "Technical Support",
+    "Systems Administration",
+    "Secure Software Development"
+   ],
+   "place": {
+    "Shared words": 7,
+    "TF-IDF": 1,
+    "BM25": 1,
+    "LSA": 1,
+    "Word vectors": 1,
+    "TF-IDF + word vectors": 1,
+    "TF-IDF + BM25 + LSA + vectors": 1
+   },
+   "expected": [
+    "Technical Support"
+   ]
+  },
+  {
+   "soc": "15-1211.00",
+   "title": "Computer Systems Analysts",
+   "tasks": 22,
+   "top": [
+    "Secure Software Development",
+    "Technical Support",
+    "Secure Systems Development"
+   ],
+   "place": {
+    "Shared words": 18,
+    "TF-IDF": 7,
+    "BM25": 19,
+    "LSA": 12,
+    "Word vectors": 7,
+    "TF-IDF + word vectors": 7,
+    "TF-IDF + BM25 + LSA + vectors": 10
+   },
+   "expected": [
+    "Systems Requirements Planning"
+   ]
+  },
+  {
+   "soc": "15-1299.08",
+   "title": "Computer Systems Engineers/Architects",
+   "tasks": 28,
+   "top": [
+    "Secure Systems Development",
+    "Systems Requirements Planning",
+    "Cybersecurity Architecture"
+   ],
+   "place": {
+    "Shared words": 1,
+    "TF-IDF": 1,
+    "BM25": 1,
+    "LSA": 1,
+    "Word vectors": 1,
+    "TF-IDF + word vectors": 1,
+    "TF-IDF + BM25 + LSA + vectors": 1
+   },
+   "expected": [
+    "Enterprise Architecture",
+    "Systems Requirements Planning",
+    "Secure Systems Development"
+   ]
+  },
+  {
+   "soc": "15-1299.09",
+   "title": "Information Technology Project Managers",
+   "tasks": 21,
+   "top": [
+    "Secure Project Management",
+    "Product Support Management",
+    "Security Control Assessment"
+   ],
+   "place": {
+    "Shared words": 4,
+    "TF-IDF": 1,
+    "BM25": 3,
+    "LSA": 1,
+    "Word vectors": 1,
+    "TF-IDF + word vectors": 1,
+    "TF-IDF + BM25 + LSA + vectors": 1
+   },
+   "expected": [
+    "Secure Project Management",
+    "Program Management"
+   ]
+  },
+  {
+   "soc": "15-1299.03",
+   "title": "Document Management Specialists",
+   "tasks": 23,
+   "top": [
+    "Knowledge Management",
+    "Security Control Assessment",
+    "Secure Systems Development"
+   ],
+   "place": {
+    "Shared words": 31,
+    "TF-IDF": 1,
+    "BM25": 8,
+    "LSA": 1,
+    "Word vectors": 7,
+    "TF-IDF + word vectors": 1,
+    "TF-IDF + BM25 + LSA + vectors": 1
+   },
+   "expected": [
+    "Knowledge Management"
+   ]
+  },
+  {
+   "soc": "33-3021.06",
+   "title": "Intelligence Analysts",
+   "tasks": 21,
+   "top": [
+    "Cybercrime Investigation",
+    "Insider Threat Analysis",
+    "Threat Analysis"
+   ],
+   "place": {
+    "Shared words": 3,
+    "TF-IDF": 3,
+    "BM25": 3,
+    "LSA": 3,
+    "Word vectors": 3,
+    "TF-IDF + word vectors": 3,
+    "TF-IDF + BM25 + LSA + vectors": 3
+   },
+   "expected": [
+    "Threat Analysis"
+   ]
+  },
+  {
+   "soc": "13-1151.00",
+   "title": "Training and Development Specialists",
+   "tasks": 20,
+   "top": [
+    "Cybersecurity Instruction",
+    "Cybersecurity Curriculum Development",
+    "Technical Support"
+   ],
+   "place": {
+    "Shared words": 2,
+    "TF-IDF": 1,
+    "BM25": 1,
+    "LSA": 1,
+    "Word vectors": 1,
+    "TF-IDF + word vectors": 1,
+    "TF-IDF + BM25 + LSA + vectors": 1
+   },
+   "expected": [
+    "Cybersecurity Curriculum Development",
+    "Cybersecurity Instruction"
+   ]
+  },
+  {
+   "soc": "23-1011.00",
+   "title": "Lawyers",
+   "tasks": 22,
+   "top": [
+    "Privacy Compliance",
+    "Cybersecurity Legal Advice",
+    "Cybercrime Investigation"
+   ],
+   "place": {
+    "Shared words": 26,
+    "TF-IDF": 2,
+    "BM25": 9,
+    "LSA": 2,
+    "Word vectors": 1,
+    "TF-IDF + word vectors": 1,
+    "TF-IDF + BM25 + LSA + vectors": 3
+   },
+   "expected": [
+    "Cybersecurity Legal Advice"
+   ]
+  },
+  {
+   "soc": "11-3021.00",
+   "title": "Computer and Information Systems Managers",
+   "tasks": 17,
+   "top": [
+    "Operational Technology (OT) Cybersecurity Engineering",
+    "Secure Systems Development",
+    "Executive Cybersecurity Leadership"
+   ],
+   "place": {
+    "Shared words": 6,
+    "TF-IDF": 3,
+    "BM25": 4,
+    "LSA": 6,
+    "Word vectors": 1,
+    "TF-IDF + word vectors": 2,
+    "TF-IDF + BM25 + LSA + vectors": 4
+   },
+   "expected": [
+    "Executive Cybersecurity Leadership",
+    "Program Management",
+    "Technology Portfolio Management"
+   ]
+  },
+  {
+   "soc": "15-1221.00",
+   "title": "Computer and Information Research Scientists",
+   "tasks": 15,
+   "top": [
+    "Operational Technology (OT) Cybersecurity Engineering",
+    "Secure Systems Development",
+    "Cybersecurity Architecture"
+   ],
+   "place": {
+    "Shared words": 22,
+    "TF-IDF": 8,
+    "BM25": 20,
+    "LSA": 11,
+    "Word vectors": 18,
+    "TF-IDF + word vectors": 12,
+    "TF-IDF + BM25 + LSA + vectors": 14
+   },
+   "expected": [
+    "Technology Research and Development"
+   ]
+  }
+ ]
+}

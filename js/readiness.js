@@ -32,7 +32,10 @@
     const finished = person.school === "bachelor" || person.school === "master";
     // Without a finished degree in a listed field, work can stand in for school, up to the limit.
     let school;
-    if (finished) school = fieldOk ? 0 : role.degree;
+    // A finished degree in another field counts like three years of college in the generous reading.
+    // It used to count for nothing, so finishing a degree could look worse than stopping early.
+    // analysis/readiness_proofs.py found that and proves it can't happen now.
+    if (finished) school = fieldOk ? 0 : role.degree - (generous ? SCHOOL.three : 0);
     else school = role.degree - (generous ? SCHOOL[person.school] : 0);
     school = Math.min(school, role.degree);
     const possible = school <= role.experienceForDegree;
@@ -84,6 +87,24 @@
     });
   }
 
-  const api = { ROLES, SCHOOL, check, whatIf };
+  // Every combination of credentials, and the full-time work still needed after it (careful reading).
+  // A combination is dropped if a smaller one gets the person just as far.
+  function routes(role, person) {
+    const steps = [
+      { id: "degree", label: person.field === "unsure" && ["bachelor", "master"].includes(person.school) ? "HR’s word that your degree counts" : "a bachelor’s degree in a listed field", change: { school: "bachelor", field: "yes" }, open: !(["bachelor", "master"].includes(person.school) && person.field === "yes") },
+      { id: "master", label: "a master’s degree in a listed field", change: { school: "master", field: "yes" }, open: !(person.school === "master" && person.field === "yes") },
+      { id: "certificate", label: "a certificate that counts", change: { certificate: "yes" }, open: person.certificate !== "yes" }
+    ].filter((s) => s.open);
+    const all = [];
+    for (let mask = 0; mask < 2 ** steps.length; mask += 1) {
+      const add = steps.filter((_, i) => mask & (1 << i));
+      if (add.some((s) => s.id === "degree") && add.some((s) => s.id === "master")) continue; // the master’s covers it here
+      all.push({ add: add.map((s) => s.label), ids: add.map((s) => s.id), work: check(role, Object.assign({}, person, ...add.map((s) => s.change))).careful.short });
+    }
+    return all.filter((r) => !all.some((o) => o !== r && o.ids.length < r.ids.length && o.ids.every((x) => r.ids.includes(x)) && o.work <= r.work))
+      .sort((a, b) => a.work - b.work || a.ids.length - b.ids.length);
+  }
+
+  const api = { ROLES, SCHOOL, check, whatIf, routes };
   if (typeof module !== "undefined") module.exports = api; else root.Readiness = api;
 })(typeof window !== "undefined" ? window : globalThis);

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- head:start -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/notes/corrections-workbench.html">
   <meta property="og:type" content="article">
@@ -118,6 +118,23 @@
   return notes;
 }</code></pre>
           <p class="code-from">From <a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/workbench/tradecraft.js" target="_blank" rel="noopener">workbench/tradecraft.js</a></p>
+          <h3 class="brief-heading">A log that shows if it was changed</h3>
+          <p>Each saved action gets a seal, a SHA-256 hash of its text, its time and the seal before it. Change one word in an old line and every seal after it stops matching. A button on the case desk does exactly that, so you can watch it fail.</p>
+          <pre class="code-block" tabindex="0"><code>function addLine(log, text, at) {
+  const last = log[0];
+  const line = { n: (last?.n || 0) + 1, text, at };
+  line.seal = sealOf(line, last?.seal || "start");
+  return [line, ...log];
+}</code></pre>
+          <p class="code-from">From <a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/workbench/tradecraft.js" target="_blank" rel="noopener">workbench/tradecraft.js</a></p>
+          <h3 class="brief-heading">Two layers between typed text and the page</h3>
+          <p>Every value is cleaned before it is placed in the page. The finished text then has to pass one checked function that knows which tags and attributes the workbench uses. Browsers with Trusted Types refuse any other way in.</p>
+          <pre class="code-block" tabindex="0"><code>for (const [, name, value] of tag[3].matchAll(/([a-zA-Z][\w-]*)(?:="([^"]*)")?/g)) {
+  const key = name.toLowerCase();
+  if (!ATTRIBUTES.has(key)) stop(`the attribute ${key} is not on the list`);
+  if (RULES[key] &amp;&amp; !RULES[key].test(plain(value || ""))) stop(`${key}="${value}" is not allowed`);
+}</code></pre>
+          <p class="code-from">From <a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/workbench/safe-html.js" target="_blank" rel="noopener">workbench/safe-html.js</a></p>
         </div>
       </section>
 
@@ -130,6 +147,8 @@
             <li>That audit found mistakes in the class version. One employee held two different jobs in two cases, and 19 lines on the link chart had no words in the record behind them. Lines are now drawn from the text itself.</li>
             <li>The finished examples have to pass the same brief check a user’s work does.</li>
             <li>A browser test loads each case, fills it in, edits a finding, exports the brief and clears it, on desktop and phone sizes.</li>
+            <li>After five ratings the case desk compares them with mine using weighted kappa, a measure of agreement that removes what two people would agree on by luck.</li>
+            <li>The page’s SHA-256 is tested against the one built into Node.</li>
           </ul>
         </div>
       </section>
@@ -144,6 +163,7 @@
             <li>Origins were tagged by reading each record. A program can follow citations, but deciding what a clerk really saw takes reading.</li>
             <li>The program never names a suspect or suggests an answer. It asks for a source, a limit and an alternative.</li>
             <li>Work stays in the reader’s browser. Nothing is sent anywhere.</li>
+            <li>The seals live in the same browser as the log, so they show careless or casual changes. Someone who rewrites the whole chain would need to be caught by a copy kept elsewhere.</li>
           </ul>
         </div>
       </section>
@@ -152,7 +172,7 @@
         <div class="case-section-label"><span>5</span><p>Files</p></div>
         <div class="case-section-content">
           <h2 id="files-title">Read it or run it</h2>
-<div class="table-scroll" tabindex="0" role="region" aria-label="Files, scrollable table"><table class="data-table text-table"><thead><tr><th scope="col">File</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/workbench/records.js" target="_blank" rel="noopener">workbench/records.js</a></th><td>The 36 records</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/workbench/tradecraft.js" target="_blank" rel="noopener">workbench/tradecraft.js</a></th><td>The reasoning rules</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/workbench/worked.js" target="_blank" rel="noopener">workbench/worked.js</a></th><td>The finished examples</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/workbench/app.js" target="_blank" rel="noopener">workbench/app.js</a></th><td>The six pages</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/tests/workbench.test.js" target="_blank" rel="noopener">tests/workbench.test.js</a></th><td>The tests</td></tr></tbody></table></div>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Files, scrollable table"><table class="data-table text-table"><thead><tr><th scope="col">File</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/workbench/records.js" target="_blank" rel="noopener">workbench/records.js</a></th><td>The 36 records</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/workbench/tradecraft.js" target="_blank" rel="noopener">workbench/tradecraft.js</a></th><td>The reasoning rules</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/workbench/worked.js" target="_blank" rel="noopener">workbench/worked.js</a></th><td>The finished examples</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/workbench/app.js" target="_blank" rel="noopener">workbench/app.js</a></th><td>The six pages</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/tests/workbench.test.js" target="_blank" rel="noopener">tests/workbench.test.js</a></th><td>The tests</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/workbench/safe-html.js" target="_blank" rel="noopener">workbench/safe-html.js</a></th><td>The one checked way to put text on a page</td></tr></tbody></table></div>
           <h3 class="brief-heading">Run it</h3>
           <pre class="code-block" tabindex="0"><code>git clone https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject
 cd PersonalPortfolioProject
@@ -170,6 +190,8 @@ python3 -m http.server 8000
             <li><a class="inline-link" href="https://www.dni.gov/files/documents/ICD/ICD-203.pdf" target="_blank" rel="noopener">Intelligence Community Directive 203, Analytic Standards</a>. Separating facts from judgments, and the likelihood terms.</li>
             <li><a class="inline-link" href="https://doi.org/10.1080/02684527.2019.1569343" target="_blank" rel="noopener">Irwin and Mandel, Improving Information Evaluation for Intelligence Production, Intelligence and National Security 34(4), 2019</a>. A review of the A to F and 1 to 6 rating system and its problems.</li>
             <li><a class="inline-link" href="https://www.cia.gov/resources/csi/static/Pyschology-of-Intelligence-Analysis.pdf" target="_blank" rel="noopener">Heuer, Psychology of Intelligence Analysis, CIA Center for the Study of Intelligence, 1999</a>. Scoring explanations by the evidence against them.</li>
+            <li><a class="inline-link" href="https://doi.org/10.1037/h0026256" target="_blank" rel="noopener">Cohen, Weighted Kappa, Psychological Bulletin 70(4), 1968</a>. The measure of agreement.</li>
+            <li><a class="inline-link" href="https://doi.org/10.6028/NIST.FIPS.180-4" target="_blank" rel="noopener">Secure Hash Standard, NIST FIPS 180-4, 2015</a>. SHA-256, used for the seals.</li>
           </ul>
         </div>
       </section>

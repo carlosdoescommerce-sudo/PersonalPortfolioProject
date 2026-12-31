@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- head:start -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/notes/knowledge-base-case-study.html">
   <meta property="og:type" content="article">
@@ -97,6 +97,11 @@ p_folders = (1 + sum(s &gt;= real for s in shuffled)) / (1 + len(shuffled))</cod
       : METHODS.bm25(ready.full, q).map((s, i) =&gt; way === "both" || way === "plain" ? s * (1 + .5 * titles[i]) : s);
     return scores.map((score, i) =&gt; ({ i, score }))</code></pre>
           <p class="code-from">From <a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/kb-search.js" target="_blank" rel="noopener">js/kb-search.js</a></p>
+          <h3 class="brief-heading">A rule in SHACL</h3>
+          <p>This says that any page marked as health advice must have at least one source. The checker reads the graph and lists every page that breaks it.</p>
+          <pre class="code-block" tabindex="0"><code>kb:SourceRule a sh:NodeShape ; sh:targetClass kb:HealthAdvice ;
+  sh:property [ sh:path kb:sourceCount ; sh:minInclusive 1 ; sh:message "Health advice must name a source on the same page" ] .</code></pre>
+          <p class="code-from">From <a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/kb_graph.py" target="_blank" rel="noopener">analysis/kb_graph.py</a></p>
         </div>
       </section>
 
@@ -108,6 +113,8 @@ p_folders = (1 + sum(s &gt;= real for s in shuffled)) / (1 + len(shuffled))</cod
             <li>Every number in the audit is recomputed in Python with NetworkX each time the site changes, and compared with the saved copy.</li>
             <li>Automated tests check that all 309 links point at real pages and that the search results match the table.</li>
             <li>The questions and their right answers are in the code, so anyone can disagree with one.</li>
+            <li>Which pages count as health advice was my call, made by reading them. The list is in the script.</li>
+            <li>Search methods are compared on the same 30 questions with a sign-flip test.</li>
           </ul>
         </div>
       </section>
@@ -129,13 +136,14 @@ p_folders = (1 + sum(s &gt;= real for s in shuffled)) / (1 + len(shuffled))</cod
         <div class="case-section-label"><span>5</span><p>Files</p></div>
         <div class="case-section-content">
           <h2 id="files-title">Read it or run it</h2>
-<div class="table-scroll" tabindex="0" role="region" aria-label="Files, scrollable table"><table class="data-table text-table"><thead><tr><th scope="col">File</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/audit_knowledge_base.py" target="_blank" rel="noopener">analysis/audit_knowledge_base.py</a></th><td>The network measures</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/kb-search.js" target="_blank" rel="noopener">js/kb-search.js</a></th><td>The search and its test</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/kb-app.js" target="_blank" rel="noopener">js/kb-app.js</a></th><td>The page</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/data/knowledge-base.json" target="_blank" rel="noopener">data/knowledge-base.json</a></th><td>Pages, word counts and links</td></tr></tbody></table></div>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Files, scrollable table"><table class="data-table text-table"><thead><tr><th scope="col">File</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/audit_knowledge_base.py" target="_blank" rel="noopener">analysis/audit_knowledge_base.py</a></th><td>The network measures</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/kb-search.js" target="_blank" rel="noopener">js/kb-search.js</a></th><td>The search and its test</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/kb-app.js" target="_blank" rel="noopener">js/kb-app.js</a></th><td>The page</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/data/knowledge-base.json" target="_blank" rel="noopener">data/knowledge-base.json</a></th><td>Pages, word counts and links</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/kb_graph.py" target="_blank" rel="noopener">analysis/kb_graph.py</a></th><td>The graph, the rules, the queries and the search scores</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/data/knowledge-base.ttl" target="_blank" rel="noopener">data/knowledge-base.ttl</a></th><td>The site as linked facts</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/data/knowledge-base-rules.ttl" target="_blank" rel="noopener">data/knowledge-base-rules.ttl</a></th><td>The six rules</td></tr></tbody></table></div>
           <h3 class="brief-heading">Run it</h3>
           <pre class="code-block" tabindex="0"><code>git clone https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject
 cd PersonalPortfolioProject
 pip install -r requirements.txt
 python analysis/audit_knowledge_base.py
-node --test tests/text.test.js</code></pre>
+node --test tests/text.test.js
+python analysis/kb_graph.py</code></pre>
         </div>
       </section>
 
@@ -147,6 +155,8 @@ node --test tests/text.test.js</code></pre>
             <li><a class="inline-link" href="https://doi.org/10.1103/PhysRevE.69.026113" target="_blank" rel="noopener">Newman and Girvan, Finding and Evaluating Community Structure in Networks, Physical Review E 69, 2004</a>. The modularity score.</li>
             <li><a class="inline-link" href="https://doi.org/10.1088/1742-5468/2008/10/P10008" target="_blank" rel="noopener">Blondel and others, Fast Unfolding of Communities in Large Networks, Journal of Statistical Mechanics, 2008</a>. The method that finds the groups.</li>
             <li><a class="inline-link" href="https://doi.org/10.1561/1500000019" target="_blank" rel="noopener">Robertson and Zaragoza, The Probabilistic Relevance Framework: BM25 and Beyond, Foundations and Trends in Information Retrieval, 2009</a>. The search scoring.</li>
+            <li><a class="inline-link" href="https://www.w3.org/TR/shacl/" target="_blank" rel="noopener">Shapes Constraint Language (SHACL), W3C</a>. The language of the rules.</li>
+            <li><a class="inline-link" href="https://doi.org/10.1145/582415.582418" target="_blank" rel="noopener">Järvelin and Kekäläinen, Cumulated Gain-Based Evaluation of IR Techniques, ACM Transactions on Information Systems 20(4), 2002</a>. The nDCG score.</li>
           </ul>
         </div>
       </section>

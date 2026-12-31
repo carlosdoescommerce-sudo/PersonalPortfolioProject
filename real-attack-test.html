@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- head:start -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/real-attack-test.html">
   <meta property="og:type" content="article">
@@ -157,8 +157,21 @@
         </div>
       </section>
 
+      <section class="case-section" id="short-list" aria-labelledby="short-list-title">
+        <div class="case-section-label"><span>4</span><p>Which rules</p></div>
+        <div class="case-section-content">
+          <h2 id="short-list-title">A short list of the best rules is a trap</h2>
+          <p class="case-lead">Fifty rules picked for past attacks caught 42 of 150 new ones. Keeping every rule and silencing 46 loud ones caught 122.</p>
+          <p>A small team can’t review thousands of alerts, so a common idea is a short list of the best rules. I chose lists using the first two collections and a limit of 25 alerts on seven normal computers, then scored them on the third collection.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Short lists against everything, scrollable table"><table class="data-table study-table"><thead><tr><th scope="col">What is switched on</th><th scope="col">Caught, first two collections</th><th scope="col">Caught, third collection</th><th scope="col"><span class="visually-hidden">Bar</span></th><th scope="col">Alerts on seven normal computers</th></tr></thead><tbody><tr><th scope="row">The best 10 rules on past attacks</th><td>108 of 392</td><td>17 of 150</td><td><svg class="cell-bar" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="10"/><rect class="fill" width="11.3" height="10"/></svg></td><td>0</td></tr><tr><th scope="row">The best 20 rules on past attacks</th><td>152 of 392</td><td>18 of 150</td><td><svg class="cell-bar" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="10"/><rect class="fill" width="12.0" height="10"/></svg></td><td>5</td></tr><tr><th scope="row">The best 50 rules on past attacks</th><td>216 of 392</td><td>42 of 150</td><td><svg class="cell-bar" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="10"/><rect class="fill" width="28.0" height="10"/></svg></td><td>5</td></tr><tr><th scope="row">The 20 rules that fired most</th><td>–</td><td>57 of 150</td><td><svg class="cell-bar" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="10"/><rect class="fill" width="38.0" height="10"/></svg></td><td>6,178</td></tr><tr><th scope="row">Every rule</th><td>284 of 392</td><td>124 of 150</td><td><svg class="cell-bar" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="10"/><rect class="fill" width="82.7" height="10"/></svg></td><td>9,780</td></tr><tr><th scope="row">Every rule except the 46 loud ones</th><td>276 of 392</td><td>122 of 150</td><td><svg class="cell-bar" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="10"/><rect class="fill top" width="81.3" height="10"/></svg></td><td>0</td></tr></tbody></table></div>
+          <p>The short lists looked excellent on past attacks and fell apart on new ones. Fifty well chosen rules caught 55% of the attacks they were picked on and 28% of the new ones. That isn’t because the picking was sloppy. An exact solver showed that no other list of 20, 30 or 50 rules would have done better on the first two collections. The list was fitted to the past.</p>
+          <p>The opposite plan worked. Leave everything on, watch what is loud on your own normal computers and switch off only that. Turning off 46 rules removed all 9,780 false alerts and gave up only two catches in the third collection.</p>
+          <p>Zero is a best case, because I found the loud rules on those same computers. On a computer the choice had never seen, what was left ran from 0 to 94 alerts on six of the seven, and 1,001 on a cloud server with its own habits. So the first week on any new kind of machine is for tuning.</p>
+        </div>
+      </section>
+
       <section class="case-section" id="method" aria-labelledby="method-title">
-        <div class="case-section-label"><span>4</span><p>Method</p></div>
+        <div class="case-section-label"><span>5</span><p>Method</p></div>
         <div class="case-section-content">
           <h2 id="method-title">How the test was kept fair</h2>
           <p><strong>Rules first, recordings second.</strong> The plan and the rules were saved to <a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/commits/main/analysis/real_attacks/README.md" target="_blank" rel="noopener">the public history</a> before each new collection was scored. The plan says what counts as caught, how ties are handled and what will be reported.</p>

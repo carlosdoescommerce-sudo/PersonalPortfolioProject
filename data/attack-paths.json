@@ -1,0 +1,45 @@
+{
+ "thisCase": [
+  [
+   "key"
+  ],
+  [
+   "mfa"
+  ],
+  [
+   "spray"
+  ],
+  [
+   "apps",
+   "device"
+  ],
+  [
+   "device",
+   "dns"
+  ],
+  [
+   "device",
+   "files"
+  ]
+ ],
+ "everyRoute": [
+  [
+   "apps",
+   "device"
+  ],
+  [
+   "apps",
+   "key"
+  ],
+  [
+   "device",
+   "dns",
+   "web"
+  ],
+  [
+   "dns",
+   "key",
+   "web"
+  ]
+ ]
+}

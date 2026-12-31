@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- head:start -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/notes/signin-triage.html">
   <meta property="og:type" content="article">
@@ -101,6 +101,12 @@
     if (!firstAlert[accounts.length]) firstAlert[accounts.length] = s.time;
   });</code></pre>
           <p class="code-from">From <a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/signin-triage.js" target="_blank" rel="noopener">js/signin-triage.js</a></p>
+          <h3 class="brief-heading">Six log formats, one shape</h3>
+          <p>Each service writes its sign-in log differently. A small reader for each one turns a line into the same five things: time, account, address, whether it worked and the program used. The rules never need to know which service it was.</p>
+          <pre class="code-block" tabindex="0"><code>def azure(d):
+    p = d["properties"]
+    return iso(p["createdDateTime"]), p["userPrincipalName"].lower(), p["ipAddress"], str(p["status"]["errorCode"]) == "0", p.get("userAgent", "")</code></pre>
+          <p class="code-from">From <a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/real_signins.py" target="_blank" rel="noopener">analysis/real_signins.py</a></p>
         </div>
       </section>
 
@@ -111,6 +117,7 @@
           <ul class="brief-list">
             <li>The Detection Lab runs the same rule as a KQL query on the same data and finds the same address.</li>
             <li>A Python script counts the alerts on its own: 12 failures for j.pike and 18 accounts for the attacker, the same as the page.</li>
+            <li>Twelve recorded sprays and one real server log are scored with the same limits as the page: 10 failures, or 5 accounts in an hour.</li>
           </ul>
         </div>
       </section>
@@ -123,6 +130,7 @@
             <li>A sliding window costs more work than fixed clock hours, but it cannot be dodged by an attack that crosses the top of the hour.</li>
             <li>Checking every pair of failures is slow on big data. A real system would sort once and move two pointers.</li>
             <li>Precision is measured on one attack. It shows how the rules compare, not how they would do elsewhere.</li>
+            <li>Addresses and account names from the recordings are counted and never published, even though the files are public.</li>
           </ul>
         </div>
       </section>
@@ -131,13 +139,14 @@
         <div class="case-section-label"><span>5</span><p>Files</p></div>
         <div class="case-section-content">
           <h2 id="files-title">Read it or run it</h2>
-<div class="table-scroll" tabindex="0" role="region" aria-label="Files, scrollable table"><table class="data-table text-table"><thead><tr><th scope="col">File</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/signin-triage.js" target="_blank" rel="noopener">js/signin-triage.js</a></th><td>Rules, sweep and charts</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/project-data.js" target="_blank" rel="noopener">js/project-data.js</a></th><td>The log, as the page loads it</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/verify_signins.py" target="_blank" rel="noopener">analysis/verify_signins.py</a></th><td>Independent check in Python</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/data/signin-log.csv" target="_blank" rel="noopener">data/signin-log.csv</a></th><td>The log</td></tr></tbody></table></div>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Files, scrollable table"><table class="data-table text-table"><thead><tr><th scope="col">File</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/signin-triage.js" target="_blank" rel="noopener">js/signin-triage.js</a></th><td>Rules, sweep and charts</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/project-data.js" target="_blank" rel="noopener">js/project-data.js</a></th><td>The log, as the page loads it</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/verify_signins.py" target="_blank" rel="noopener">analysis/verify_signins.py</a></th><td>Independent check in Python</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/data/signin-log.csv" target="_blank" rel="noopener">data/signin-log.csv</a></th><td>The log</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/real_signins.py" target="_blank" rel="noopener">analysis/real_signins.py</a></th><td>The rules on recorded sprays and a real server</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/data/real-signins.json" target="_blank" rel="noopener">data/real-signins.json</a></th><td>The results</td></tr></tbody></table></div>
           <h3 class="brief-heading">Run it</h3>
           <pre class="code-block" tabindex="0"><code>git clone https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject
 cd PersonalPortfolioProject
 python3 analysis/verify_signins.py
 python3 -m http.server 8000
-# then open http://localhost:8000/signin-triage.html</code></pre>
+# then open http://localhost:8000/signin-triage.html
+python analysis/real_signins.py &lt;spray folder&gt; &lt;OpenSSH_2k.log&gt;</code></pre>
         </div>
       </section>
 
@@ -149,6 +158,8 @@ python3 -m http.server 8000
             <li><a class="inline-link" href="https://attack.mitre.org/techniques/T1110/003/" target="_blank" rel="noopener">MITRE ATT&amp;CK, Password Spraying, T1110.003</a>. The technique in the log.</li>
             <li><a class="inline-link" href="https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/signinlogs" target="_blank" rel="noopener">Microsoft, SigninLogs table reference</a>. The column names.</li>
             <li><a class="inline-link" href="https://doi.org/10.6028/NIST.SP.800-92" target="_blank" rel="noopener">Kent and Souppaya, Guide to Computer Security Log Management, NIST SP 800-92, 2006</a>. What a log needs before anyone can use it.</li>
+            <li><a class="inline-link" href="https://github.com/splunk/attack_data" target="_blank" rel="noopener">Splunk Threat Research Team, attack_data</a>. The recorded password sprays.</li>
+            <li><a class="inline-link" href="https://github.com/logpai/loghub" target="_blank" rel="noopener">Zhu and others, Loghub: A Large Collection of System Log Datasets for AI-driven Log Analytics</a>. The real SSH server log.</li>
           </ul>
         </div>
       </section>

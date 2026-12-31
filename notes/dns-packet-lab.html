@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- head:start -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/notes/dns-packet-lab.html">
   <meta property="og:type" content="article">
@@ -131,6 +131,10 @@
   return out;
 }</code></pre>
           <p class="code-from">From <a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/pcap.js" target="_blank" rel="noopener">js/pcap.js</a></p>
+          <h3 class="brief-heading">Counting what a tunnel can’t hide</h3>
+          <p>A tunnel can change its record type and the length of its names. It can’t avoid putting its data in front of the domain. This adds up those characters, once for each different name.</p>
+          <pre class="code-block" tabindex="0"><code>carried: [...new Set(g.queries.map((q) =&gt; q.name))].reduce((s, n) =&gt; s + n.length - g.domain.length, 0),</code></pre>
+          <p class="code-from">From <a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/pcap.js" target="_blank" rel="noopener">js/pcap.js</a></p>
         </div>
       </section>
 
@@ -142,6 +146,8 @@
             <li>A separate Python script reads the same file with Scapy, a well known packet library. The packet count, name counts, label lengths, entropy, failure rate and timing all match.</li>
             <li>The rebuilt file has 130 pieces with none missing, 3,880 bytes and 111 lines, the same as the file that was hidden.</li>
             <li>Tests feed the parser a pointer loop, a cut-off file and a capture with bytes flipped throughout. It has to fail cleanly on all of them.</li>
+            <li>Four captures were made with iodine 0.7 inside two network namespaces that could reach only each other. The file that came out the other end matched the one that went in, all four times.</li>
+            <li>The Suricata rules are run with Suricata 7 on all five captures and on ordinary DNS from six public computer logs.</li>
           </ul>
         </div>
       </section>
@@ -155,6 +161,7 @@
             <li>Three plain tests in place of a trained model. An analyst can explain each one, and change it.</li>
             <li>The base domain is the last two labels. That is right for these names and wrong for ones like example.co.uk, which need the Public Suffix List.</li>
             <li>Only classic .pcap over Ethernet, with DNS on UDP port 53. For pcapng, Wireshark can save a copy as pcap.</li>
+            <li>The known antivirus domain is skipped by name. That is a real weakness, because an attacker could use the same service, but guessing would hide it.</li>
           </ul>
         </div>
       </section>
@@ -163,13 +170,14 @@
         <div class="case-section-label"><span>5</span><p>Files</p></div>
         <div class="case-section-content">
           <h2 id="files-title">Read it or run it</h2>
-<div class="table-scroll" tabindex="0" role="region" aria-label="Files, scrollable table"><table class="data-table text-table"><thead><tr><th scope="col">File</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/pcap.js" target="_blank" rel="noopener">js/pcap.js</a></th><td>The parser, the measurements and the decoder</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/dns-lab.js" target="_blank" rel="noopener">js/dns-lab.js</a></th><td>The page: table, chart, hex view</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/make_dns_capture.py" target="_blank" rel="noopener">analysis/make_dns_capture.py</a></th><td>Builds the capture</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/verify_dns.py" target="_blank" rel="noopener">analysis/verify_dns.py</a></th><td>Checks it with Scapy</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/tests/pcap.test.js" target="_blank" rel="noopener">tests/pcap.test.js</a></th><td>Automated tests</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/data/dns-lab.pcap" target="_blank" rel="noopener">data/dns-lab.pcap</a></th><td>The capture</td></tr></tbody></table></div>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Files, scrollable table"><table class="data-table text-table"><thead><tr><th scope="col">File</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/pcap.js" target="_blank" rel="noopener">js/pcap.js</a></th><td>The parser, the measurements and the decoder</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/dns-lab.js" target="_blank" rel="noopener">js/dns-lab.js</a></th><td>The page: table, chart, hex view</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/make_dns_capture.py" target="_blank" rel="noopener">analysis/make_dns_capture.py</a></th><td>Builds the capture</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/verify_dns.py" target="_blank" rel="noopener">analysis/verify_dns.py</a></th><td>Checks it with Scapy</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/tests/pcap.test.js" target="_blank" rel="noopener">tests/pcap.test.js</a></th><td>Automated tests</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/data/dns-lab.pcap" target="_blank" rel="noopener">data/dns-lab.pcap</a></th><td>The capture</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/detections/suricata/dns-tunnel.rules" target="_blank" rel="noopener">detections/suricata/dns-tunnel.rules</a></th><td>The two network rules</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/check_suricata.py" target="_blank" rel="noopener">analysis/check_suricata.py</a></th><td>Runs them on every capture</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/normal_dns.py" target="_blank" rel="noopener">analysis/normal_dns.py</a></th><td>Measures ordinary DNS from public computer logs</td></tr></tbody></table></div>
           <h3 class="brief-heading">Run it</h3>
           <pre class="code-block" tabindex="0"><code>git clone https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject
 cd PersonalPortfolioProject
 node --test tests/pcap.test.js
 pip install scapy
-python analysis/verify_dns.py</code></pre>
+python analysis/verify_dns.py
+python analysis/check_suricata.py      # needs Suricata 7</code></pre>
         </div>
       </section>
 
@@ -180,6 +188,8 @@ python analysis/verify_dns.py</code></pre>
           <ul class="brief-list">
             <li><a class="inline-link" href="https://doi.org/10.17487/RFC1035" target="_blank" rel="noopener">Mockapetris, Domain Names: Implementation and Specification, RFC 1035, 1987</a>. The packet format, including the compressed names the parser guards against.</li>
             <li><a class="inline-link" href="https://attack.mitre.org/techniques/T1071/004/" target="_blank" rel="noopener">MITRE ATT&amp;CK, Application Layer Protocol: DNS, T1071.004</a>. The technique in the capture.</li>
+            <li><a class="inline-link" href="https://code.kryo.se/iodine/" target="_blank" rel="noopener">Ekman and Andersson, iodine</a>. The tunneling tool that was tested.</li>
+            <li><a class="inline-link" href="https://docs.suricata.io/" target="_blank" rel="noopener">Suricata documentation</a>. The rule language.</li>
           </ul>
         </div>
       </section>

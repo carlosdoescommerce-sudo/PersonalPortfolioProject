@@ -1,0 +1,118 @@
+{
+ "facts": 472,
+ "checks": {
+  "Every page needs one title": {
+   "failed": []
+  },
+  "Every article belongs to one section": {
+   "failed": []
+  },
+  "Every article needs links from at least three pages": {
+   "failed": []
+  },
+  "Every article links to another article": {
+   "failed": []
+  },
+  "Health advice must name a source on the same page": {
+   "failed": [
+    "Core Training for Running",
+    "Mobility and Flexibility",
+    "Post-Run Recovery",
+    "Pre and Post-Run Nutrition",
+    "Rest and Recovery",
+    "Strength Training for Runners"
+   ]
+  },
+  "Every article needs at least 300 words": {
+   "failed": []
+  }
+ },
+ "healthPages": 11,
+ "articles": 23,
+ "answers": {
+  "Links that go one way only": [
+   [
+    57
+   ]
+  ],
+  "Health pages with no source, most linked to first": [
+   [
+    "Post-Run Recovery",
+    13
+   ],
+   [
+    "Rest and Recovery",
+    12
+   ],
+   [
+    "Mobility and Flexibility",
+    7
+   ],
+   [
+    "Pre and Post-Run Nutrition",
+    6
+   ],
+   [
+    "Strength Training for Runners",
+    6
+   ],
+   [
+    "Core Training for Running",
+    4
+   ]
+  ],
+  "Articles that link to a sourced health page": [
+   [
+    18
+   ]
+  ]
+ },
+ "best": "plain",
+ "search": {
+  "title": {
+   "ndcg": 0.367,
+   "range": [
+    0.235,
+    0.506
+   ],
+   "behind": 0.392,
+   "p": 0.0
+  },
+  "tfidf": {
+   "ndcg": 0.686,
+   "range": [
+    0.55,
+    0.814
+   ],
+   "behind": 0.073,
+   "p": 0.1826
+  },
+  "bm25": {
+   "ndcg": 0.645,
+   "range": [
+    0.51,
+    0.769
+   ],
+   "behind": 0.114,
+   "p": 0.052
+  },
+  "both": {
+   "ndcg": 0.703,
+   "range": [
+    0.576,
+    0.822
+   ],
+   "behind": 0.056,
+   "p": 0.2397
+  },
+  "plain": {
+   "ndcg": 0.759,
+   "range": [
+    0.641,
+    0.866
+   ],
+   "behind": 0.0,
+   "p": 1.0
+  }
+ }
+}

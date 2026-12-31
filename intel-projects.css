@@ -25,7 +25,7 @@ html[data-theme="dark"]{--unit-a:#5b9bee;--unit-b:#d97706;--unit-c:#38a169}
 .panel-wide{grid-column:1 / -1}
 .tool-panel h3{margin-bottom:0.5rem;font-size:1.25rem;letter-spacing:-0.03em}
 .panel-note{max-width:620px;margin-bottom:1rem;color:var(--muted);font-size:0.88rem;line-height:1.55}
-.table-scroll{overflow-x:auto}
+.table-scroll{position:relative;overflow-x:auto}
 .data-table{width:100%;border-collapse:collapse;font-size:0.86rem;font-variant-numeric:tabular-nums}
 .data-table th,.data-table td{padding:0.6rem 0.75rem 0.6rem 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 .data-table thead th{color:var(--muted);font-size:0.76rem;font-weight:700;white-space:nowrap}
@@ -126,12 +126,13 @@ body{font-size:10.5pt}
 .case-meta div{padding-block:0.5rem}
 .judgment,.conflict,.event-list li{padding:0.6rem 0;break-inside:avoid}
 .data-table tr{break-inside:avoid}
+.data-table td,.data-table th{padding-block:0.45rem}
 .table-scroll{overflow:visible}
 .case-section-content h2,.case-section-label,.workspace-heading,.judgment h3,.conflict h3{break-after:avoid}
 .kind-confirmed{background:transparent;color:#000000}
 .fact-row{grid-template-columns:repeat(4,1fr);margin-top:0.75rem}
 .case-section .judgment:first-of-type,.event-list li:first-child{border-top:0}
-.source-table td,.source-table th{padding-block:0.35rem}
+.source-table td,.source-table th{padding-block:0.22rem}
 .made-note{margin-top:0.75rem;padding-top:0.5rem}
 }
 /* Sign-in triage, incident rates and competing hypotheses */
@@ -410,3 +411,24 @@ th>.swatch{display:inline-block;width:0.85rem;height:0.85rem;margin-right:0.5rem
 .score-table{margin-top:0.75rem}
 .score-table summary{font-weight:700;cursor:pointer}
 @media (max-width:640px){.control-bar{flex-wrap:nowrap}}
+
+/* Small bars inside table cells, and charts drawn ahead of time */
+.cell-bar{display:block;width:clamp(5rem,16vw,11rem);height:0.75rem;margin-top:0.25rem}
+.cell-bar .track{fill:var(--surface-soft)}
+.cell-bar .fill{fill:var(--line-strong)}
+.cell-bar .fill.top{fill:var(--unit-b)}
+.static-chart{display:block;width:100%;min-width:560px;height:auto}
+.static-chart .plain-line{fill:none;stroke-width:2.75;stroke:var(--line-strong)}
+.static-chart .plain-line.one{stroke:var(--unit-b)}
+.static-chart .plain-line.two{stroke:var(--unit-a);stroke-dasharray:7 4}
+.static-chart .plain-dot.one{fill:var(--unit-b)}
+.static-chart .plain-dot.two{fill:var(--unit-a)}
+.fix-list{display:grid;gap:0.5rem;margin:1rem 0;padding:0;list-style:none}
+.fix-list label{display:flex;gap:0.6rem;align-items:flex-start;font-weight:700}
+.fix-list small{display:block;color:var(--muted);font-weight:500}
+.fix-list input{flex:none;margin-top:0.25rem;width:1.1rem;height:1.1rem;accent-color:var(--ink)}
+.rule-pair+p{margin-top:1.25rem}
+.tool-panel textarea.editor{padding:1rem;border-color:var(--line-strong);background:var(--page);font-family:"IBM Plex Mono",monospace;font-size:0.84rem;line-height:1.65}
+.fix-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:0.75rem 1.5rem}
+.study-table tbody th{min-width:9.5rem}
+@media print{.flag{border:1px solid #000000;background:none;color:#000000}.rule-pair>div,.fix-list li{break-inside:avoid}.section-kicker,.workspace-heading,.brief-heading{break-after:avoid}}

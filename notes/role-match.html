@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- head:start -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/notes/role-match.html">
   <meta property="og:type" content="article">
@@ -113,6 +113,11 @@
     return { first: first.map(x =&gt; x / rounds), top3: top3.map(x =&gt; x / rounds) };
   }</code></pre>
           <p class="code-from">From <a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/role-match.js" target="_blank" rel="noopener">js/role-match.js</a></p>
+          <h3 class="brief-heading">Mixing two rankings</h3>
+          <p>Scores from different methods can’t be added, because they use different scales. Reciprocal rank fusion adds up places instead. It helped a little on the first test and not at all on the second.</p>
+          <pre class="code-block" tabindex="0"><code>place = {m: np.argsort(np.argsort(-s, kind="stable")) for m, s in out.items()}
+fuse = lambda names: sum(1 / (10 + place[m]) for m in names)</code></pre>
+          <p class="code-from">From <a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/role_match_methods.py" target="_blank" rel="noopener">analysis/role_match_methods.py</a></p>
         </div>
       </section>
 
@@ -124,6 +129,7 @@
             <li>Python’s scikit-learn scores the same lists with its own TF-IDF code. All 42 scores match to nine decimal places.</li>
             <li>The test table on the page is saved by a script anyone can rerun, with a fixed seed.</li>
             <li>Automated tests check the framework file: 42 roles, no missing statements, and none of the removed roles.</li>
+            <li>The expected roles for the outside jobs were written from the job titles alone and saved before any task was read.</li>
           </ul>
         </div>
       </section>
@@ -137,6 +143,7 @@
             <li>BM25, the usual search engine formula, was tried too and did worse here.</li>
             <li>The top three are shown with equal weight because the first place is right less than half the time.</li>
             <li>The word trimming is simple. It misses some pairs, which is one reason the scores look low.</li>
+            <li>The browser version stays with TF-IDF. Word vectors would add a 30 MB download and gain nothing measurable.</li>
           </ul>
         </div>
       </section>
@@ -145,7 +152,7 @@
         <div class="case-section-label"><span>5</span><p>Files</p></div>
         <div class="case-section-content">
           <h2 id="files-title">Read it or run it</h2>
-<div class="table-scroll" tabindex="0" role="region" aria-label="Files, scrollable table"><table class="data-table text-table"><thead><tr><th scope="col">File</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/text-match.js" target="_blank" rel="noopener">js/text-match.js</a></th><td>Cleaning and three ways of scoring</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/role-match.js" target="_blank" rel="noopener">js/role-match.js</a></th><td>Roles, tests and stability</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/role-match-app.js" target="_blank" rel="noopener">js/role-match-app.js</a></th><td>The page</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/test_role_match.js" target="_blank" rel="noopener">analysis/test_role_match.js</a></th><td>Runs and saves the known-answer test</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/verify_role_match.py" target="_blank" rel="noopener">analysis/verify_role_match.py</a></th><td>The separate check in Python</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/data/nice-2.2.0.json" target="_blank" rel="noopener">data/nice-2.2.0.json</a></th><td>The framework</td></tr></tbody></table></div>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Files, scrollable table"><table class="data-table text-table"><thead><tr><th scope="col">File</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/text-match.js" target="_blank" rel="noopener">js/text-match.js</a></th><td>Cleaning and three ways of scoring</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/role-match.js" target="_blank" rel="noopener">js/role-match.js</a></th><td>Roles, tests and stability</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/role-match-app.js" target="_blank" rel="noopener">js/role-match-app.js</a></th><td>The page</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/test_role_match.js" target="_blank" rel="noopener">analysis/test_role_match.js</a></th><td>Runs and saves the known-answer test</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/verify_role_match.py" target="_blank" rel="noopener">analysis/verify_role_match.py</a></th><td>The separate check in Python</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/data/nice-2.2.0.json" target="_blank" rel="noopener">data/nice-2.2.0.json</a></th><td>The framework</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/role_match_methods.py" target="_blank" rel="noopener">analysis/role_match_methods.py</a></th><td>Seven methods on both tests</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/data/role-match-outside.json" target="_blank" rel="noopener">data/role-match-outside.json</a></th><td>The 22 outside jobs and the answers written in advance</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/data/role-match-methods.json" target="_blank" rel="noopener">data/role-match-methods.json</a></th><td>The results</td></tr></tbody></table></div>
           <h3 class="brief-heading">Run it</h3>
           <pre class="code-block" tabindex="0"><code>git clone https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject
 cd PersonalPortfolioProject
@@ -164,6 +171,8 @@ python analysis/verify_role_match.py</code></pre>
             <li><a class="inline-link" href="https://doi.org/10.1016/0306-4573(88)90021-0" target="_blank" rel="noopener">Salton and Buckley, Term-Weighting Approaches in Automatic Text Retrieval, Information Processing and Management 24(5), 1988</a>. The word weights that won the test.</li>
             <li><a class="inline-link" href="https://doi.org/10.1561/1500000019" target="_blank" rel="noopener">Robertson and Zaragoza, The Probabilistic Relevance Framework: BM25 and Beyond, Foundations and Trends in Information Retrieval, 2009</a>. The method it was compared with.</li>
             <li><a class="inline-link" href="https://doi.org/10.1214/aos/1176344552" target="_blank" rel="noopener">Efron, Bootstrap Methods: Another Look at the Jackknife, Annals of Statistics 7(1), 1979</a>. Drawing new lists from the same duties to see how steady the answer is.</li>
+            <li><a class="inline-link" href="https://doi.org/10.1145/1571941.1572114" target="_blank" rel="noopener">Cormack, Clarke and Buettcher, Reciprocal Rank Fusion Outperforms Condorcet and Individual Rank Learning Methods, SIGIR, 2009</a>. Mixing rankings.</li>
+            <li><a class="inline-link" href="https://www.onetcenter.org/database.html" target="_blank" rel="noopener">O*NET Database, U.S. Department of Labor</a>. The outside job descriptions, used under CC BY 4.0.</li>
           </ul>
         </div>
       </section>

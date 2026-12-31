@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- head:start -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/knowledge-base-case-study.html">
   <meta property="og:type" content="article">
@@ -132,12 +132,27 @@
         </div>
       </section>
 
+      <section class="case-section" id="rules" aria-labelledby="rules-title">
+        <div class="case-section-label"><span>5</span><p>Rules</p></div>
+        <div class="case-section-content">
+          <h2 id="rules-title">A checklist the computer can run</h2>
+          <p class="case-lead">6 of 11 health pages name no source. That is now a rule that fails, and not a note in a review.</p>
+          <p>A review like this one gets old the day a page changes. So I turned the site into a knowledge graph, 472 linked facts in RDF, and wrote the standards as rules a computer can check. SHACL is the format hospitals and libraries use for this.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Rules and results, scrollable table"><table class="data-table study-table"><thead><tr><th scope="col">Rule</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row">Every page needs one title</th><td>All pass</td></tr><tr><th scope="row">Every article belongs to one section</th><td>All pass</td></tr><tr><th scope="row">Every article needs links from at least three pages</th><td>All pass</td></tr><tr><th scope="row">Every article links to another article</th><td>All pass</td></tr><tr><th scope="row">Health advice must name a source on the same page</th><td><strong>6 of 11 fail</strong></td></tr><tr><th scope="row">Every article needs at least 300 words</th><td>All pass</td></tr></tbody></table></div>
+          <p>Six rules, one failure, and it is the one that matters. 6 of the 11 pages that tell a runner what to do with their body name no source. The graph also says where to start: Post-Run Recovery and Rest and Recovery have the most links pointing at them (13 and 12), so the most readers land there.</p>
+          <h3 class="brief-heading">Is the best search really the best?</h3>
+          <p>Search engines are graded with a score called nDCG, where 1 means the right pages fill the top of the list. I added ranges by redrawing the 30 questions.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Search scores, scrollable table"><table class="data-table study-table"><thead><tr><th scope="col">Way of ranking</th><th scope="col">nDCG, top five</th><th scope="col"><span class="visually-hidden">Bar</span></th><th scope="col">Likely range</th><th scope="col">Chance the gap to the best is luck</th></tr></thead><tbody><tr><th scope="row">The same, without question words</th><td>0.76</td><td><svg class="cell-bar" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="10"/><rect class="fill top" width="75.9" height="10"/></svg></td><td>0.64 to 0.87</td><td>–</td></tr><tr><th scope="row">BM25 plus a title bonus</th><td>0.70</td><td><svg class="cell-bar" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="10"/><rect class="fill" width="70.3" height="10"/></svg></td><td>0.58 to 0.82</td><td>24%</td></tr><tr><th scope="row">Full text, TF-IDF</th><td>0.69</td><td><svg class="cell-bar" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="10"/><rect class="fill" width="68.6" height="10"/></svg></td><td>0.55 to 0.81</td><td>18%</td></tr><tr><th scope="row">Full text, BM25</th><td>0.65</td><td><svg class="cell-bar" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="10"/><rect class="fill" width="64.5" height="10"/></svg></td><td>0.51 to 0.77</td><td>5%</td></tr><tr><th scope="row">Page titles only</th><td>0.37</td><td><svg class="cell-bar" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="10"/><rect class="fill" width="36.7" height="10"/></svg></td><td>0.23 to 0.51</td><td>under 0.1%</td></tr></tbody></table></div>
+          <p>Searching full pages clearly beats titles. Beyond that, 30 questions can’t tell the methods apart. I would keep the simplest full text search and spend the time on sources.</p>
+        </div>
+      </section>
+
       <section class="case-section" id="next" aria-labelledby="next-title">
-        <div class="case-section-label"><span>5</span><p>Next</p></div>
+        <div class="case-section-label"><span>6</span><p>Next</p></div>
         <div class="case-section-content">
           <h2 id="next-title">What I would change</h2>
           <ul class="brief-list">
-            <li>Put a source beside each health claim. Start with the pages on hydration, injuries and strength.</li>
+            <li>Put a source beside each health claim. Start with Post-Run Recovery and Rest and Recovery, the two unsourced pages with the most links.</li>
             <li>Replace seven sections with three: Train and race, Recover and fuel, Move well and stay healthy.</li>
             <li>Add descriptions to the images. 33 of 34 have none, so a screen reader skips them.</li>
             <li>Add the words people search for, such as “days off,” to the pages that answer them.</li>

@@ -1,0 +1,6 @@
+cyclonedx-python-lib[json-validation]==11.14.0
+duckdb==2.0.1
+numpy==2.5.3
+pyshacl==0.40.2
+rdflib==7.6.0
+z3-solver==5.5.0.0

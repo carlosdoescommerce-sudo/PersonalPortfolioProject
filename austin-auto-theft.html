@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- head:start -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://data.austintexas.gov; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://data.austintexas.gov; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/austin-auto-theft.html">
   <meta property="og:type" content="article">
@@ -137,7 +137,7 @@
         <div class="case-section-label"><span>3</span><p>Finding</p></div>
         <div class="case-section-content">
           <h2 id="finding-title">Memo to the theft team</h2>
-          <p class="case-lead">Pick areas by their own past counts, not by a hot spot map. The 33 areas with the highest three year average caught 17.6% of the next year’s auto thefts, more than three times what chance would.</p>
+          <p class="case-lead">Pick areas by their own past counts, not by a hot spot map. The 33 areas with the highest three year average caught 17.6% of the next year’s auto thefts, more than three times what chance would. For a plan that changes every four weeks, use a fading average.</p>
           <p><strong>Confidence: high</strong> that theft is concentrated and that the same places repeat. <strong>Moderate</strong> that this list will do as well again, because it was tested on two years.</p>
           <h3 class="brief-heading">What supports it</h3>
           <ul class="brief-list">
@@ -156,8 +156,21 @@
         </div>
       </section>
 
+      <section class="case-section" id="forecast" aria-labelledby="forecast-title">
+        <div class="case-section-label"><span>4</span><p>Forecast</p></div>
+        <div class="case-section-content">
+          <h2 id="forecast-title">A simple average ties machine learning</h2>
+          <p class="case-lead">Asked to pick 33 areas every four weeks, a fading average caught 18.3% of the thefts that followed. A model made of 150 decision trees caught the same.</p>
+          <p>The map above picks areas once a year. A theft team replans every few weeks, so I ran a harder test: 26 forecasts in a row, each for the next four weeks, each made only with reports from before that day. Together they cover 7,294 thefts.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Forecast methods, scrollable table"><table class="data-table study-table"><thead><tr><th scope="col">Method</th><th scope="col">Thefts caught</th><th scope="col"><span class="visually-hidden">Bar</span></th><th scope="col">Accuracy index, best is 1</th><th scope="col">Against last 12 months, points</th></tr></thead><tbody><tr><th scope="row">Poisson regression</th><td>18.4%</td><td><svg class="cell-bar" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="10"/><rect class="fill" width="53.3" height="10"/></svg></td><td>0.53</td><td>+1.1 (0.0 to 1.8)</td></tr><tr><th scope="row">Fading average</th><td>18.3%</td><td><svg class="cell-bar" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="10"/><rect class="fill top" width="53.0" height="10"/></svg></td><td>0.53</td><td>+0.9 (0.2 to 1.6)</td></tr><tr><th scope="row">Gradient boosted trees</th><td>18.3%</td><td><svg class="cell-bar" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="10"/><rect class="fill" width="53.0" height="10"/></svg></td><td>0.53</td><td>+0.9 (−0.2 to 1.8)</td></tr><tr><th scope="row">Last 2 years</th><td>17.9%</td><td><svg class="cell-bar" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="10"/><rect class="fill" width="51.9" height="10"/></svg></td><td>0.52</td><td>+0.5 (−0.2 to 1.2)</td></tr><tr><th scope="row">Last 12 months</th><td>17.4%</td><td><svg class="cell-bar" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="10"/><rect class="fill" width="50.3" height="10"/></svg></td><td>0.50</td><td>–</td></tr><tr><th scope="row">Last 6 months</th><td>16.8%</td><td><svg class="cell-bar" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="10"/><rect class="fill" width="48.6" height="10"/></svg></td><td>0.49</td><td>−0.6 (−1.4 to 0.1)</td></tr><tr><th scope="row">Hot spot score</th><td>13.8%</td><td><svg class="cell-bar" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="10"/><rect class="fill" width="40.0" height="10"/></svg></td><td>0.40</td><td>−3.5 (−4.7 to −2.6)</td></tr><tr><th scope="row">Last four weeks</th><td>13.3%</td><td><svg class="cell-bar" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="10"/><rect class="fill" width="38.4" height="10"/></svg></td><td>0.38</td><td>−4.1 (−5.2 to −3.1)</td></tr><tr><th scope="row">The best possible list</th><td>34.5%</td><td><svg class="cell-bar" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="10"/><rect class="fill" width="100.0" height="10"/></svg></td><td>1.00</td><td>–</td></tr></tbody></table></div>
+          <p>The fading average counts every past theft but lets old ones count less. It beats the last 12 months by 0.9 points, and that lead held up when the 26 periods were redrawn. A machine learning model, with the same history plus season and neighbors, gave the same answer. Its picks are hard to explain to a sergeant, so I would use the average.</p>
+          <h3 class="brief-heading">Is a car theft followed by another one nearby?</h3>
+          <p>Yes, for about two days. Pairs of thefts in the same area on back-to-back days happened 1,911 times, against 1,457 if the days within each month were random. That is 31% more. Two days apart it is 5% more, and by the third day it is gone. Part of this may be one night’s thefts written up on two dates, so I would use it as a reason to check nearby lots the next day and not to move a whole team.</p>
+        </div>
+      </section>
+
       <section class="case-section" id="method" aria-labelledby="method-title">
-        <div class="case-section-label"><span>4</span><p>Method</p></div>
+        <div class="case-section-label"><span>5</span><p>Method</p></div>
         <div class="case-section-content">
           <h2 id="method-title">How the numbers work</h2>
           <p><strong>Backtest.</strong> The method was chosen on the year to November 2025, where the three year average came first at 18.4%. It was then scored on the year to November 2026, which played no part in the choice.</p>
@@ -172,6 +185,7 @@
             <li>Police attention changes what gets reported. Theft of a car is reported more fully than most crimes because an insurance claim usually needs a report, which helps here.</li>
             <li>An area on this map is a place to look at parking, lighting and lots. It is not evidence about anyone who lives there.</li>
             <li>63 of 25,136 reports had no usable location. A few more fall outside the police sectors and are left off the map.</li>
+            <li>The four week test uses the day each theft was reported to have happened. Nobody knows the real hour for most of them.</li>
           </ul>
           <p>Source: <a class="inline-link" href="https://data.austintexas.gov/d/fdj4-gpfu" target="_blank" rel="noopener">Crime Reports, Austin Police Department</a>, City of Austin Open Data Portal, public domain, pulled December 29, 2026. The city updates it weekly and older counts can change. Boundaries: U.S. Census Bureau, 2020. This is an independent project, not a product of the City of Austin.</p>
           <div class="case-actions"><a class="button button-primary" href="data/austin-auto-theft.json" download>Download the counts <span aria-hidden="true">↓</span></a></div>

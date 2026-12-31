@@ -1,0 +1,22 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix schema: <https://schema.org/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix kb: <https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/knowledge-base#> .
+
+kb:NamedRule a sh:NodeShape ; sh:targetClass schema:Article, schema:CollectionPage ;
+  sh:property [ sh:path schema:name ; sh:minCount 1 ; sh:maxCount 1 ; sh:message "Every page needs one title" ] .
+
+kb:FiledRule a sh:NodeShape ; sh:targetClass schema:Article ;
+  sh:property [ sh:path schema:isPartOf ; sh:minCount 1 ; sh:maxCount 1 ; sh:class schema:CollectionPage ; sh:message "Every article belongs to one section" ] .
+
+kb:FoundRule a sh:NodeShape ; sh:targetClass schema:Article ;
+  sh:property [ sh:path [ sh:inversePath kb:linksTo ] ; sh:minCount 3 ; sh:message "Every article needs links from at least three pages" ] .
+
+kb:SectionLinkRule a sh:NodeShape ; sh:targetClass schema:Article ;
+  sh:property [ sh:path kb:linksTo ; sh:qualifiedMinCount 1 ; sh:qualifiedValueShape [ sh:class schema:Article ] ; sh:message "Every article links to another article" ] .
+
+kb:SourceRule a sh:NodeShape ; sh:targetClass kb:HealthAdvice ;
+  sh:property [ sh:path kb:sourceCount ; sh:minInclusive 1 ; sh:message "Health advice must name a source on the same page" ] .
+
+kb:LengthRule a sh:NodeShape ; sh:targetClass schema:Article ;
+  sh:property [ sh:path schema:wordCount ; sh:minInclusive 300 ; sh:message "Every article needs at least 300 words" ] .

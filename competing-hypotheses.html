@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- head:start -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/competing-hypotheses.html">
   <meta property="og:type" content="article">
@@ -28,6 +28,7 @@
   <script src="script.js" defer></script>
   <script src="js/tools.js" defer></script>
   <script src="js/stats.js" defer></script>
+  <script src="js/ach-math.js" defer></script>
   <script src="js/hypotheses.js" defer></script>
 </head>
 <body>
@@ -127,7 +128,13 @@
               <div><div class="table-scroll" tabindex="0" role="region" aria-label="Probabilities, scrollable table"><table class="data-table text-table"><thead><tr><th scope="col">Explanation</th><th scope="col">Chance</th><th scope="col">In words</th></tr></thead><tbody id="bayes-rows"></tbody></table></div></div>
               <div><div class="table-scroll" tabindex="0" role="region" aria-label="Weight of each item, scrollable table"><table class="data-table text-table"><thead><tr><th scope="col">Evidence, strongest first</th><th scope="col">Most it can move the odds</th></tr></thead><tbody id="weight-rows"></tbody></table></div></div>
             </div>
-            <p class="panel-note">Read these as a rough check, not a measurement. The method treats every item as independent, and it can only choose among the explanations on the board.</p>
+            <p class="panel-note">Read these as a rough check, not a measurement. Items that share a source count as good or bad together, and the method can only choose among the explanations on the board.</p>
+          </section>
+          <section class="tool-panel" aria-labelledby="check-title">
+            <h3 id="check-title">What should somebody check next?</h3>
+            <p class="panel-note">Each item is either good or worthless, and nobody knows which yet. This works out how much of the doubt would go away if you found out, and what the answer becomes if the item turns out to be worthless. That is your collection plan.</p>
+            <p class="answer-line" id="check-lead" aria-live="polite"></p>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="What to check next, scrollable table"><table class="data-table text-table"><thead><tr><th scope="col">Item to check</th><th scope="col">Doubt it removes</th><th scope="col">Chance the answer changes</th><th scope="col">Best explanation if it is worthless</th></tr></thead><tbody id="check-rows"></tbody></table></div>
           </section>
         </div>
         <noscript><p class="noscript-note">The workspace needs JavaScript.</p></noscript>
@@ -143,7 +150,7 @@
             <li>The unsigned note blaming an officer is the most dramatic item. It is also the least reliable, so it counts for 1 point.</li>
             <li>The phone log conflicts with a tip from outside: no calls left the unit in the two hours before.</li>
             <li>Officers were told only 15 minutes before the search, but the flushing started 20 minutes before. That conflicts with the idea that staff were overheard.</li>
-            <li>Take that timing away and the answer flips to “staff were overheard.” So the first job is to confirm when the message went out and who saw it.</li>
+            <li>Take that timing away and the answer flips to “staff were overheard.” So the first job is to confirm when the message went out and who saw it. The board now works that out by itself: of everything on the list, that check would remove the most doubt.</li>
           </ul>
           <p>The answer is steadier than it sounds. If one mark in ten is wrong, this explanation still wins about 90% of 4,000 trials. If three in ten are wrong, it wins about 75%.</p><p>Bayes’ rule, a separate method, agrees. It gives this explanation about 93%, or “very likely.” Its closest rival gets 6%. That number leans on the trust levels, which are a judgment, so the confidence stays where it is.</p>
           <p>The useful result here is the next step. It also points to a fix that costs nothing: stop parking the carts in view, and stop searching on the same weekday.</p>
@@ -159,6 +166,8 @@
             <li>The score is a guide for discussion, not a probability.</li>
             <li>If the true explanation is not on the board, the tool will still pick a winner.</li>
             <li>Do not type real case details into a public web page. Use it for practice, or on approved systems.</li>
+            <li>Trust levels are usually judged one item at a time. If two items come from the same source, give them the same source letter. The page then lets them be right or wrong together, so one bad source can’t be counted twice.</li>
+            <li>“What should somebody check next” measures how much an answer would settle, not how hard it is to get. The cheapest useful check may be second on the list.</li>
           </ul>
         </div>
       </section>

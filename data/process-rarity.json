@@ -1,0 +1,406 @@
+{
+ "normalStarts": 15093,
+ "computers": {
+  "win7-x86": 659,
+  "win10-client": 2215,
+  "win2022-evtx": 1274,
+  "win11-client": 2246,
+  "win11-client-2023": 2323,
+  "win2022-ad": 3759,
+  "win2022-0-20348-azure": 2617
+ },
+ "pairs": 1051,
+ "sets": {
+  "practice": {
+   "recordings": 106,
+   "ofAll": 114,
+   "publicProcessRules": 65,
+   "general": {
+    "1": {
+     "per1000": 0.7,
+     "caught": 39,
+     "byLuck": 1.1,
+     "newToRules": 22,
+     "together": 87
+    },
+    "5": {
+     "per1000": 1.5,
+     "caught": 40,
+     "byLuck": 2.1,
+     "newToRules": 22,
+     "together": 87
+    },
+    "10": {
+     "per1000": 8.1,
+     "caught": 40,
+     "byLuck": 9.1,
+     "newToRules": 22,
+     "together": 87
+    },
+    "20": {
+     "per1000": 19.7,
+     "caught": 62,
+     "byLuck": 17.8,
+     "newToRules": 25,
+     "together": 90
+    },
+    "50": {
+     "per1000": 48.8,
+     "caught": 77,
+     "byLuck": 33.3,
+     "newToRules": 26,
+     "together": 91
+    }
+   },
+   "local": {
+    "1": {
+     "per1000": 0.7,
+     "caught": 5,
+     "byLuck": 1.0,
+     "newToRules": 3,
+     "together": 68
+    },
+    "5": {
+     "per1000": 1.1,
+     "caught": 5,
+     "byLuck": 1.6,
+     "newToRules": 3,
+     "together": 68
+    },
+    "10": {
+     "per1000": 8.5,
+     "caught": 7,
+     "byLuck": 9.4,
+     "newToRules": 3,
+     "together": 68
+    },
+    "20": {
+     "per1000": 19.7,
+     "caught": 21,
+     "byLuck": 17.8,
+     "newToRules": 4,
+     "together": 69
+    },
+    "50": {
+     "per1000": 46.8,
+     "caught": 39,
+     "byLuck": 32.4,
+     "newToRules": 5,
+     "together": 70
+    }
+   }
+  },
+  "final": {
+   "recordings": 146,
+   "ofAll": 278,
+   "publicProcessRules": 117,
+   "general": {
+    "1": {
+     "per1000": 0.7,
+     "caught": 5,
+     "byLuck": 1.0,
+     "newToRules": 2,
+     "together": 119
+    },
+    "5": {
+     "per1000": 1.5,
+     "caught": 12,
+     "byLuck": 2.0,
+     "newToRules": 3,
+     "together": 120
+    },
+    "10": {
+     "per1000": 8.1,
+     "caught": 12,
+     "byLuck": 7.7,
+     "newToRules": 3,
+     "together": 120
+    },
+    "20": {
+     "per1000": 19.7,
+     "caught": 77,
+     "byLuck": 15.1,
+     "newToRules": 10,
+     "together": 127
+    },
+    "50": {
+     "per1000": 48.8,
+     "caught": 119,
+     "byLuck": 29.8,
+     "newToRules": 18,
+     "together": 135
+    }
+   },
+   "local": {
+    "1": {
+     "per1000": 0.7,
+     "caught": 2,
+     "byLuck": 1.0,
+     "newToRules": 0,
+     "together": 117
+    },
+    "5": {
+     "per1000": 1.2,
+     "caught": 4,
+     "byLuck": 1.6,
+     "newToRules": 1,
+     "together": 118
+    },
+    "10": {
+     "per1000": 9.2,
+     "caught": 7,
+     "byLuck": 8.5,
+     "newToRules": 1,
+     "together": 118
+    },
+    "20": {
+     "per1000": 19.8,
+     "caught": 48,
+     "byLuck": 15.2,
+     "newToRules": 9,
+     "together": 126
+    },
+    "50": {
+     "per1000": 42.3,
+     "caught": 78,
+     "byLuck": 26.8,
+     "newToRules": 12,
+     "together": 129
+    }
+   }
+  },
+  "third": {
+   "recordings": 133,
+   "ofAll": 150,
+   "publicProcessRules": 107,
+   "general": {
+    "1": {
+     "per1000": 0.7,
+     "caught": 48,
+     "byLuck": 16.1,
+     "newToRules": 1,
+     "together": 108
+    },
+    "5": {
+     "per1000": 1.5,
+     "caught": 54,
+     "byLuck": 28.1,
+     "newToRules": 2,
+     "together": 109
+    },
+    "10": {
+     "per1000": 8.1,
+     "caught": 54,
+     "byLuck": 71.7,
+     "newToRules": 2,
+     "together": 109
+    },
+    "20": {
+     "per1000": 19.7,
+     "caught": 86,
+     "byLuck": 91.1,
+     "newToRules": 7,
+     "together": 114
+    },
+    "50": {
+     "per1000": 48.8,
+     "caught": 124,
+     "byLuck": 105.3,
+     "newToRules": 21,
+     "together": 128
+    }
+   },
+   "local": {
+    "1": {
+     "per1000": 0.9,
+     "caught": 44,
+     "byLuck": 19.4,
+     "newToRules": 3,
+     "together": 110
+    },
+    "5": {
+     "per1000": 2.8,
+     "caught": 45,
+     "byLuck": 42.3,
+     "newToRules": 3,
+     "together": 110
+    },
+    "10": {
+     "per1000": 9.7,
+     "caught": 49,
+     "byLuck": 76.3,
+     "newToRules": 4,
+     "together": 111
+    },
+    "20": {
+     "per1000": 19.7,
+     "caught": 62,
+     "byLuck": 91.1,
+     "newToRules": 10,
+     "together": 117
+    },
+    "50": {
+     "per1000": 45.3,
+     "caught": 70,
+     "byLuck": 104.4,
+     "newToRules": 11,
+     "together": 118
+    }
+   }
+  }
+ },
+ "examples": [
+  [
+   "final",
+   "Persistence/persistence_SilentProcessExit_ImageHijack_sysmon_13_1",
+   "services.exe",
+   "flashplayerupdateservice.exe",
+   "windows",
+   10
+  ],
+  [
+   "final",
+   "Lateral Movement/sharprdp_sysmon_7_mstscax.dll",
+   "cmd.exe",
+   "sharprdp.exe",
+   "programs",
+   1
+  ],
+  [
+   "final",
+   "Credential Access/CA_keefarce_keepass_credump",
+   "cmd.exe",
+   "keefarce.exe",
+   "user",
+   1
+  ],
+  [
+   "final",
+   "Execution/exec_sysmon_1_lolbin_renamed_regsvr32_scrobj",
+   "cmd.exe",
+   "jabber.exe",
+   "programs",
+   2
+  ],
+  [
+   "final",
+   "Defense Evasion/evasion_codeinj_odzhan_spoolsv_sysmon_10_1",
+   "cmd.exe",
+   "spooler.exe",
+   "user",
+   2
+  ],
+  [
+   "final",
+   "Lateral Movement/powercat_revShell_sysmon_1_3",
+   "cmd.exe",
+   "systeminfo.exe",
+   "windows",
+   5
+  ],
+  [
+   "final",
+   "Lateral Movement/LM_sysmon_1_12_13_3_tsclient_SharpRdp",
+   "explorer.exe",
+   "a.exe",
+   "temp",
+   2
+  ],
+  [
+   "final",
+   "Other/emotet/exec_emotet_sysmon_1",
+   "powershell.exe",
+   "dyxxur#gx.exe",
+   "temp",
+   1
+  ],
+  [
+   "final",
+   "Privilege Escalation/privesc_spoolfool_mahdihtm_sysmon_1_11_7_13",
+   "powershell.exe",
+   "spoolfool.exe",
+   "user",
+   1
+  ],
+  [
+   "third",
+   "T1218/diskshadow",
+   "powershell.exe",
+   "diskshadow.exe",
+   "windows",
+   2
+  ],
+  [
+   "third",
+   "T1574.002/msi_module_load",
+   "powershell.exe",
+   "shakeitoff.exe",
+   "user",
+   3
+  ],
+  [
+   "third",
+   "T1033/AD_discovery",
+   "powershell.exe",
+   "query.exe",
+   "windows",
+   117
+  ],
+  [
+   "third",
+   "T1059/suspiciously_named_executables",
+   "services.exe",
+   "xsljvqla.exe",
+   "windows",
+   1
+  ],
+  [
+   "third",
+   "T1053.002/lateral_movement",
+   "cmd.exe",
+   "at.exe",
+   "windows",
+   72
+  ],
+  [
+   "third",
+   "T1049/AD_discovery",
+   "powershell.exe",
+   "netstat.exe",
+   "windows",
+   110
+  ],
+  [
+   "third",
+   "T1021.006/lateral_movement",
+   "cmd.exe",
+   "netstat.exe",
+   "windows",
+   79
+  ],
+  [
+   "third",
+   "T1486/dcrypt",
+   "explorer.exe",
+   "dcrypt.exe",
+   "user",
+   4
+  ],
+  [
+   "third",
+   "T1068/zoom_child_process",
+   "explorer.exe",
+   "zoominstaller.exe",
+   "user",
+   88
+  ],
+  [
+   "third",
+   "T1204.002/single_letter_exe",
+   "explorer.exe",
+   "n.exe",
+   "user",
+   18
+  ]
+ ]
+}

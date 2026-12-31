@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- head:start -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/signin-triage.html">
   <meta property="og:type" content="article">
@@ -176,8 +176,21 @@
         </div>
       </section>
 
+      <section class="case-section" id="real" aria-labelledby="real-title">
+        <div class="case-section-label"><span>5</span><p>Real logs</p></div>
+        <div class="case-section-content">
+          <h2 id="real-title">Do the rules work on attacks I didn’t write?</h2>
+          <p class="case-lead">Yes for 10 of 12 recorded sprays. The rule most places start with caught none of them.</p>
+          <p>I ran the rules on 12 recordings of real password sprays against Microsoft, Okta, Google, Amazon and a Windows domain controller. They come from the Splunk Threat Research Team, and I had not seen them when I wrote the rules.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Rules on recorded sprays, scrollable table"><table class="data-table study-table"><thead><tr><th scope="col">Recorded attack</th><th scope="col">Accounts tried</th><th scope="col">Addresses used</th><th scope="col">10 failures on one account</th><th scope="col">5 accounts from one address</th><th scope="col">5 accounts from any new address</th></tr></thead><tbody><tr><th scope="row">Azure AD, one address</th><td>31</td><td>1</td><td><span class="quiet">Missed</span></td><td><span class="flag">Caught</span></td><td><span class="flag">Caught</span></td></tr><tr><th scope="row">Azure AD, many addresses</th><td>31</td><td>30</td><td><span class="quiet">Missed</span></td><td><span class="quiet">Missed</span></td><td><span class="flag">Caught</span></td></tr><tr><th scope="row">Office 365, one address</th><td>31</td><td>1</td><td><span class="quiet">Missed</span></td><td><span class="flag">Caught</span></td><td><span class="flag">Caught</span></td></tr><tr><th scope="row">Office 365, many addresses</th><td>31</td><td>30</td><td><span class="quiet">Missed</span></td><td><span class="quiet">Missed</span></td><td><span class="flag">Caught</span></td></tr><tr><th scope="row">Okta</th><td>10</td><td>1</td><td><span class="quiet">Missed</span></td><td><span class="flag">Caught</span></td><td><span class="flag">Caught</span></td></tr><tr><th scope="row">Google Workspace</th><td>29</td><td>1</td><td><span class="quiet">Missed</span></td><td><span class="flag">Caught</span></td><td><span class="flag">Caught</span></td></tr><tr><th scope="row">AWS console</th><td>31</td><td>1</td><td><span class="quiet">Missed</span></td><td><span class="flag">Caught</span></td><td><span class="flag">Caught</span></td></tr><tr><th scope="row">Domain controller, Kerberos, unknown names</th><td>20</td><td>2</td><td><span class="quiet">Missed</span></td><td><span class="flag">Caught</span></td><td><span class="flag">Caught</span></td></tr><tr><th scope="row">Domain controller, Kerberos, real names</th><td>20</td><td>2</td><td><span class="quiet">Missed</span></td><td><span class="flag">Caught</span></td><td><span class="flag">Caught</span></td></tr><tr><th scope="row">Domain controller, disabled accounts</th><td>20</td><td>2</td><td><span class="quiet">Missed</span></td><td><span class="flag">Caught</span></td><td><span class="flag">Caught</span></td></tr><tr><th scope="row">Domain controller, NTLM, unknown names</th><td>20</td><td>2</td><td><span class="quiet">Missed</span></td><td><span class="flag">Caught</span></td><td><span class="flag">Caught</span></td></tr><tr><th scope="row">Domain controller, NTLM, real names</th><td>20</td><td>2</td><td><span class="quiet">Missed</span></td><td><span class="flag">Caught</span></td><td><span class="flag">Caught</span></td></tr></tbody></table></div>
+          <p>The usual rule, ten failures on one account, caught 0 of 12. Counting accounts per address caught 10. The two it missed were spread over 30 addresses. Counting accounts across all unfamiliar addresses caught all 12, but it also needs a good list of familiar ones.</p>
+          <h3 class="brief-heading">A server that was really on the internet</h3>
+          <p>I also used a public log from a real SSH server. In 4.1 hours, 23 addresses made 528 failed or guessed sign-ins against 63 account names, and 72% of them went for “root.” Here my address rule was not enough. It flagged 4 addresses and missed 2 that hammered a single account. The plain old account rule catches those. <strong>Each rule covers the other’s blind spot, so run both.</strong></p>
+        </div>
+      </section>
+
       <section class="case-section" id="limits" aria-labelledby="limits-title">
-        <div class="case-section-label"><span>5</span><p>Limits</p></div>
+        <div class="case-section-label"><span>6</span><p>Limits</p></div>
         <div class="case-section-content">
           <h2 id="limits-title">What this cannot tell you</h2>
           <ul class="brief-list">
@@ -185,6 +198,7 @@
             <li>The address rule misses an attack spread over many addresses. The rule for unfamiliar addresses catches that, and misses one that takes weeks.</li>
             <li>An office with one shared address can trip the address rule on a bad Monday morning, so the threshold needs tuning for each place.</li>
             <li>The attack was built into this practice data. It shows how to work an alert, not how the rules do on a real network.</li>
+            <li>The recorded sprays hold only the attack. They show what the rules catch and say nothing about false alarms on a normal day.</li>
           </ul>
           <div class="case-actions"><a class="button button-primary" href="data/signin-log.csv" download>Download the sign-in log <span aria-hidden="true">↓</span></a></div>
         </div>

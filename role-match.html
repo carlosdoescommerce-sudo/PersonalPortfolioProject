@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- head:start -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/role-match.html">
   <meta property="og:type" content="article">
@@ -134,13 +134,26 @@
         </div>
       </section>
 
+      <section class="case-section" id="outside" aria-labelledby="outside-title">
+        <div class="case-section-label"><span>4</span><p>Outside test</p></div>
+        <div class="case-section-content">
+          <h2 id="outside-title">The fancy method won at home and not on the road</h2>
+          <p class="case-lead">On 22 job descriptions from the Labor Department, the simple method put a right role in the top three 17 times.</p>
+          <p>The test above has a weakness. The questions and the answers are written in the framework’s own words. A real duty list isn’t. So I took 22 occupations from O*NET, the Labor Department’s database, with 454 tasks written by other people. For each one I wrote down which roles would be right before reading a single task.</p>
+          <p>I also tried four more ways of reading text, including word vectors, which know that “network” and “router” are related even when no word matches.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Seven methods, two tests, scrollable table"><table class="data-table study-table"><thead><tr><th scope="col">Method</th><th scope="col">Right role in the top three, own words</th><th scope="col"><span class="visually-hidden">Bar</span></th><th scope="col">Outside jobs</th><th scope="col"><span class="visually-hidden">Bar</span></th></tr></thead><tbody><tr><th scope="row">TF-IDF</th><td>302 of 420</td><td><svg class="cell-bar" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="10"/><rect class="fill" width="71.9" height="10"/></svg></td><td>18 of 22</td><td><svg class="cell-bar" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="10"/><rect class="fill top" width="81.8" height="10"/></svg></td></tr><tr><th scope="row">Word vectors</th><td>267 of 420</td><td><svg class="cell-bar" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="10"/><rect class="fill" width="63.6" height="10"/></svg></td><td>17 of 22</td><td><svg class="cell-bar" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="10"/><rect class="fill" width="77.3" height="10"/></svg></td></tr><tr><th scope="row">TF-IDF + word vectors</th><td>305 of 420</td><td><svg class="cell-bar" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="10"/><rect class="fill" width="72.6" height="10"/></svg></td><td>17 of 22</td><td><svg class="cell-bar" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="10"/><rect class="fill" width="77.3" height="10"/></svg></td></tr><tr><th scope="row">TF-IDF + BM25 + LSA + vectors</th><td>301 of 420</td><td><svg class="cell-bar" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="10"/><rect class="fill" width="71.7" height="10"/></svg></td><td>17 of 22</td><td><svg class="cell-bar" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="10"/><rect class="fill" width="77.3" height="10"/></svg></td></tr><tr><th scope="row">LSA</th><td>336 of 420</td><td><svg class="cell-bar" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="10"/><rect class="fill top" width="80.0" height="10"/></svg></td><td>16 of 22</td><td><svg class="cell-bar" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="10"/><rect class="fill" width="72.7" height="10"/></svg></td></tr><tr><th scope="row">BM25</th><td>246 of 420</td><td><svg class="cell-bar" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="10"/><rect class="fill" width="58.6" height="10"/></svg></td><td>12 of 22</td><td><svg class="cell-bar" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="10"/><rect class="fill" width="54.5" height="10"/></svg></td></tr><tr><th scope="row">Shared words</th><td>180 of 420</td><td><svg class="cell-bar" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="10"/><rect class="fill" width="42.9" height="10"/></svg></td><td>10 of 22</td><td><svg class="cell-bar" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="10"/><rect class="fill" width="45.5" height="10"/></svg></td></tr></tbody></table></div>
+          <p>On the framework’s own words, a method called LSA won clearly. On outside jobs it didn’t, and the simple one this page uses was level with the best. If I had only run the first test, I would have switched to a method that is no better where it counts.</p>
+          <p>The version on this page got 17 of the 22 outside jobs in its top three and 12 in first place. It missed Business Intelligence Analysts badly, because the framework has no role for business data. With 22 jobs, a difference of one or two between methods is luck.</p>
+        </div>
+      </section>
+
       <section class="case-section" id="limits" aria-labelledby="limits-title">
-        <div class="case-section-label"><span>4</span><p>Limits</p></div>
+        <div class="case-section-label"><span>5</span><p>Limits</p></div>
         <div class="case-section-content">
           <h2 id="limits-title">What it can’t tell you</h2>
           <ul class="brief-list">
             <li>Similar words are not proof of skill. A match is a role to read about, not a job someone qualifies for.</li>
-            <li>The test uses the framework’s own wording. Real duty lists are written differently, so expect it to do a little worse on them.</li>
+            <li>The test uses the framework’s own wording. The outside test uses 22 government job descriptions. A resume is looser than either, so expect it to do worse on one.</li>
             <li>The duty lists are short summaries of public descriptions. Different wording moves the lower places on the list.</li>
             <li>NIST says a work role isn’t a job title. One job often covers several.</li>
           </ul>
@@ -148,7 +161,7 @@
       </section>
 
       <section class="case-section" id="sources" aria-labelledby="sources-title">
-        <div class="case-section-label"><span>5</span><p>Sources</p></div>
+        <div class="case-section-label"><span>6</span><p>Sources</p></div>
         <div class="case-section-content">
           <h2 id="sources-title">Sources and the guide</h2>
           <p>This tool grew out of my <a class="inline-link" href="career-guide/index.html">Army Tech Career Guide</a>, a class project with 17 checked sources and a <a class="inline-link" href="career-guide/career-roadmap.html">six step plan</a>. I reviewed all 17 again on December 29, 2026 and updated what had changed.</p>

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- head:start -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/notes/contact-analysis.html">
   <meta property="og:type" content="article">
@@ -133,6 +133,14 @@
     if (w !== source) score.set(w, score.get(w) + share.get(w));
   }</code></pre>
           <p class="code-from">From <a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/stats.js" target="_blank" rel="noopener">js/stats.js</a></p>
+          <h3 class="brief-heading">Asking a graph database</h3>
+          <p>The real network is also loaded into Kùzu, a graph database, and queried in Cypher. This one asks who connects the most pairs that never spoke directly. The answers were compared with NetworkX and match.</p>
+          <pre class="code-block" tabindex="0"><code>MATCH (a:Person)-[x:Talked]-(m:Person)-[y:Talked]-(b:Person)
+WHERE x.phase = 11 AND y.phase = 11 AND a.id &lt; b.id
+  AND NOT EXISTS { MATCH (a)-[z:Talked]-(b) WHERE z.phase = 11 }
+RETURN m.id AS middle, count(*) AS pairs
+ORDER BY pairs DESC, middle LIMIT 5</code></pre>
+          <p class="code-from">From <a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/caviar_network.py" target="_blank" rel="noopener">analysis/caviar_network.py</a></p>
         </div>
       </section>
 
@@ -145,6 +153,8 @@
             <li>NetworkX, a standard graph library, gives the same betweenness scores.</li>
             <li>The whole test was run on 7,000 made-up logs with a known answer, to measure false alarms and how small a pattern it can see.</li>
             <li>The random generator has a fixed seed, so every visitor sees the same numbers.</li>
+            <li>Phases 7 and 9 of the published wiretap data have the same calls with the people renumbered. A test for matching networks proved it, and both were dropped.</li>
+            <li>With 30% of the links hidden at random, the top five by number of contacts still matched the true list 83% of the time. By betweenness it was 75%.</li>
           </ul>
         </div>
       </section>
@@ -157,6 +167,7 @@
             <li>The smallest p-value 2,000 shuffles can give is 0.0005. More shuffles would allow a smaller one, but would not change the decision.</li>
             <li>The window is a choice. The slider is there so a reader can see that the finding holds from 5 to 60 minutes.</li>
             <li>Shuffling keeps the set of dates, so busy weekdays stay busy. Run on 1,000 made-up logs where people keep to favorite weekdays, the test raised a false alarm in fewer than 1 in 100.</li>
+            <li>The real case uses only the published numbers for people. Nothing here tries to work out who they were.</li>
           </ul>
         </div>
       </section>
@@ -165,13 +176,14 @@
         <div class="case-section-label"><span>5</span><p>Files</p></div>
         <div class="case-section-content">
           <h2 id="files-title">Read it or run it</h2>
-<div class="table-scroll" tabindex="0" role="region" aria-label="Files, scrollable table"><table class="data-table text-table"><thead><tr><th scope="col">File</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/contact-analysis.js" target="_blank" rel="noopener">js/contact-analysis.js</a></th><td>Cleaning, pairs, test and charts</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/stats.js" target="_blank" rel="noopener">js/stats.js</a></th><td>Statistics shared by several projects</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/verify_contacts.py" target="_blank" rel="noopener">analysis/verify_contacts.py</a></th><td>Independent check in Python</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/calibrate_contacts.py" target="_blank" rel="noopener">analysis/calibrate_contacts.py</a></th><td>Measures false alarms and sensitivity</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/data/contact-records.csv" target="_blank" rel="noopener">data/contact-records.csv</a></th><td>The call log</td></tr></tbody></table></div>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Files, scrollable table"><table class="data-table text-table"><thead><tr><th scope="col">File</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/contact-analysis.js" target="_blank" rel="noopener">js/contact-analysis.js</a></th><td>Cleaning, pairs, test and charts</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/stats.js" target="_blank" rel="noopener">js/stats.js</a></th><td>Statistics shared by several projects</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/verify_contacts.py" target="_blank" rel="noopener">analysis/verify_contacts.py</a></th><td>Independent check in Python</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/calibrate_contacts.py" target="_blank" rel="noopener">analysis/calibrate_contacts.py</a></th><td>Measures false alarms and sensitivity</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/data/contact-records.csv" target="_blank" rel="noopener">data/contact-records.csv</a></th><td>The call log</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/caviar_network.py" target="_blank" rel="noopener">analysis/caviar_network.py</a></th><td>The real wiretap case, the watch list test and the Cypher queries</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/data/caviar-links.csv" target="_blank" rel="noopener">data/caviar-links.csv</a></th><td>Who called whom, by phase</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/data/caviar.json" target="_blank" rel="noopener">data/caviar.json</a></th><td>The results</td></tr></tbody></table></div>
           <h3 class="brief-heading">Run it</h3>
           <pre class="code-block" tabindex="0"><code>git clone https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject
 cd PersonalPortfolioProject
 node --test tests/stats.test.js
 pip install networkx
-python analysis/verify_contacts.py</code></pre>
+python analysis/verify_contacts.py
+python analysis/caviar_network.py</code></pre>
         </div>
       </section>
 
@@ -183,6 +195,7 @@ python analysis/verify_contacts.py</code></pre>
             <li><a class="inline-link" href="https://doi.org/10.2202/1544-6115.1585" target="_blank" rel="noopener">Phipson and Smyth, Permutation P-values Should Never Be Zero, Statistical Applications in Genetics and Molecular Biology 9(1), 2010</a>. Why one is added to both counts.</li>
             <li><a class="inline-link" href="https://www.jstor.org/stable/4615733" target="_blank" rel="noopener">Holm, A Simple Sequentially Rejective Multiple Test Procedure, Scandinavian Journal of Statistics 6(2), 1979</a>. The correction for testing three numbers.</li>
             <li><a class="inline-link" href="https://doi.org/10.1080/0022250X.2001.9990249" target="_blank" rel="noopener">Brandes, A Faster Algorithm for Betweenness Centrality, Journal of Mathematical Sociology 25(2), 2001</a>. The algorithm that finds the go-between.</li>
+            <li><a class="inline-link" href="https://doi.org/10.1007/978-0-387-09526-4" target="_blank" rel="noopener">Morselli, Inside Criminal Networks, Springer, 2009</a>. The Caviar case and its published network.</li>
           </ul>
         </div>
       </section>

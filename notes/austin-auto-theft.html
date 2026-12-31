@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- head:start -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/notes/austin-auto-theft.html">
   <meta property="og:type" content="article">
@@ -110,6 +110,12 @@
     return { picked, caught, land, index: caught / land };
   }</code></pre>
           <p class="code-from">From <a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/geo-stats.js" target="_blank" rel="noopener">js/geo-stats.js</a></p>
+          <h3 class="brief-heading">A forecast that never sees the future</h3>
+          <p>To predict period t, a model is trained only on the periods before it. The method that looks best is then compared with the last 12 months by redrawing the 26 periods, because periods and not single thefts are what could have gone differently.</p>
+          <pre class="code-block" tabindex="0"><code>def learned(t, make):
+    past = range(START, t)
+    return make().fit(np.vstack([X[s] for s in past]), np.concatenate([auto[:, s] for s in past])).predict(X[t])</code></pre>
+          <p class="code-from">From <a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/austin_forecast.py" target="_blank" rel="noopener">analysis/austin_forecast.py</a></p>
         </div>
       </section>
 
@@ -123,6 +129,8 @@
             <li>The ranges around each gap are checked in Python with a different method, the exact formula for the spread of a difference.</li>
             <li>Tests cover the year windows, the time format and the grouping, using made-up rows with known answers.</li>
             <li>The neighbor list was built with PySAL from the full boundaries, before they were simplified.</li>
+            <li>Eight methods were scored on the same 26 periods. Hot spot scores and last month alone did worst.</li>
+            <li>The day-to-day repeat test shuffles dates within each area and month, so a busy month can’t look like a chain of thefts. The result has p = 0.002.</li>
           </ul>
         </div>
       </section>
@@ -136,6 +144,8 @@
             <li>Queen neighbors: any shared edge or corner counts. Every area ended up with at least one.</li>
             <li>Five percent is a choice about how much one team can watch. It is one number in the code.</li>
             <li>The saved copy keeps the written finding stable. The live button may give slightly different totals, because the city corrects old reports.</li>
+            <li>The gradient boosted model fits the counts best and still picks no better areas. A better fit is not the same as a better decision, so the page reports both.</li>
+            <li>Four weeks is how often I assumed a team would replan. A weekly test would have about 60 thefts a period, which is too few to compare methods.</li>
           </ul>
         </div>
       </section>
@@ -144,13 +154,14 @@
         <div class="case-section-label"><span>5</span><p>Files</p></div>
         <div class="case-section-content">
           <h2 id="files-title">Read it or run it</h2>
-<div class="table-scroll" tabindex="0" role="region" aria-label="Files, scrollable table"><table class="data-table text-table"><thead><tr><th scope="col">File</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/austin-data.js" target="_blank" rel="noopener">js/austin-data.js</a></th><td>Asks the portal and groups the reports</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/geo-stats.js" target="_blank" rel="noopener">js/geo-stats.js</a></th><td>Hot spots, clustering and the backtest</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/austin-map.js" target="_blank" rel="noopener">js/austin-map.js</a></th><td>Map, charts and controls</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/verify_austin.py" target="_blank" rel="noopener">analysis/verify_austin.py</a></th><td>Independent check with PySAL</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/tests/austin.test.js" target="_blank" rel="noopener">tests/austin.test.js</a></th><td>Automated tests</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/data/austin-auto-theft.json" target="_blank" rel="noopener">data/austin-auto-theft.json</a></th><td>The counts</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/data/austin-areas.json" target="_blank" rel="noopener">data/austin-areas.json</a></th><td>The boundaries and neighbors</td></tr></tbody></table></div>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Files, scrollable table"><table class="data-table text-table"><thead><tr><th scope="col">File</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/austin-data.js" target="_blank" rel="noopener">js/austin-data.js</a></th><td>Asks the portal and groups the reports</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/geo-stats.js" target="_blank" rel="noopener">js/geo-stats.js</a></th><td>Hot spots, clustering and the backtest</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/austin-map.js" target="_blank" rel="noopener">js/austin-map.js</a></th><td>Map, charts and controls</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/verify_austin.py" target="_blank" rel="noopener">analysis/verify_austin.py</a></th><td>Independent check with PySAL</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/tests/austin.test.js" target="_blank" rel="noopener">tests/austin.test.js</a></th><td>Automated tests</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/data/austin-auto-theft.json" target="_blank" rel="noopener">data/austin-auto-theft.json</a></th><td>The counts</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/data/austin-areas.json" target="_blank" rel="noopener">data/austin-areas.json</a></th><td>The boundaries and neighbors</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/austin_forecast.py" target="_blank" rel="noopener">analysis/austin_forecast.py</a></th><td>The 26 forecasts, the eight methods and the repeat test</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/data/austin-days.txt" target="_blank" rel="noopener">data/austin-days.txt</a></th><td>Every report by day and area, for three crimes</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/data/austin-forecast.json" target="_blank" rel="noopener">data/austin-forecast.json</a></th><td>The results</td></tr></tbody></table></div>
           <h3 class="brief-heading">Run it</h3>
           <pre class="code-block" tabindex="0"><code>git clone https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject
 cd PersonalPortfolioProject
 node --test tests/austin.test.js
 pip install -r requirements.txt
-python analysis/verify_austin.py</code></pre>
+python analysis/verify_austin.py
+python analysis/austin_forecast.py</code></pre>
         </div>
       </section>
 
@@ -163,6 +174,8 @@ python analysis/verify_austin.py</code></pre>
             <li><a class="inline-link" href="https://doi.org/10.1111/j.2517-6161.1995.tb02031.x" target="_blank" rel="noopener">Benjamini and Hochberg, Controlling the False Discovery Rate, Journal of the Royal Statistical Society B 57(1), 1995</a>. Why hundreds of areas can be tested at once without calling luck a hot spot.</li>
             <li><a class="inline-link" href="https://doi.org/10.1057/palgrave.sj.8350066" target="_blank" rel="noopener">Chainey, Tompson and Uhlig, The Utility of Hotspot Mapping for Predicting Spatial Patterns of Crime, Security Journal 21, 2008</a>. The idea of scoring a map by the later crimes it catches for the area it covers.</li>
             <li><a class="inline-link" href="https://doi.org/10.1111/1745-9125.12070" target="_blank" rel="noopener">Weisburd, The Law of Crime Concentration and the Criminology of Place, Criminology 53(2), 2015</a>. Why a small share of places holds much of the crime.</li>
+            <li><a class="inline-link" href="https://otexts.com/fpp3/tscv.html" target="_blank" rel="noopener">Hyndman and Athanasopoulos, Forecasting: Principles and Practice, third edition, section 5.10</a>. Testing a forecast again and again as time moves forward.</li>
+            <li><a class="inline-link" href="https://doi.org/10.1214/aos/1013203451" target="_blank" rel="noopener">Friedman, Greedy Function Approximation: A Gradient Boosting Machine, Annals of Statistics 29(5), 2001</a>. The tree model.</li>
           </ul>
         </div>
       </section>

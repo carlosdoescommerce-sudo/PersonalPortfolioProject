@@ -142,7 +142,68 @@ function auditFile(file) {
   return problems;
 }
 
+// SHA-256, written out so the log can be sealed without waiting on the browser.
+function sha256(text) {
+  const rotate = (x, n) => (x >>> n) | (x << (32 - n));
+  const primes = [];
+  for (let n = 2; primes.length < 64; n++) if (primes.every(p => n % p)) primes.push(n);
+  const fraction = x => ((x - Math.floor(x)) * 2 ** 32) | 0;
+  const K = primes.map(p => fraction(Math.cbrt(p)));
+  const H = primes.slice(0, 8).map(p => fraction(Math.sqrt(p)));
+  const bytes = [...new TextEncoder().encode(text)], bits = bytes.length * 8;
+  bytes.push(128);
+  while (bytes.length % 64 !== 56) bytes.push(0);
+  for (let i = 7; i >= 0; i--) bytes.push(Math.floor(bits / 2 ** (8 * i)) & 255);
+  for (let at = 0; at < bytes.length; at += 64) {
+    const w = Array.from({ length: 16 }, (_, i) => (bytes[at + 4 * i] << 24) | (bytes[at + 4 * i + 1] << 16) | (bytes[at + 4 * i + 2] << 8) | bytes[at + 4 * i + 3]);
+    for (let i = 16; i < 64; i++) {
+      const a = w[i - 15], b = w[i - 2];
+      w[i] = (w[i - 16] + (rotate(a, 7) ^ rotate(a, 18) ^ (a >>> 3)) + w[i - 7] + (rotate(b, 17) ^ rotate(b, 19) ^ (b >>> 10))) | 0;
+    }
+    let [a, b, c, d, e, f, g, h] = H;
+    for (let i = 0; i < 64; i++) {
+      const one = (h + (rotate(e, 6) ^ rotate(e, 11) ^ rotate(e, 25)) + ((e & f) ^ (~e & g)) + K[i] + w[i]) | 0;
+      const two = ((rotate(a, 2) ^ rotate(a, 13) ^ rotate(a, 22)) + ((a & b) ^ (a & c) ^ (b & c))) | 0;
+      [h, g, f, e, d, c, b, a] = [g, f, e, (d + one) | 0, c, b, a, (one + two) | 0];
+    }
+    [a, b, c, d, e, f, g, h].forEach((v, i) => { H[i] = (H[i] + v) | 0; });
+  }
+  return H.map(v => (v >>> 0).toString(16).padStart(8, "0")).join("");
+}
+
+// The activity log, newest first. Each line is sealed with the seal of the line before it,
+// so changing or removing an old line breaks every seal after it.
+const sealOf = (line, before) => sha256([before, line.n, line.at, line.text].join("|"));
+function addLine(log, text, at) {
+  const last = log[0];
+  const line = { n: (last?.n || 0) + 1, text, at };
+  line.seal = sealOf(line, last?.seal || "start");
+  return [line, ...log];
+}
+function checkLog(log) {
+  const lines = [...log].reverse();
+  let before = "start";
+  for (let i = 0; i < lines.length; i++) {
+    if (lines[i].n !== i + 1) return { ok: false, line: i + 1, why: "a line is missing" };
+    if (lines[i].seal !== sealOf(lines[i], before)) return { ok: false, line: i + 1, why: "this line was changed" };
+    before = lines[i].seal;
+  }
+  return { ok: true, lines: lines.length, seal: before };
+}
+
+// How closely two raters agree, beyond what chance would give. Cohen's kappa with squared
+// weights, so being one grade apart costs far less than being four apart.
+function agreement(pairs, size) {
+  const n = pairs.length, row = Array(size).fill(0), column = Array(size).fill(0);
+  let seen = 0;
+  for (const [a, b] of pairs) { row[a]++; column[b]++; seen += (a - b) ** 2; }
+  let chance = 0;
+  for (let i = 0; i < size; i++) for (let j = 0; j < size; j++) chance += row[i] * column[j] * (i - j) ** 2 / n;
+  return { n, same: pairs.filter(([a, b]) => a === b).length, kappa: chance ? 1 - seen / chance : null };
+}
+
 if (typeof module !== "undefined") module.exports = {
   RELIABILITY, CREDIBILITY, LIKELIHOOD, BRIEF_PARTS, minutes, when, span, delay, onFile, ancestors,
-  separateOrigins, mentions, scoreBoard, isDiagnostic, pivotal, checkFinding, checkBrief, auditFile
+  separateOrigins, mentions, scoreBoard, isDiagnostic, pivotal, checkFinding, checkBrief, auditFile,
+  sha256, addLine, checkLog, agreement
 };

@@ -1,0 +1,27 @@
+{
+ "claims": 33,
+ "brokenBefore": 3,
+ "brokenNow": 0,
+ "example": [
+  {
+   "school": "three",
+   "field": "no",
+   "certificate": "no",
+   "full": 0.0,
+   "part": 0.0
+  },
+  {
+   "school": "bachelor",
+   "field": "no",
+   "certificate": "no",
+   "full": 0.0,
+   "part": 0.0
+  }
+ ],
+ "exampleClaim": [
+  "associate",
+  "more school never hurts, generous"
+ ],
+ "grid": 6480,
+ "agree": 6480
+}

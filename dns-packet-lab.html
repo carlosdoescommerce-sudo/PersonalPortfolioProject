@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- head:start -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/dns-packet-lab.html">
   <meta property="og:type" content="article">
@@ -93,10 +93,13 @@
 
         <div class="control-bar" role="group" aria-label="Capture and detection settings">
           <label class="file-button">Open a capture<input type="file" id="file" accept=".pcap,.cap"></label>
-          <button type="button" class="filter-chip" id="lab-file">Reload the lab file</button>
-          <div class="range"><label for="label-limit">Label length at least</label><input type="range" id="label-limit" min="10" max="60" value="40"><output id="label-value" for="label-limit">40</output></div>
-          <div class="range"><label for="unique-limit">Different names at least</label><input type="range" id="unique-limit" min="5" max="130" value="40"><output id="unique-value" for="unique-limit">40</output></div>
-          <label class="check"><input type="checkbox" id="txt-limit" checked> Mostly TXT records</label>
+          <div class="pick"><label for="capture-pick">Capture</label><select id="capture-pick"><option value="dns-lab">The case: my own tunnel</option><option value="tunnel-txt">Real tool: iodine, TXT records</option><option value="tunnel-null">Real tool: iodine, NULL records</option><option value="tunnel-cname">Real tool: iodine, CNAME records</option><option value="tunnel-short">Real tool: iodine, short names</option></select></div>
+          <div class="mode-group" role="group" aria-label="Rule"><button type="button" class="filter-chip" data-pick-way="shape" aria-pressed="true">First rule: shape of the names</button><button type="button" class="filter-chip" data-pick-way="volume" aria-pressed="false">New rule: how much was sent</button></div>
+          <div class="range" data-way="shape"><label for="label-limit">Label length at least</label><input type="range" id="label-limit" min="10" max="60" value="40"><output id="label-value" for="label-limit">40</output></div>
+          <div class="range" data-way="shape"><label for="unique-limit">Different names at least</label><input type="range" id="unique-limit" min="5" max="130" value="40"><output id="unique-value" for="unique-limit">40</output></div>
+          <label class="check" data-way="shape"><input type="checkbox" id="txt-limit" checked> Mostly TXT records</label>
+          <div class="range" data-way="volume" hidden><label for="carried-limit">Characters sent at least</label><input type="range" id="carried-limit" min="500" max="8000" step="100" value="2000"><output id="carried-value" for="carried-limit">2,000</output></div>
+          <label class="check" data-way="volume" hidden><input type="checkbox" id="skip-known" checked> Skip the known antivirus service</label>
         </div>
         <p class="run-status" id="load-status" role="status"></p>
         <dl class="stat-row">
@@ -108,8 +111,8 @@
         <div class="workspace-stack">
           <section class="tool-panel" aria-labelledby="groups-title">
             <h3 id="groups-title">Who is asking about what</h3>
-            <p class="panel-note">Entropy measures how random the characters look, in bits. English words sit near 2 to 3.</p>
-            <div class="table-scroll" tabindex="0" role="region" aria-label="Clients and domains, scrollable table"><table class="data-table"><thead><tr><th scope="col">Domain and client</th><th scope="col">Queries</th><th scope="col">Names</th><th scope="col">Label length</th><th scope="col">Entropy</th><th scope="col">TXT</th><th scope="col">Failed</th><th scope="col">Typical gap</th><th scope="col">Reading</th></tr></thead><tbody id="group-rows"></tbody></table></div>
+            <p class="panel-note">“Sent” counts the characters in front of the domain, once for each different name. Entropy measures how random they look, in bits. English words sit near 2 to 3.</p>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Clients and domains, scrollable table"><table class="data-table"><thead><tr><th scope="col">Domain and client</th><th scope="col">Queries</th><th scope="col">Names</th><th scope="col">Label length</th><th scope="col">Sent</th><th scope="col">Entropy</th><th scope="col">TXT</th><th scope="col">Failed</th><th scope="col">Typical gap</th><th scope="col">Reading</th></tr></thead><tbody id="group-rows"></tbody></table></div>
             <label class="check after-table"><input type="checkbox" id="show-all"> Show every pair</label>
           </section>
           <div class="workspace-grid flush">
@@ -174,14 +177,28 @@
         </div>
       </section>
 
+      <section class="case-section" id="real" aria-labelledby="real-title">
+        <div class="case-section-label"><span>5</span><p>Real tunnels</p></div>
+        <div class="case-section-content">
+          <h2 id="real-title">My first rule missed three real tunnels out of four</h2>
+          <p class="case-lead">It had learned what my tunnel looked like, not what a tunnel does. The new rule counts how much was sent.</p>
+          <p>My first rule was built around my own tunnel. So I set up iodine, a real DNS tunneling tool, between two isolated virtual networks on one machine, sent the same practice file through it four ways and saved the packets. You can pick each capture in the workspace above.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Rules on five tunnels, scrollable table"><table class="data-table study-table"><thead><tr><th scope="col">Tunnel</th><th scope="col">Label length</th><th scope="col">TXT</th><th scope="col">Characters sent</th><th scope="col">First rule</th><th scope="col">New rule</th><th scope="col">Suricata rule that fires</th></tr></thead><tbody><tr><th scope="row">My own tunnel</th><td>51.8</td><td>100%</td><td>7,118</td><td><span class="flag">Caught</span></td><td><span class="flag">Caught</span></td><td>Long names</td></tr><tr><th scope="row">iodine, TXT records</th><td>46.6</td><td>100%</td><td>6,021</td><td><span class="flag">Caught</span></td><td><span class="flag">Caught</span></td><td>Long names and raw bytes</td></tr><tr><th scope="row">iodine, NULL records</th><td>48.9</td><td>0%</td><td>5,547</td><td><span class="quiet">Missed</span></td><td><span class="flag">Caught</span></td><td>Long names and raw bytes</td></tr><tr><th scope="row">iodine, CNAME records</th><td>42.3</td><td>0%</td><td>4,861</td><td><span class="quiet">Missed</span></td><td><span class="flag">Caught</span></td><td>Long names and raw bytes</td></tr><tr><th scope="row">iodine, short names</th><td>36.8</td><td>100%</td><td>3,285</td><td><span class="quiet">Missed</span></td><td><span class="flag">Caught</span></td><td>Raw bytes</td></tr></tbody></table></div>
+          <p>The first rule asked for TXT records and labels of 40 characters. iodine can use other record types and shorter names, so it walked past 3 times out of 4. The new rule ignores the shape and counts what every tunnel needs: different characters sent out under one domain. On six ordinary computers with 6,885 lookups, no domain got more than 1,027 of them. The tunnels sent 3,285 or more, so a line at 2,000 separates them.</p>
+          <p>The antivirus service still trips it, with 3,840 characters of file hashes. That one is on a list of known services, because no measurement of the names alone can tell it from a leak.</p>
+          <h3 class="brief-heading">The same idea as a network sensor rule</h3>
+          <p><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/detections/suricata/dns-tunnel.rules" target="_blank" rel="noopener">Two Suricata rules</a> do this live on a network. One counts long names from a PC. The other looks for raw bytes that never belong in a host name. Together they fire on all five captures. On the ordinary computers the most long names in five minutes was 19, so I moved the alert line from 20 to 25. It is still close, and a busy office would need its own number.</p>
+        </div>
+      </section>
+
       <section class="case-section" id="limits" aria-labelledby="limits-title">
-        <div class="case-section-label"><span>5</span><p>Limits</p></div>
+        <div class="case-section-label"><span>6</span><p>Limits</p></div>
         <div class="case-section-content">
           <h2 id="limits-title">What this cannot tell you</h2>
           <ul class="brief-list">
             <li>How the attacker got from a cloud account to the PC. Nothing in this capture explains it. The <a class="inline-link" href="endpoint-lab.html">Endpoint Lab</a> does.</li>
             <li>Whether anything left before 10:00 or after 10:40.</li>
-            <li>A slower tunnel, or one spread over many domains, would pass under these settings.</li>
+            <li>A slower tunnel, or one spread over many domains, would pass under these settings, and under the new rule as well.</li>
             <li>DNS over HTTPS would hide the names from this method completely.</li>
           </ul>
           <div class="case-actions"><a class="button button-primary" href="data/dns-lab.pcap" download>Download the .pcap <span aria-hidden="true">↓</span></a><a class="text-link" href="notes/dns-packet-lab.html">How it’s built <span aria-hidden="true">→</span></a></div>

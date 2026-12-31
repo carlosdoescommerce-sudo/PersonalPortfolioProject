@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- head:start -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/jail-attacks.html">
   <meta property="og:type" content="article">
@@ -133,7 +133,7 @@
           <ul class="brief-list">
             <li>At first, attacks look contagious. Pairs within a week of each other are 57% more common than random days would give.</li>
             <li>Most of that comes from bad stretches. Compare each attack with other days in the same month at the same jail and only 3% is left (p = 0.012).</li>
-            <li>In plain terms, that is about 5 extra attacks in the following week for every 100 attacks.</li>
+            <li>In plain terms, that is about 5 extra attacks in the following week for every 100 attacks. A second method, below, puts the total follow-up share near 14 in 100, counting every later day.</li>
             <li>The level matters far more. The rate went from 1.2 attacks per 1,000 people a month before March 2020 to 6.5 from March 2021, and has been 3.8 since November 2023.</li>
             <li>The last 13 weeks are a better guide than the last one. The two jails they name held 57% of the next week’s attacks. Going by last week alone gives 48%.</li>
             <li>Nearly half of attacks (49%) were reported between 3 and 11 p.m., and 15% between 11 p.m. and 7 a.m.</li>
@@ -147,8 +147,24 @@
         </div>
       </section>
 
+      <section class="case-section" id="model" aria-labelledby="model-title">
+        <div class="case-section-label"><span>4</span><p>Model</p></div>
+        <div class="case-section-content">
+          <h2 id="model-title">About one attack in seven follows another one</h2>
+          <p class="case-lead">A model built for aftershocks agrees with the shuffle test on the main point and adds two facts: how long the extra risk lasts, and where it is highest.</p>
+          <p>The shuffle test says follow-up attacks exist but are few. It can’t say how fast the danger fades or which jails have it. For that I fitted a self-exciting model, the kind used for earthquake aftershocks. Each attack raises the chance of another one for a while, on top of a slow background that rises and falls with the jail.</p>
+          <p>The best fit puts <strong>14% of attacks in the follow-up group, likely between 6% and 20%</strong>. Their extra risk halves every 5 days. The other six in seven come from the slow background.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Follow-up share by jail, scrollable table"><table class="data-table study-table"><thead><tr><th scope="col">Jail</th><th scope="col">Follow-up share</th><th scope="col"><span class="visually-hidden">Bar</span></th><th scope="col">Likely range</th><th scope="col">p-value</th></tr></thead><tbody><tr><th scope="row">RESH</th><td>40%</td><td><svg class="cell-bar" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="10"/><rect class="fill top" width="66.7" height="10"/></svg></td><td>6% to 60%</td><td>0.014</td></tr><tr><th scope="row">RNDC</th><td>13%</td><td><svg class="cell-bar" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="10"/><rect class="fill top" width="21.7" height="10"/></svg></td><td>2% to 36%</td><td>0.014</td></tr><tr><th scope="row">OBCC</th><td>10%</td><td><svg class="cell-bar" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="10"/><rect class="fill" width="16.7" height="10"/></svg></td><td>0% to 36%</td><td>0.100</td></tr><tr><th scope="row">GRVC</th><td>8%</td><td><svg class="cell-bar" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="10"/><rect class="fill" width="13.3" height="10"/></svg></td><td>0% to 24%</td><td>0.223</td></tr><tr><th scope="row">EMTC</th><td>1%</td><td><svg class="cell-bar" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="10"/><rect class="fill" width="1.7" height="10"/></svg></td><td>0% to 22%</td><td>0.464</td></tr><tr><th scope="row">AMKC</th><td>0%</td><td><svg class="cell-bar" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="10"/><rect class="fill" width="0.0" height="10"/></svg></td><td>0% to 26%</td><td>0.500</td></tr></tbody></table></div>
+          <p>One jail stands out. At RESH, the enhanced supervision unit at the Rose M. Singer Center, the estimate is 40%. The range is wide, but it is the one place where I would treat the week after an attack as a different week.</p>
+          <h3 class="brief-heading">Would the model invent a pattern?</h3>
+          <p>I made fake records with a known share of follow-ups and ran the same fit on them.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Test on made-up records, scrollable table"><table class="data-table study-table"><thead><tr><th scope="col">Planted follow-ups</th><th scope="col">Average the model found</th><th scope="col">Called real</th></tr></thead><tbody><tr><th scope="row">No follow-ups at all</th><td>1.0%</td><td>2%</td></tr><tr><th scope="row">5%</th><td>3.8%</td><td>35%</td></tr><tr><th scope="row">10%</th><td>6.8%</td><td>58%</td></tr><tr><th scope="row">20%</th><td>19.7%</td><td>100%</td></tr></tbody></table></div>
+          <p>With nothing planted it raised a false alarm 2% of the time. It tends to guess low, so the true share is more likely above 14% than below. The fit isn’t perfect either: gaps between attacks still differ a little from what the model expects.</p>
+        </div>
+      </section>
+
       <section class="case-section" id="method" aria-labelledby="method-title">
-        <div class="case-section-label"><span>4</span><p>Method</p></div>
+        <div class="case-section-label"><span>5</span><p>Method</p></div>
         <div class="case-section-content">
           <h2 id="method-title">How the numbers work</h2>
           <p><strong>The fair comparison.</strong> Violence rises and falls over months. If attacks are compared with random days from all nine years, any busy stretch looks like a chain reaction. Moving each attack to a random day in its own month keeps the busy stretches and breaks only the chains. What is left over is the follow-up effect.</p>

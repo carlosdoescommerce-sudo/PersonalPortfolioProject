@@ -17,18 +17,20 @@ byId("try-script").addEventListener("click", () => {
   const note = (e) => blocked.push(e.effectiveDirective);
   document.addEventListener("securitypolicyviolation", note);
   window.siteCheckRan = () => { ran = true; };
+  // Trusted Types makes the first line throw. Older browsers get as far as the policy and stop there.
   const script = document.createElement("script");
-  script.textContent = "window.siteCheckRan()";
-  document.body.append(script);
+  try { script.textContent = "window.siteCheckRan()"; document.body.append(script); } catch { /* refused */ }
+  const box = document.createElement("div");
+  try { box.innerHTML = "<img src='data:,' alt='' onerror='window.siteCheckRan()'>"; } catch { /* refused */ }
   const image = document.createElement("img");
   image.alt = "";
-  image.setAttribute("onerror", "window.siteCheckRan()");
+  try { image.setAttribute("onerror", "window.siteCheckRan()"); } catch { /* refused */ }
   image.src = "data:,";
   document.body.append(image);
   setTimeout(() => {
     script.remove(); image.remove(); delete window.siteCheckRan;
     document.removeEventListener("securitypolicyviolation", note);
-    say(make("p", ran ? "The script ran. This browser may not support the policy." : "Blocked. Neither attempt ran."),
+    say(make("p", ran ? "The script ran. This browser may not support the policy." : "Blocked. None of the three attempts ran."),
       make("p", ran ? "" : `Your browser refused ${blocked.length} ${blocked.length === 1 ? "time" : "times"} and named the rule: ${[...new Set(blocked)].join(", ") || "script-src"}.`, "panel-note"));
   }, 400);
 });

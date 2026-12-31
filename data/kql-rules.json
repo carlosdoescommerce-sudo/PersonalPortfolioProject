@@ -1,0 +1,10 @@
+{
+ "rules": 3900,
+ "official": 3896,
+ "read": 3843,
+ "run": 3465,
+ "wronglyAccepted": 0,
+ "parser": "12.4.1",
+ "commit": "0407502487152ae9786e4ba5b1408f116f3f248b",
+ "labQueries": 17
+}

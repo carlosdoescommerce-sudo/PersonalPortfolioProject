@@ -1,0 +1,282 @@
+{
+ "source": "USAspending.gov award records, U.S. Department of the Treasury",
+ "pulled": "2026-12-30",
+ "orders": [
+  {
+   "id": "W56KGY20F0033",
+   "company": "Bae Systems Information And Electronic Systems Integration Inc.",
+   "signed": "2020-02-25",
+   "dollars": 2855030,
+   "training": false,
+   "url": "https://www.usaspending.gov/award/CONT_AWD_W56KGY20F0033_9700_W56KGY20D0006_9700/"
+  },
+  {
+   "id": "W56KGY20F0032",
+   "company": "Palantir USG Inc.",
+   "signed": "2020-02-25",
+   "dollars": 2372606,
+   "training": false,
+   "url": "https://www.usaspending.gov/award/CONT_AWD_W56KGY20F0032_9700_W56KGY20D0005_9700/"
+  },
+  {
+   "id": "W56KGY21F0086",
+   "company": "Palantir USG Inc.",
+   "signed": "2021-09-30",
+   "dollars": 869856,
+   "training": true,
+   "url": "https://www.usaspending.gov/award/CONT_AWD_W56KGY21F0086_9700_W56KGY20D0005_9700/"
+  },
+  {
+   "id": "W56KGY22F0029",
+   "company": "Palantir USG Inc.",
+   "signed": "2022-02-15",
+   "dollars": 36658071,
+   "training": true,
+   "url": "https://www.usaspending.gov/award/CONT_AWD_W56KGY22F0029_9700_W56KGY20D0005_9700/"
+  },
+  {
+   "id": "W56KGY23F0029",
+   "company": "Palantir USG Inc.",
+   "signed": "2023-03-16",
+   "dollars": 34534396,
+   "training": true,
+   "url": "https://www.usaspending.gov/award/CONT_AWD_W56KGY23F0029_9700_W56KGY20D0005_9700/"
+  },
+  {
+   "id": "W56KGY23F0048",
+   "company": "Palantir USG Inc.",
+   "signed": "2023-06-21",
+   "dollars": 1817840,
+   "training": true,
+   "url": "https://www.usaspending.gov/award/CONT_AWD_W56KGY23F0048_9700_W56KGY20D0005_9700/"
+  },
+  {
+   "id": "W56KGY23F0070",
+   "company": "Palantir USG Inc.",
+   "signed": "2023-09-21",
+   "dollars": 387024,
+   "training": true,
+   "url": "https://www.usaspending.gov/award/CONT_AWD_W56KGY23F0070_9700_W56KGY20D0005_9700/"
+  },
+  {
+   "id": "W56KGY24F0030",
+   "company": "Palantir USG Inc.",
+   "signed": "2024-02-08",
+   "dollars": 912438,
+   "training": false,
+   "url": "https://www.usaspending.gov/award/CONT_AWD_W56KGY24F0030_9700_W56KGY20D0005_9700/"
+  },
+  {
+   "id": "W56KGY24F0045",
+   "company": "Palantir USG Inc.",
+   "signed": "2024-03-16",
+   "dollars": 35203407,
+   "training": false,
+   "url": "https://www.usaspending.gov/award/CONT_AWD_W56KGY24F0045_9700_W56KGY20D0005_9700/"
+  },
+  {
+   "id": "W56KGY24F0085",
+   "company": "Palantir USG Inc.",
+   "signed": "2024-07-29",
+   "dollars": 319002,
+   "training": false,
+   "url": "https://www.usaspending.gov/award/CONT_AWD_W56KGY24F0085_9700_W56KGY20D0005_9700/"
+  },
+  {
+   "id": "W56KGY24F0101",
+   "company": "Palantir USG Inc.",
+   "signed": "2024-08-22",
+   "dollars": 761483,
+   "training": false,
+   "url": "https://www.usaspending.gov/award/CONT_AWD_W56KGY24F0101_9700_W56KGY20D0005_9700/"
+  },
+  {
+   "id": "W56KGY24F0114",
+   "company": "Palantir USG Inc.",
+   "signed": "2024-09-12",
+   "dollars": 565290,
+   "training": false,
+   "url": "https://www.usaspending.gov/award/CONT_AWD_W56KGY24F0114_9700_W56KGY20D0005_9700/"
+  },
+  {
+   "id": "W56KGY25F0039",
+   "company": "Palantir USG Inc.",
+   "signed": "2024-12-20",
+   "dollars": 1000000,
+   "training": false,
+   "url": "https://www.usaspending.gov/award/CONT_AWD_W56KGY25F0039_9700_W56KGY20D0005_9700/"
+  },
+  {
+   "id": "W56KGY25F0038",
+   "company": "Palantir USG Inc.",
+   "signed": "2024-12-20",
+   "dollars": 272090,
+   "training": false,
+   "url": "https://www.usaspending.gov/award/CONT_AWD_W56KGY25F0038_9700_W56KGY20D0005_9700/"
+  },
+  {
+   "id": "W56KGY25F0057",
+   "company": "Palantir USG Inc.",
+   "signed": "2025-03-16",
+   "dollars": 5528368,
+   "training": false,
+   "url": "https://www.usaspending.gov/award/CONT_AWD_W56KGY25F0057_9700_W56KGY20D0005_9700/"
+  },
+  {
+   "id": "W56KGY25F0058",
+   "company": "Palantir USG Inc.",
+   "signed": "2025-03-16",
+   "dollars": 2033200,
+   "training": false,
+   "url": "https://www.usaspending.gov/award/CONT_AWD_W56KGY25F0058_9700_W56KGY20D0005_9700/"
+  },
+  {
+   "id": "W56KGY25F0083",
+   "company": "Palantir USG Inc.",
+   "signed": "2025-04-01",
+   "dollars": 333333,
+   "training": false,
+   "url": "https://www.usaspending.gov/award/CONT_AWD_W56KGY25F0083_9700_W56KGY20D0005_9700/"
+  },
+  {
+   "id": "W56KGY25F0101",
+   "company": "Palantir USG Inc.",
+   "signed": "2025-05-16",
+   "dollars": 5528368,
+   "training": false,
+   "url": "https://www.usaspending.gov/award/CONT_AWD_W56KGY25F0101_9700_W56KGY20D0005_9700/"
+  },
+  {
+   "id": "W56KGY25F0090",
+   "company": "Palantir USG Inc.",
+   "signed": "2025-06-01",
+   "dollars": 1166667,
+   "training": false,
+   "url": "https://www.usaspending.gov/award/CONT_AWD_W56KGY25F0090_9700_W56KGY20D0005_9700/"
+  },
+  {
+   "id": "W56KGY25F0105",
+   "company": "Palantir USG Inc.",
+   "signed": "2025-06-04",
+   "dollars": 382333,
+   "training": false,
+   "url": "https://www.usaspending.gov/award/CONT_AWD_W56KGY25F0105_9700_W56KGY20D0005_9700/"
+  },
+  {
+   "id": "W56KGY25F0111",
+   "company": "Palantir USG Inc.",
+   "signed": "2025-07-16",
+   "dollars": 14883564,
+   "training": false,
+   "url": "https://www.usaspending.gov/award/CONT_AWD_W56KGY25F0111_9700_W56KGY20D0005_9700/"
+  },
+  {
+   "id": "W56KGY26F0005",
+   "company": "Palantir USG Inc.",
+   "signed": "2025-12-16",
+   "dollars": 9172065,
+   "training": false,
+   "url": "https://www.usaspending.gov/award/CONT_AWD_W56KGY26F0005_9700_W519TC25D0039_9700/"
+  },
+  {
+   "id": "W56KGY26F0006",
+   "company": "Palantir USG Inc.",
+   "signed": "2025-12-22",
+   "dollars": 0,
+   "training": false,
+   "url": "https://www.usaspending.gov/award/CONT_AWD_W56KGY26F0006_9700_W519TC25D0039_9700/"
+  },
+  {
+   "id": "W56KGY26F0017",
+   "company": "Palantir USG Inc.",
+   "signed": "2026-01-23",
+   "dollars": 1032048,
+   "training": false,
+   "url": "https://www.usaspending.gov/award/CONT_AWD_W56KGY26F0017_9700_W519TC25D0039_9700/"
+  },
+  {
+   "id": "W900KK26FA052",
+   "company": "Palantir USG Inc.",
+   "signed": "2026-03-11",
+   "dollars": 2973556,
+   "training": true,
+   "url": "https://www.usaspending.gov/award/CONT_AWD_W900KK26FA052_9700_W519TC25D0039_9700/"
+  },
+  {
+   "id": "W56KGY26F0031",
+   "company": "Palantir USG Inc.",
+   "signed": "2026-03-16",
+   "dollars": 16500000,
+   "training": false,
+   "url": "https://www.usaspending.gov/award/CONT_AWD_W56KGY26F0031_9700_W519TC25D0039_9700/"
+  }
+ ],
+ "dollars": 178062035,
+ "training": [
+  "2021-09-30",
+  "2022-02-15",
+  "2023-03-16",
+  "2023-06-21",
+  "2023-09-21",
+  "2026-03-11"
+ ],
+ "gap": {
+  "from": "2023-09-21",
+  "to": "2026-03-11",
+  "months": 29.6
+ },
+ "yearsInMillions": {
+  "dcgs": {
+   "2008": 21.0,
+   "2009": 148.5,
+   "2010": 165.9,
+   "2011": 120.6,
+   "2012": 73.6,
+   "2013": 121.8,
+   "2014": 109.4,
+   "2015": 111.8,
+   "2016": 59.5,
+   "2017": 21.9,
+   "2018": 95.0,
+   "2019": 66.5,
+   "2020": 56.1,
+   "2021": 2.9,
+   "2022": 4.5,
+   "2023": 0.6,
+   "2024": 5.2,
+   "2025": 12.3,
+   "2026": 0.9
+  },
+  "aidp": {
+   "2008": 0.0,
+   "2009": 0.0,
+   "2010": 0.0,
+   "2011": 0.0,
+   "2012": 0.0,
+   "2013": 0.0,
+   "2014": 3.0,
+   "2015": 0.0,
+   "2016": 4.0,
+   "2017": 15.5,
+   "2018": 3.5,
+   "2019": -0.1,
+   "2020": 5.4,
+   "2021": 4.1,
+   "2022": 36.9,
+   "2023": 31.6,
+   "2024": 39.8,
+   "2025": 56.3,
+   "2026": 32.7
+  }
+ },
+ "titan": {
+  "id": "W56KGY26FA004",
+  "signed": "2026-08-31",
+  "advanced": 4,
+  "basic": 4,
+  "obligatedMillions": 115.9,
+  "withOptionsMillions": 127.1,
+  "ends": "2028-01-21",
+  "competed": false
+ }
+}

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- head:start -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/notes/incident-rates.html">
   <meta property="og:type" content="article">
@@ -123,6 +123,19 @@
     return power;
   }</code></pre>
           <p class="code-from">From <a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/stats.js" target="_blank" rel="noopener">js/stats.js</a></p>
+          <h3 class="brief-heading">One model for six units</h3>
+          <p>Each unit gets its own rate, but all six are drawn from a shared pattern, so a small unit borrows strength from the others. Weeks can vary more than pure luck, which the negative binomial allows for.</p>
+          <pre class="code-block" tabindex="0"><code>with pm.Model() as m:
+    level = pm.Normal("level", np.log(3), 1)
+    spread = pm.HalfNormal("spread", spread_prior)
+    weekly = pm.HalfNormal("weekly", 0.3)
+    unit = pm.Deterministic("unit", spread * pm.Normal("z", 0, 1, shape=6))
+    week = weekly * pm.Normal("zw", 0, 1, shape=12)
+    extra = pm.Exponential("extra", 1)  # 0 means the counts vary only by luck
+    data = pm.Data("y", y)
+    mu = load * pm.math.exp(level + unit[:, None] + week[None, :])
+    pm.NegativeBinomial("seen", mu=mu, alpha=1 / (extra + 1e-4), observed=data)</code></pre>
+          <p class="code-from">From <a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/incident_bayes.py" target="_blank" rel="noopener">analysis/incident_bayes.py</a></p>
         </div>
       </section>
 
@@ -134,6 +147,9 @@
             <li>SciPy’s exact binomial test gives the same p-value for all six units, to five decimal places.</li>
             <li>The range formula is tested against known values for a count of 18.</li>
             <li>A test confirms that steadying moves a small unit more than a large one, and never past the average.</li>
+            <li>The sampler was checked the usual way: R-hat 1.002, no divergences and at least 2,650 effective draws.</li>
+            <li>On 240 made-up data sets the 95% ranges held the true rate 91% of the time. They are a little too narrow, and the page rounds its advice down for that reason.</li>
+            <li>With a tighter or wider starting assumption, the chance that Unit E is highest moves between 55% and 72%.</li>
           </ul>
         </div>
       </section>
@@ -147,6 +163,8 @@
             <li>Comparing with the rest of the jail, and not with an average that includes the unit itself.</li>
             <li>The steadied rate is the better number for planning. The plain rate is the better number for explaining what happened.</li>
             <li>Average population is used for each unit. Daily counts would be better if the jail had them.</li>
+            <li>The forecast is about events between 5 and 8 p.m., because that is the shift the captain can change.</li>
+            <li>The page gives the chance for each choice and does not hide that no single unit is a clear winner.</li>
           </ul>
         </div>
       </section>
@@ -155,13 +173,14 @@
         <div class="case-section-label"><span>5</span><p>Files</p></div>
         <div class="case-section-content">
           <h2 id="files-title">Read it or run it</h2>
-<div class="table-scroll" tabindex="0" role="region" aria-label="Files, scrollable table"><table class="data-table text-table"><thead><tr><th scope="col">File</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/stats.js" target="_blank" rel="noopener">js/stats.js</a></th><td>The statistics</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/incident-rates.js" target="_blank" rel="noopener">js/incident-rates.js</a></th><td>Counting, tables and charts</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/verify_incidents.py" target="_blank" rel="noopener">analysis/verify_incidents.py</a></th><td>Independent check with SciPy</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/data/incident-reports.csv" target="_blank" rel="noopener">data/incident-reports.csv</a></th><td>The reports</td></tr></tbody></table></div>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Files, scrollable table"><table class="data-table text-table"><thead><tr><th scope="col">File</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/stats.js" target="_blank" rel="noopener">js/stats.js</a></th><td>The statistics</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/incident-rates.js" target="_blank" rel="noopener">js/incident-rates.js</a></th><td>Counting, tables and charts</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/verify_incidents.py" target="_blank" rel="noopener">analysis/verify_incidents.py</a></th><td>Independent check with SciPy</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/data/incident-reports.csv" target="_blank" rel="noopener">data/incident-reports.csv</a></th><td>The reports</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/incident_bayes.py" target="_blank" rel="noopener">analysis/incident_bayes.py</a></th><td>The model, the checks and the staffing comparison</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/data/incident-bayes.json" target="_blank" rel="noopener">data/incident-bayes.json</a></th><td>The results</td></tr></tbody></table></div>
           <h3 class="brief-heading">Run it</h3>
           <pre class="code-block" tabindex="0"><code>git clone https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject
 cd PersonalPortfolioProject
 node --test tests/stats.test.js
 pip install scipy
-python analysis/verify_incidents.py</code></pre>
+python analysis/verify_incidents.py
+python analysis/incident_bayes.py</code></pre>
         </div>
       </section>
 
@@ -172,6 +191,7 @@ python analysis/verify_incidents.py</code></pre>
           <ul class="brief-list">
             <li><a class="inline-link" href="https://doi.org/10.1093/biomet/31.3-4.313" target="_blank" rel="noopener">Przyborowski and Wilenski, Homogeneity of Results in Testing Samples from Poisson Series, Biometrika 31, 1940</a>. The exact test for two rates used here.</li>
             <li><a class="inline-link" href="https://www.jstor.org/stable/4615733" target="_blank" rel="noopener">Holm, A Simple Sequentially Rejective Multiple Test Procedure, Scandinavian Journal of Statistics 6(2), 1979</a>. The correction for comparing several units.</li>
+            <li><a class="inline-link" href="https://doi.org/10.7717/peerj-cs.1516" target="_blank" rel="noopener">Abril-Pla and others, PyMC: A Modern and Comprehensive Probabilistic Programming Framework in Python, PeerJ Computer Science 9, 2023</a>. The tool that fits the forecast.</li>
           </ul>
         </div>
       </section>

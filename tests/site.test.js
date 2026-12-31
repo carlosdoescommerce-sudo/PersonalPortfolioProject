@@ -20,7 +20,7 @@ test("every page has a policy that only runs this site's scripts", () => {
     assert.ok(html.indexOf("Content-Security-Policy") < html.search(/<script|<link rel="stylesheet"/), `${page} loads something before its policy`);
     const scripts = policy.split("; ").find((d) => d.startsWith("script-src "));
     assert.match(scripts, page === "jail-records-sql.html" ? /^script-src 'self' 'wasm-unsafe-eval'$/ : /^script-src 'self'$/, page);
-    assert.match(policy, /^default-src 'none'; .*base-uri 'none'; form-action 'none'$/, page);
+    assert.match(policy, /^default-src 'none'; .*base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types ('none'|casework)$/, page);
   }
 });
 

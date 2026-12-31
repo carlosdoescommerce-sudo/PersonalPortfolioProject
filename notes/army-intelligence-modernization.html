@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- head:start -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/notes/army-intelligence-modernization.html">
   <meta property="og:type" content="article">
@@ -84,6 +84,7 @@
             <li>For the two journal articles, only the abstracts and reported results were read, not the full data.</li>
             <li>The law was read from the enrolled bill, not from a summary.</li>
             <li>A claim that the Army renamed “all-source intelligence” in new doctrine appeared on two unofficial sites. I couldn’t confirm it in an Army publication, so it isn’t in the brief.</li>
+            <li>Contract records were pulled from the public USAspending.gov interface and filtered by two program names. The list of 26 orders is saved in data/army-contracts.json with a link to each one.</li>
           </ul>
         </div>
       </section>
@@ -97,6 +98,7 @@
             <li>Conflicts between sources are shown in their own section. Hiding them would make the brief look stronger and be worth less.</li>
             <li>The checklist asks for a comparison group. That is harder than a survey, and the evidence section shows why it matters.</li>
             <li>Cost is left out. I found contract totals for the Army but nothing that would help a county compare prices.</li>
+            <li>An order counts as training only if its description says so. That is easy to repeat and will miss training that was bought without being named, so the page calls it support and not proof.</li>
           </ul>
         </div>
       </section>

@@ -58,6 +58,28 @@ function drawStack() {
   }));
 }
 
+// Score the same pairs with habits learned on other people's computers.
+const ATTACK_PAIRS = new Set(["explorer.exe>powershell.exe", "powershell.exe>schtasks.exe", "powershell.exe>msedge.exe", "svchost.exe>powershell.exe"]);
+function drawHabits(data) {
+  const model = Habits.learn(data);
+  const pairs = Endpoint.stack(events).map((p) => ({ ...p, score: model.surprise(p.first.parentImage, p.first.image), there: model.seen(p.first.parentImage, p.first.image), attack: ATTACK_PAIRS.has(`${p.parent}>${p.child}`) }))
+    .sort((a, b) => b.score - a.score);
+  const top = pairs[0].score;
+  byId("habit-rows").replaceChildren(...pairs.map((p) => {
+    const tr = make("tr", null, p.attack ? "is-picked" : "");
+    const th = make("th", `${p.parent} → ${p.child}`); th.scope = "row";
+    const bar = make("td");
+    const svg = svgNode("svg", { viewBox: "0 0 100 10", class: "cell-bar", preserveAspectRatio: "none", "aria-hidden": "true" });
+    svg.append(svgNode("rect", { width: 100, height: 10, class: "track" }), svgNode("rect", { width: (100 * p.score) / top, height: 10, class: p.attack ? "fill top" : "fill" }));
+    bar.append(svg);
+    const last = make("td"); if (p.attack) last.append(make("span", "Yes", "flag"));
+    tr.append(th, make("td", p.score.toFixed(1)), bar, make("td", p.there), make("td", p.hosts.size), last);
+    return tr;
+  }));
+  const opened = pairs.findIndex((p) => p.parent === "explorer.exe" && p.child === "powershell.exe") + 1;
+  byId("habit-note").textContent = `The top of this list is this company’s own inventory tool and Excel, because those seven computers never ran them that way. The moment the shortcut was opened, explorer.exe starting powershell.exe, is number ${opened} of ${pairs.length}. Counting across your own PCs, as above, puts all four attack pairs first. Learn normal at home.`;
+}
+
 function drawRule() {
   const entry = SIGMA_RULES.find((r) => r.name === lab.rule);
   document.querySelectorAll("[data-rule]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.rule === lab.rule)));
@@ -124,4 +146,5 @@ fetch("data/endpoint-log.json").then((r) => { if (!r.ok) throw new Error(r.statu
   byId("host").replaceChildren(...hosts.map((h) => { const o = make("option", h); o.value = h; return o; }));
   byId("stat-events").textContent = events.length;
   pickHost("RR-WS34"); drawStack(); drawRule(); drawRuleTests(); drawVariations();
+  return fetch("data/program-habits.json").then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(drawHabits).catch(() => { byId("habit-note").textContent = "The comparison data did not load."; });
 }).catch(() => { byId("tree-note").textContent = "The log did not load. Try reloading the page."; });

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- head:start -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/notes/competing-hypotheses.html">
   <meta property="og:type" content="article">
@@ -117,6 +117,29 @@
   return raw.map((v) =&gt; v / total);
 }</code></pre>
           <p class="code-from">From <a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/hypotheses.js" target="_blank" rel="noopener">js/hypotheses.js</a></p>
+          <h3 class="brief-heading">What to check first</h3>
+          <p>For each item, the page asks what would happen to the answer if the item turned out to be sound, and if it turned out to be worthless. The one that is expected to remove the most doubt goes to the top. Doubt is measured with entropy, the same measure used in the DNS project.</p>
+          <pre class="code-block" tabindex="0"><code>  groups(evidence).forEach((g) =&gt; { const { good, bad } = parts(g, evidence, count); logs.forEach((_, h) =&gt; { logs[h] += Math.log(good[h] + bad[h]); }); });
+  const top = Math.max(...logs);
+  return spread(logs.map((v) =&gt; Math.exp(v - top)));
+}
+// Uncertainty in bits. 0 means one explanation is certain.
+const entropy = (p) =&gt; p.reduce((s, v) =&gt; s - (v &gt; 0 ? v * Math.log2(v) : 0), 0);
+
+// If you could find out whether one source was good, how much would that settle, and could it change the answer?
+function checkFirst(evidence, count) {
+  const now = posterior(evidence, count);
+  const lead = now.indexOf(Math.max(...now));
+  const all = groups(evidence);
+  return all.map((g) =&gt; {
+    const rest = Array(count).fill(1);
+    all.filter((o) =&gt; o !== g).forEach((o) =&gt; { const p = parts(o, evidence, count); rest.forEach((_, h) =&gt; { rest[h] *= p.good[h] + p.bad[h]; }); });
+    const { good, bad } = parts(g, evidence, count);
+    const worlds = [good, bad].map((w) =&gt; w.map((v, h) =&gt; v * rest[h]));
+    const size = worlds.map((w) =&gt; w.reduce((a, b) =&gt; a + b, 0));
+    const chance = size.map((s) =&gt; s / (size[0] + size[1]));
+    const after = worlds.map(spread);</code></pre>
+          <p class="code-from">From <a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/ach-math.js" target="_blank" rel="noopener">js/ach-math.js</a></p>
         </div>
       </section>
 
@@ -127,6 +150,7 @@
           <ul class="brief-list">
             <li>Browser tests change one mark in the example and confirm that the leader flips, as the page says it should.</li>
             <li>Saved boards are checked when opened: wrong sizes, unknown marks and bad trust values are refused.</li>
+            <li>The Bayes numbers were checked against pgmpy, an outside library for probability networks, on 27 boards. The largest difference was 0.0000000000000008.</li>
           </ul>
         </div>
       </section>
@@ -140,6 +164,7 @@
             <li>Trust runs from 1 to 3. A finer scale would suggest more precision than anybody has.</li>
             <li>Ties share the win, so the percentages always add up to 100.</li>
             <li>The board is saved in the reader’s own browser. Nothing is sent anywhere.</li>
+            <li>Items from one source share one trust setting in the math. Treating them as separate would let a single informant look like three.</li>
           </ul>
         </div>
       </section>
@@ -148,12 +173,13 @@
         <div class="case-section-label"><span>5</span><p>Files</p></div>
         <div class="case-section-content">
           <h2 id="files-title">Read it or run it</h2>
-<div class="table-scroll" tabindex="0" role="region" aria-label="Files, scrollable table"><table class="data-table text-table"><thead><tr><th scope="col">File</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/hypotheses.js" target="_blank" rel="noopener">js/hypotheses.js</a></th><td>The board, scoring and trials</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/stats.js" target="_blank" rel="noopener">js/stats.js</a></th><td>The repeatable random numbers</td></tr></tbody></table></div>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Files, scrollable table"><table class="data-table text-table"><thead><tr><th scope="col">File</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/hypotheses.js" target="_blank" rel="noopener">js/hypotheses.js</a></th><td>The board, scoring and trials</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/stats.js" target="_blank" rel="noopener">js/stats.js</a></th><td>The repeatable random numbers</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/ach-math.js" target="_blank" rel="noopener">js/ach-math.js</a></th><td>Bayes with shared sources, and what to check first</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/verify_hypotheses.py" target="_blank" rel="noopener">analysis/verify_hypotheses.py</a></th><td>The comparison with pgmpy</td></tr></tbody></table></div>
           <h3 class="brief-heading">Run it</h3>
           <pre class="code-block" tabindex="0"><code>git clone https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject
 cd PersonalPortfolioProject
 python3 -m http.server 8000
-# then open http://localhost:8000/competing-hypotheses.html</code></pre>
+# then open http://localhost:8000/competing-hypotheses.html
+python analysis/verify_hypotheses.py</code></pre>
         </div>
       </section>
 
@@ -165,6 +191,7 @@ python3 -m http.server 8000
             <li><a class="inline-link" href="https://www.cia.gov/resources/csi/static/Pyschology-of-Intelligence-Analysis.pdf" target="_blank" rel="noopener">Heuer, Psychology of Intelligence Analysis, CIA Center for the Study of Intelligence, 1999</a>. The method, in chapter 8.</li>
             <li><a class="inline-link" href="https://doi.org/10.1002/acp.3550" target="_blank" rel="noopener">Dhami, Belton and Mandel, The “Analysis of Competing Hypotheses” in Intelligence Analysis, Applied Cognitive Psychology 33(6), 2019</a>. A trial with 50 analysts. Evidence that the method reduces bias was mixed, and it may add errors. That is why this page runs a second method and shows where they disagree.</li>
             <li><a class="inline-link" href="https://www.dni.gov/files/documents/ICD/ICD-203.pdf" target="_blank" rel="noopener">Intelligence Community Directive 203, Analytic Standards</a>. The likelihood terms.</li>
+            <li><a class="inline-link" href="https://doi.org/10.1214/aoms/1177728069" target="_blank" rel="noopener">Lindley, On a Measure of the Information Provided by an Experiment, Annals of Mathematical Statistics 27(4), 1956</a>. How much a check is worth before it is made.</li>
           </ul>
         </div>
       </section>

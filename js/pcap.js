@@ -183,6 +183,8 @@
       return { ...g, count: labels.length, unique: new Set(g.queries.map((q) => q.name)).size,
         labelLength: mean(labels.map((l) => l.length)), entropy: mean(labels.map(entropy)),
         txtShare: g.queries.filter((q) => q.type === "TXT").length / labels.length,
+        // Everything in front of the domain, once per different name. It is all a tunnel can use to send data.
+        carried: [...new Set(g.queries.map((q) => q.name))].reduce((s, n) => s + n.length - g.domain.length, 0),
         failShare: g.failed / labels.length, gap: median(gaps), jitter: gapMean ? spread / gapMean : 0 };
     }).sort((a, b) => b.unique - a.unique || b.count - a.count);
   }

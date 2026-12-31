@@ -1,5 +1,5 @@
 // Detection Lab: the page around js/kql.js, js/detections.js and js/soc-data.js.
-const { RULES, check } = Detections;
+const { RULES, HUNTS, check } = Detections;
 const editor = byId("editor");
 let activeRule = RULES[0];
 const ROW_LIMIT = 200;
@@ -71,12 +71,12 @@ function runTests() {
   byId("stat-pass").textContent = `${passed} of ${RULES.length}`;
 }
 
-byId("rule-buttons").replaceChildren(...RULES.map((rule) => {
+[["rule-buttons", RULES], ["hunt-buttons", HUNTS]].forEach(([box, list]) => byId(box).replaceChildren(...list.map((rule) => {
   const b = make("button", rule.name, "filter-chip");
   b.type = "button"; b.dataset.rule = rule.id;
   b.addEventListener("click", () => pickRule(rule));
   return b;
-}));
+})));
 byId("schema").replaceChildren(...Object.entries(SOC_TABLES).map(([name, rows]) => {
   const li = make("li");
   const b = make("button", name); b.type = "button";

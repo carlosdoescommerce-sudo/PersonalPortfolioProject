@@ -43,7 +43,7 @@ test("errors say what and where", () => {
   assert.throws(() => rows("Nums | where missing == 1"), /no column named "missing"/);
   assert.throws(() => rows("Nope | take 1"), /no table named "Nope"/);
   assert.throws(() => rows("Nums | where (n == 1"), /Expected "\)"/);
-  assert.throws(() => rows("Nums | render piechart"), (e) => e.at === 7);
+  assert.throws(() => rows("Nums | partition by g (take 1)"), (e) => e.at === 7);
   assert.throws(() => rows("Nums | extend x = constructor(1)"), /not supported/);
 });
 for (const rule of RULES) {

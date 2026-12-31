@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- head:start -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/notes/site-security-review.html">
   <meta property="og:type" content="article">
@@ -109,6 +109,12 @@
                 found = page.evaluate("rules =&gt; axe.run(document, {runOnly: rules}).then(r =&gt; r.violations.map(v =&gt; [v.id, v.nodes.length, v.nodes[0].target.join(' ')]))", RULES)
                 counts["axe"] += 1</code></pre>
           <p class="code-from">From <a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/check_site.py" target="_blank" rel="noopener">analysis/check_site.py</a></p>
+          <h3 class="brief-heading">Refusing anything that isn’t expected</h3>
+          <p>The guard reads finished page text tag by tag. It doesn’t look for bad things, because that list never ends. It allows a short list of good ones and stops at anything else.</p>
+          <pre class="code-block" tabindex="0"><code>const tag = TAG.exec(html);
+if (!tag) stop(`something that isn't a plain tag at character ${at}`);
+if (!TAGS.has(tag[2].toLowerCase())) stop(`&lt;${tag[2]}&gt; is not on the list`);</code></pre>
+          <p class="code-from">From <a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/workbench/safe-html.js" target="_blank" rel="noopener">workbench/safe-html.js</a></p>
         </div>
       </section>
 
@@ -120,6 +126,8 @@
             <li>The attack script was run with each protection removed. It caught nine cases with both gone, so it can fail.</li>
             <li>The library’s fingerprints match the copy published on npm for the same version.</li>
             <li>Every page is also checked as valid HTML.</li>
+            <li>Semgrep’s 146 remaining warnings were read one by one. They are templates that now pass through the guard, offline scripts, and links that load nothing.</li>
+            <li>1,013 deliberate changes were made to three files, one at a time, with the tests rerun after each.</li>
           </ul>
         </div>
       </section>
@@ -133,6 +141,8 @@
             <li>Style attributes are allowed on the workbench only. It draws its timeline with them.</li>
             <li>The checks use a real browser instead of a simulated one. It is slower, and it catches what readers would see.</li>
             <li>Findings are rated by what an attacker would need. The workbench flaw required access to the reader’s own browser storage, so it is medium, not high.</li>
+            <li>Trusted Types works in current versions of the main browsers. In an older one the guard still runs, and the content policy still blocks outside scripts.</li>
+            <li>The packages used only for checking are listed too, marked as never sent to a reader.</li>
           </ul>
         </div>
       </section>
@@ -141,13 +151,27 @@
         <div class="case-section-label"><span>5</span><p>Files</p></div>
         <div class="case-section-content">
           <h2 id="files-title">Read it or run it</h2>
-<div class="table-scroll" tabindex="0" role="region" aria-label="Files, scrollable table"><table class="data-table text-table"><thead><tr><th scope="col">File</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/check_site.py" target="_blank" rel="noopener">analysis/check_site.py</a></th><td>The checks and the attacks</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/site-check.js" target="_blank" rel="noopener">js/site-check.js</a></th><td>The live check</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/tests/site.test.js" target="_blank" rel="noopener">tests/site.test.js</a></th><td>Policy, fingerprints, links and page details</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/.github/workflows/test.yml" target="_blank" rel="noopener">.github/workflows/test.yml</a></th><td>The automatic run</td></tr></tbody></table></div>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Files, scrollable table"><table class="data-table text-table"><thead><tr><th scope="col">File</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/check_site.py" target="_blank" rel="noopener">analysis/check_site.py</a></th><td>The checks and the attacks</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/site-check.js" target="_blank" rel="noopener">js/site-check.js</a></th><td>The live check</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/tests/site.test.js" target="_blank" rel="noopener">tests/site.test.js</a></th><td>Policy, fingerprints, links and page details</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/.github/workflows/test.yml" target="_blank" rel="noopener">.github/workflows/test.yml</a></th><td>The automatic run</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/make_sbom.py" target="_blank" rel="noopener">analysis/make_sbom.py</a></th><td>Writes and validates the parts list</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/data/sbom.cdx.json" target="_blank" rel="noopener">data/sbom.cdx.json</a></th><td>The parts list</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/tests/packets.test.js" target="_blank" rel="noopener">tests/packets.test.js</a></th><td>Packets built by hand, added after mutation testing</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/tests/upgrades.test.js" target="_blank" rel="noopener">tests/upgrades.test.js</a></th><td>Tests for the guard, the proofs and the newer parts</td></tr></tbody></table></div>
           <h3 class="brief-heading">Run it</h3>
           <pre class="code-block" tabindex="0"><code>git clone https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject
 cd PersonalPortfolioProject
 pip install playwright &amp;&amp; playwright install chromium
 npm install --no-save axe-core@4.14.1
-python analysis/check_site.py</code></pre>
+python analysis/check_site.py
+python analysis/make_sbom.py</code></pre>
+        </div>
+      </section>
+
+      <section class="case-section" id="references" aria-labelledby="references-title">
+        <div class="case-section-label"><span>6</span><p>References</p></div>
+        <div class="case-section-content">
+          <h2 id="references-title">What the methods rest on</h2>
+          <ul class="brief-list">
+            <li><a class="inline-link" href="https://www.w3.org/TR/trusted-types/" target="_blank" rel="noopener">Trusted Types, W3C</a>. The browser feature that refuses unchecked text.</li>
+            <li><a class="inline-link" href="https://github.com/semgrep/semgrep-rules" target="_blank" rel="noopener">Semgrep Rules</a>. The public scanning rules.</li>
+            <li><a class="inline-link" href="https://cyclonedx.org/specification/overview/" target="_blank" rel="noopener">CycloneDX Specification</a>. The format of the parts list.</li>
+            <li><a class="inline-link" href="https://doi.org/10.1109/C-M.1978.218136" target="_blank" rel="noopener">DeMillo, Lipton and Sayward, Hints on Test Data Selection, Computer 11(4), 1978</a>. The idea of testing the tests.</li>
+          </ul>
         </div>
       </section>
 

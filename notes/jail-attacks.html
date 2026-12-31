@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- head:start -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/notes/jail-attacks.html">
   <meta property="og:type" content="article">
@@ -110,6 +110,20 @@
             v[pick] = np.minimum(rng.choice(v, pick.sum()) + rng.integers(1, 8, pick.sum()), days - 1)
             fake.append(v)</code></pre>
           <p class="code-from">From <a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/verify_jail_attacks.py" target="_blank" rel="noopener">analysis/verify_jail_attacks.py</a></p>
+          <h3 class="brief-heading">An aftershock model with a slow and a fast part</h3>
+          <p>For each jail and day the expected number of attacks is a mix of two fading averages of the past. The slow one stands for the state of the jail and the fast one for follow-ups. Only earlier days are used, so nothing leaks back from the future.</p>
+          <pre class="code-block" tabindex="0"><code>slow, fast = {h: level(y, h) for h in SLOW}, {h: level(y, h) for h in FAST}
+use = np.zeros_like(y, bool)
+use[:, WARM:] = level(y, 60)[:, WARM:] &gt; 0.01  # a jail that has been empty for months is skipped
+t = y[use]
+out = np.zeros((len(SLOW), len(FAST), len(SHARE)))
+for i, s in enumerate(SLOW):
+    for j, f in enumerate(FAST):
+        a, b = slow[s][use], fast[f][use]
+        for k, n in enumerate(SHARE):
+            mu = FLOOR + (1 - n) * a + n * b
+            out[i, j, k] = (t * np.log(mu) - mu).sum()</code></pre>
+          <p class="code-from">From <a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/jail_hawkes.py" target="_blank" rel="noopener">analysis/jail_hawkes.py</a></p>
         </div>
       </section>
 
@@ -123,6 +137,8 @@
             <li>The Python version finds the same steps, the same pairs and the same forecast scores.</li>
             <li>With no fake effect planted, the test raised a false alarm about as often as it should, 1 time in 20.</li>
             <li>The tests include made-up jails with known answers, such as a rate that jumps on a known month.</li>
+            <li>The model was run on made-up records with 0, 5, 10 and 20% planted follow-ups. It found 1, 4, 7 and 20%.</li>
+            <li>A first version used a smooth curve through days on both sides as its background. It returned zero even when follow-ups were planted, because the curve had already absorbed them. That version was thrown out.</li>
           </ul>
         </div>
       </section>
@@ -137,6 +153,7 @@
             <li>The jail is the smallest place in the data. That is stated next to the finding because it changes what a supervisor should do with it.</li>
             <li>A more complex forecast was left out. With two or three attacks a week across nine jails, a plain average is hard to beat and easy to explain.</li>
             <li>Closed jails stay in the table. They drop out of the forecast by themselves once their recent weeks are empty.</li>
+            <li>A goodness of fit test still rejects the model (KS 0.079). With 2,235 attacks even a small misfit shows, and the page says so.</li>
           </ul>
         </div>
       </section>
@@ -145,14 +162,15 @@
         <div class="case-section-label"><span>5</span><p>Files</p></div>
         <div class="case-section-content">
           <h2 id="files-title">Read it or run it</h2>
-<div class="table-scroll" tabindex="0" role="region" aria-label="Files, scrollable table"><table class="data-table text-table"><thead><tr><th scope="col">File</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/jail-attacks.js" target="_blank" rel="noopener">js/jail-attacks.js</a></th><td>The statistics</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/jail-attacks-page.js" target="_blank" rel="noopener">js/jail-attacks-page.js</a></th><td>The charts and controls</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/data/nyc-jails.json" target="_blank" rel="noopener">data/nyc-jails.json</a></th><td>The counts</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/nyc_jails_fetch.js" target="_blank" rel="noopener">analysis/nyc_jails_fetch.js</a></th><td>Download the data again</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/verify_jail_attacks.py" target="_blank" rel="noopener">analysis/verify_jail_attacks.py</a></th><td>The NumPy check</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/tests/jail.test.js" target="_blank" rel="noopener">tests/jail.test.js</a></th><td>Tests</td></tr></tbody></table></div>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Files, scrollable table"><table class="data-table text-table"><thead><tr><th scope="col">File</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/jail-attacks.js" target="_blank" rel="noopener">js/jail-attacks.js</a></th><td>The statistics</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/jail-attacks-page.js" target="_blank" rel="noopener">js/jail-attacks-page.js</a></th><td>The charts and controls</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/data/nyc-jails.json" target="_blank" rel="noopener">data/nyc-jails.json</a></th><td>The counts</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/nyc_jails_fetch.js" target="_blank" rel="noopener">analysis/nyc_jails_fetch.js</a></th><td>Download the data again</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/verify_jail_attacks.py" target="_blank" rel="noopener">analysis/verify_jail_attacks.py</a></th><td>The NumPy check</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/tests/jail.test.js" target="_blank" rel="noopener">tests/jail.test.js</a></th><td>Tests</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/jail_hawkes.py" target="_blank" rel="noopener">analysis/jail_hawkes.py</a></th><td>The aftershock model, the ranges and the planted tests</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/data/jail-hawkes.json" target="_blank" rel="noopener">data/jail-hawkes.json</a></th><td>The results</td></tr></tbody></table></div>
           <h3 class="brief-heading">Run it</h3>
           <pre class="code-block" tabindex="0"><code>git clone https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject
 cd PersonalPortfolioProject
 node --test tests/jail.test.js
 pip install numpy
 python3 analysis/verify_jail_attacks.py
-node analysis/nyc_jails_fetch.js &gt; fresh.json   # needs a connection</code></pre>
+node analysis/nyc_jails_fetch.js &gt; fresh.json   # needs a connection
+python analysis/jail_hawkes.py</code></pre>
         </div>
       </section>
 
@@ -167,6 +185,7 @@ node analysis/nyc_jails_fetch.js &gt; fresh.json   # needs a connection</code></
             <li><a class="inline-link" href="https://doi.org/10.2307/2985220" target="_blank" rel="noopener">Knox, The Detection of Space-Time Interactions, Journal of the Royal Statistical Society C 13(1), 1964</a>. Counting close pairs and comparing them with chance.</li>
             <li><a class="inline-link" href="https://doi.org/10.1093/bjc/43.3.615" target="_blank" rel="noopener">Townsley, Homel and Chaseling, Infectious Burglaries: A Test of the Near Repeat Hypothesis, British Journal of Criminology 43(3), 2003</a>. The same question asked about burglaries.</li>
             <li><a class="inline-link" href="https://doi.org/10.2202/1544-6115.1585" target="_blank" rel="noopener">Phipson and Smyth, Permutation P-values Should Never Be Zero, Statistical Applications in Genetics and Molecular Biology 9(1), 2010</a>. Why one is added to both counts.</li>
+            <li><a class="inline-link" href="https://doi.org/10.1198/jasa.2011.ap09546" target="_blank" rel="noopener">Mohler and others, Self-Exciting Point Process Modeling of Crime, Journal of the American Statistical Association 106(493), 2011</a>. The aftershock idea applied to crime.</li>
           </ul>
         </div>
       </section>

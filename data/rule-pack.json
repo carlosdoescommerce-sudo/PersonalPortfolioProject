@@ -1,0 +1,484 @@
+{
+ "rulesThatCaughtSomething": 405,
+ "trainRecordings": 392,
+ "trainCaughtByAll": 284,
+ "testRecordings": 150,
+ "testCaughtByAll": 124,
+ "budget": 25,
+ "allNoise": 9780,
+ "quiet": {
+  "0": {
+   "unseenComputer": {
+    "win10-client": 15,
+    "win11-client": 0,
+    "win11-client-2023": 94,
+    "win2022-0-20348-azure": 1001,
+    "win2022-ad": 5,
+    "win2022-evtx": 0,
+    "win7-x86": 5
+   },
+   "switchedOff": 46,
+   "noise": 0,
+   "test": 122,
+   "train": 276
+  },
+  "5": {
+   "unseenComputer": {
+    "win10-client": 22,
+    "win11-client": 9,
+    "win11-client-2023": 114,
+    "win2022-0-20348-azure": 1025,
+    "win2022-ad": 14,
+    "win2022-evtx": 1,
+    "win7-x86": 8
+   },
+   "switchedOff": 17,
+   "noise": 79,
+   "test": 123,
+   "train": 280
+  },
+  "25": {
+   "unseenComputer": {
+    "win10-client": 32,
+    "win11-client": 23,
+    "win11-client-2023": 127,
+    "win2022-0-20348-azure": 1035,
+    "win2022-ad": 56,
+    "win2022-evtx": 7,
+    "win7-x86": 19
+   },
+   "switchedOff": 9,
+   "noise": 166,
+   "test": 123,
+   "train": 282
+  },
+  "100": {
+   "unseenComputer": {
+    "win10-client": 38,
+    "win11-client": 60,
+    "win11-client-2023": 206,
+    "win2022-0-20348-azure": 1088,
+    "win2022-ad": 56,
+    "win2022-evtx": 7,
+    "win7-x86": 37
+   },
+   "switchedOff": 3,
+   "noise": 501,
+   "test": 124,
+   "train": 282
+  }
+ },
+ "sizes": {
+  "5": {
+   "used": 5,
+   "train": 76,
+   "bestPossible": 76,
+   "noise": 0,
+   "test": 3,
+   "range": [
+    0.007,
+    0.057
+   ],
+   "mostFired": {
+    "test": 5,
+    "noise": 11
+   }
+  },
+  "10": {
+   "used": 10,
+   "train": 108,
+   "bestPossible": 109,
+   "noise": 0,
+   "test": 17,
+   "range": [
+    0.072,
+    0.174
+   ],
+   "mostFired": {
+    "test": 11,
+    "noise": 6146
+   }
+  },
+  "20": {
+   "used": 20,
+   "train": 152,
+   "bestPossible": 152,
+   "noise": 5,
+   "test": 18,
+   "range": [
+    0.077,
+    0.182
+   ],
+   "mostFired": {
+    "test": 57,
+    "noise": 6178
+   }
+  },
+  "30": {
+   "used": 30,
+   "train": 180,
+   "bestPossible": 180,
+   "noise": 5,
+   "test": 33,
+   "range": [
+    0.161,
+    0.293
+   ],
+   "mostFired": {
+    "test": 62,
+    "noise": 6180
+   }
+  },
+  "50": {
+   "used": 50,
+   "train": 216,
+   "bestPossible": 216,
+   "noise": 5,
+   "test": 42,
+   "range": [
+    0.214,
+    0.357
+   ],
+   "mostFired": {
+    "test": 68,
+    "noise": 6187
+   }
+  }
+ },
+ "rules": [
+  {
+   "file": "posh_pm_alternate_powershell_hosts",
+   "title": "Alternate PowerShell Hosts - PowerShell Module",
+   "level": "medium",
+   "techniques": [
+    "T1059.001"
+   ],
+   "adds": 22,
+   "third": 0,
+   "noise": 0
+  },
+  {
+   "file": "proc_creation_win_hktl_uacme",
+   "title": "HackTool - UACMe Akagi Execution",
+   "level": "high",
+   "techniques": [
+    "T1548.002"
+   ],
+   "adds": 19,
+   "third": 1,
+   "noise": 0
+  },
+  {
+   "file": "proc_creation_win_whoami_execution_from_high_priv_process",
+   "title": "Whoami.EXE Execution From Privileged Process",
+   "level": "high",
+   "techniques": [
+    "T1033"
+   ],
+   "adds": 14,
+   "third": 0,
+   "noise": 0
+  },
+  {
+   "file": "proc_creation_win_rundll32_susp_activity",
+   "title": "Potentially Suspicious Rundll32 Activity",
+   "level": "medium",
+   "techniques": [
+    "T1218.011"
+   ],
+   "adds": 11,
+   "third": 2,
+   "noise": 0
+  },
+  {
+   "file": "win_security_password_policy_enumerated",
+   "title": "Password Policy Enumerated",
+   "level": "medium",
+   "techniques": [
+    "T1201"
+   ],
+   "adds": 10,
+   "third": 0,
+   "noise": 0
+  },
+  {
+   "file": "proc_creation_win_wmiprvse_spawning_process",
+   "title": "WmiPrvSE Spawned A Process",
+   "level": "medium",
+   "techniques": [
+    "T1047"
+   ],
+   "adds": 8,
+   "third": 8,
+   "noise": 0
+  },
+  {
+   "file": "proc_creation_win_svchost_uncommon_parent_process",
+   "title": "Uncommon Svchost Parent Process",
+   "level": "medium",
+   "techniques": [
+    "T1036.005"
+   ],
+   "adds": 7,
+   "third": 4,
+   "noise": 0
+  },
+  {
+   "file": "proc_creation_win_susp_abusing_debug_privilege",
+   "title": "Abused Debug Privilege by Arbitrary Parent Processes",
+   "level": "high",
+   "techniques": [
+    "T1548"
+   ],
+   "adds": 6,
+   "third": 2,
+   "noise": 0
+  },
+  {
+   "file": "proc_creation_win_powershell_encode",
+   "title": "Suspicious Execution of Powershell with Base64",
+   "level": "medium",
+   "techniques": [
+    "T1059.001"
+   ],
+   "adds": 6,
+   "third": 0,
+   "noise": 0
+  },
+  {
+   "file": "registry_set_asep_reg_keys_modification_currentversion",
+   "title": "CurrentVersion Autorun Keys Modification",
+   "level": "medium",
+   "techniques": [
+    "T1547.001"
+   ],
+   "adds": 5,
+   "third": 2,
+   "noise": 0
+  },
+  {
+   "file": "proc_creation_win_wusa_cab_files_extraction_from_susp_paths",
+   "title": "Cab File Extraction Via Wusa.EXE From Potentially Suspicious Paths",
+   "level": "high",
+   "techniques": [],
+   "adds": 5,
+   "third": 0,
+   "noise": 0
+  },
+  {
+   "file": "proc_creation_win_susp_script_exec_from_env_folder",
+   "title": "Script Interpreter Execution From Suspicious Folder",
+   "level": "high",
+   "techniques": [
+    "T1059"
+   ],
+   "adds": 5,
+   "third": 2,
+   "noise": 0
+  },
+  {
+   "file": "proc_access_win_lsass_dump_keyword_image",
+   "title": "LSASS Memory Access by Tool With Dump Keyword In Name",
+   "level": "high",
+   "techniques": [
+    "T1003.001"
+   ],
+   "adds": 5,
+   "third": 2,
+   "noise": 0
+  },
+  {
+   "file": "create_remote_thread_win_susp_uncommon_target_image",
+   "title": "Remote Thread Creation In Uncommon Target Image",
+   "level": "medium",
+   "techniques": [
+    "T1055.003"
+   ],
+   "adds": 5,
+   "third": 0,
+   "noise": 0
+  },
+  {
+   "file": "win_security_pass_the_hash_2",
+   "title": "Pass the Hash Activity 2",
+   "level": "medium",
+   "techniques": [
+    "T1550.002"
+   ],
+   "adds": 4,
+   "third": 0,
+   "noise": 0
+  },
+  {
+   "file": "win_security_ad_replication_non_machine_account",
+   "title": "Active Directory Replication from Non Machine Account - DcSync Indicator",
+   "level": "medium",
+   "techniques": [
+    "T1003.006"
+   ],
+   "adds": 4,
+   "third": 0,
+   "noise": 0
+  },
+  {
+   "file": "registry_event_disable_security_events_logging_adding_reg_key_minint",
+   "title": "Disable Security Events Logging Adding Reg Key MiniNt",
+   "level": "high",
+   "techniques": [
+    "T1112",
+    "T1685.001"
+   ],
+   "adds": 4,
+   "third": 0,
+   "noise": 0
+  },
+  {
+   "file": "proc_creation_win_susp_file_characteristics",
+   "title": "Suspicious File Characteristics Due to Missing Fields",
+   "level": "medium",
+   "techniques": [
+    "T1059.006"
+   ],
+   "adds": 4,
+   "third": 0,
+   "noise": 0
+  },
+  {
+   "file": "proc_creation_win_cmd_unusual_parent",
+   "title": "Unusual Parent Process For Cmd.EXE",
+   "level": "medium",
+   "techniques": [
+    "T1059"
+   ],
+   "adds": 4,
+   "third": 2,
+   "noise": 0
+  },
+  {
+   "file": "win_security_susp_lsass_dump_generic",
+   "title": "Potentially Suspicious AccessMask Requested From LSASS",
+   "level": "medium",
+   "techniques": [
+    "T1003.001"
+   ],
+   "adds": 4,
+   "third": 0,
+   "noise": 5
+  },
+  {
+   "file": "win_security_lm_namedpipe",
+   "title": "First Time Seen Remote Named Pipe",
+   "level": "high",
+   "techniques": [
+    "T1021.002"
+   ],
+   "adds": 3,
+   "third": 1,
+   "noise": 0
+  },
+  {
+   "file": "sysmon_wmi_event_subscription",
+   "title": "WMI Event Subscription",
+   "level": "medium",
+   "techniques": [
+    "T1546.003"
+   ],
+   "adds": 3,
+   "third": 1,
+   "noise": 0
+  },
+  {
+   "file": "proc_creation_win_schtasks_susp_pattern",
+   "title": "Suspicious Command Patterns In Scheduled Task Creation",
+   "level": "high",
+   "techniques": [
+    "T1053.005"
+   ],
+   "adds": 3,
+   "third": 1,
+   "noise": 0
+  },
+  {
+   "file": "proc_creation_win_netsh_fw_add_rule",
+   "title": "New Firewall Rule Added Via Netsh.EXE",
+   "level": "medium",
+   "techniques": [
+    "T1686.003"
+   ],
+   "adds": 3,
+   "third": 0,
+   "noise": 0
+  },
+  {
+   "file": "proc_creation_win_hktl_mimikatz_command_line",
+   "title": "HackTool - Mimikatz Execution",
+   "level": "high",
+   "techniques": [
+    "T1003.001",
+    "T1003.002",
+    "T1003.004",
+    "T1003.005",
+    "T1003.006"
+   ],
+   "adds": 3,
+   "third": 6,
+   "noise": 0
+  },
+  {
+   "file": "proc_access_win_hktl_generic_access",
+   "title": "HackTool - Generic Process Access",
+   "level": "high",
+   "techniques": [
+    "T1003.001"
+   ],
+   "adds": 3,
+   "third": 5,
+   "noise": 0
+  },
+  {
+   "file": "file_event_win_susp_legitimate_app_dropping_in_uncommon_location",
+   "title": "Legitimate Application Writing Files In Uncommon Location",
+   "level": "high",
+   "techniques": [
+    "T1105",
+    "T1218"
+   ],
+   "adds": 3,
+   "third": 2,
+   "noise": 0
+  },
+  {
+   "file": "file_event_win_startup_folder_file_write",
+   "title": "Startup Folder File Write",
+   "level": "medium",
+   "techniques": [
+    "T1547.001"
+   ],
+   "adds": 3,
+   "third": 10,
+   "noise": 0
+  },
+  {
+   "file": "win_security_rdp_localhost_login",
+   "title": "RDP Login from Localhost",
+   "level": "high",
+   "techniques": [
+    "T1021.001"
+   ],
+   "adds": 2,
+   "third": 0,
+   "noise": 0
+  },
+  {
+   "file": "win_security_account_backdoor_dcsync_rights",
+   "title": "Powerview Add-DomainObjectAcl DCSync AD Extend Right",
+   "level": "high",
+   "techniques": [
+    "T1098"
+   ],
+   "adds": 2,
+   "third": 0,
+   "noise": 0
+  }
+ ]
+}

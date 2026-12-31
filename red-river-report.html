@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- head:start -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/red-river-report.html">
   <meta property="og:type" content="article">
@@ -26,6 +26,9 @@
   <link rel="stylesheet" href="case-study.css">
   <link rel="stylesheet" href="intel-projects.css">
   <script src="script.js" defer></script>
+  <script src="js/tools.js" defer></script>
+  <script src="js/attack-paths.js" defer></script>
+  <script src="js/attack-paths-page.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -59,7 +62,7 @@
           <p class="case-intro">One guessed password led to a stolen customer list in just over 11 hours. This report covers what happened, what it means and what to fix.</p>
         </div></div>
         <dl class="report-head"><div><dt>Severity</dt><dd>High</dd></div><div><dt>Status</dt><dd>One PC isolated. Account still open</dd></div><div><dt>Information as of</dt><dd>October 19, 2026</dd></div><div><dt>Prepared by</dt><dd>Carlos Gomez</dd></div><div><dt>For</dt><dd>Red River leadership and IT</dd></div><div><dt>Times</dt><dd>Company local time</dd></div></dl>
-        <div class="case-actions"><a class="button button-primary" href="files/red-river-incident-report.pdf">Open as PDF <span aria-hidden="true">↓</span></a><a class="text-link" href="data/red-river-indicators.csv" download>Download the indicators <span aria-hidden="true">↓</span></a><a class="text-link" href="notes/red-river-report.html">How it’s built <span aria-hidden="true">→</span></a></div>
+        <div class="case-actions"><a class="button button-primary" href="files/red-river-incident-report.pdf">Open as PDF <span aria-hidden="true">↓</span></a><a class="text-link" href="data/red-river-indicators.csv" download>Download the indicators <span aria-hidden="true">↓</span></a><a class="text-link" href="data/red-river-attack-flow.json" download>Download the attack flow <span aria-hidden="true">↓</span></a><a class="text-link" href="notes/red-river-report.html">How it’s built <span aria-hidden="true">→</span></a></div>
       </header>
 
       <section class="case-section" id="summary" aria-labelledby="summary-title">
@@ -108,8 +111,24 @@
         </div>
       </section>
 
+      <section class="case-section" id="paths" aria-labelledby="paths-title">
+        <div class="case-section-label"><span>5</span><p>Priorities</p></div>
+        <div class="case-section-content">
+          <h2 id="paths-title">Two fixes close every route I could find</h2>
+          <p class="case-lead">A second sign-in step stops this attack. It takes two different fixes to stop the ones that could come next.</p>
+          <p>The recommendations below are in order of time. This section asks a different question: if money ran short, which fixes matter most? I listed every route from the outside to the customer list, the two used here and six more an attacker could try next. Turn a fix on to see what it closes.</p>
+          <ul class="fix-list fix-grid" id="fixes"></ul>
+          <p class="answer-line" id="route-count" aria-live="polite"></p>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Routes to the customer list, scrollable table"><table class="data-table text-table"><thead><tr><th scope="col">Route</th><th scope="col">Used in this case</th><th scope="col">Now</th></tr></thead><tbody id="route-rows"></tbody></table></div>
+          <noscript><p class="noscript-note">The fix list needs JavaScript. The answer is in the text below.</p></noscript>
+          <div class="rule-pair"><div><h3 class="brief-heading">Enough to stop this attack</h3><ul class="brief-list" id="sets-case"></ul></div><div><h3 class="brief-heading">Enough to close every route</h3><ul class="brief-list" id="sets-all"></ul></div></div>
+          <p>A second sign-in step alone would have stopped this attack. It would not stop the next one, because a fake sign-in page can copy a live session with the code already entered. The smallest answer that closes everything here is two fixes: sign-in that can’t be phished, and only approved scripts on PCs.</p>
+          <p>This depends on the routes I thought of. A route nobody listed is not closed.</p>
+        </div>
+      </section>
+
       <section class="case-section" id="response" aria-labelledby="response-title">
-        <div class="case-section-label"><span>5</span><p>Response</p></div>
+        <div class="case-section-label"><span>6</span><p>Response</p></div>
         <div class="case-section-content">
           <h2 id="response-title">What to do, by whom, by when</h2>
           <div class="table-scroll" tabindex="0" role="region" aria-label="Actions, scrollable table"><table class="data-table text-table"><thead><tr><th scope="col">When</th><th scope="col">Action</th><th scope="col">Owner</th></tr></thead><tbody><tr><th scope="row"><span class="nowrap">Now</span></th><td>End every n.grady session, reset her password, remove the inbox rule</td><td>IT</td></tr><tr><th scope="row"><span class="nowrap">Now</span></th><td>Delete the shortcut from the shared folder and RR-WS45. Ask v.moss if it was opened after 10:56 on Friday</td><td>IT</td></tr><tr><th scope="row"><span class="nowrap">Now</span></th><td>Block 203.0.113.44 and sync-cdn.example. Search all logs for both</td><td>IT</td></tr><tr><th scope="row"><span class="nowrap">Today</span></th><td>Keep a disk image and memory of RR-WS34, then rebuild it</td><td>IT</td></tr><tr><th scope="row"><span class="nowrap">Today</span></th><td>Search every PC for the task name and the script hash</td><td>IT</td></tr><tr><th scope="row"><span class="nowrap">Today</span></th><td>Decide on notices to customers, insurers and regulators</td><td>Legal</td></tr><tr><th scope="row"><span class="nowrap">This week</span></th><td>Require multifactor sign-in for every account</td><td>Leadership, IT</td></tr><tr><th scope="row"><span class="nowrap">This week</span></th><td>Turn on the tested rules for sprays, forwarding, shared files and DNS</td><td>IT</td></tr><tr><th scope="row"><span class="nowrap">This month</span></th><td>Block shortcut and script files in shared folders</td><td>IT</td></tr><tr><th scope="row"><span class="nowrap">This month</span></th><td>Send endpoint logs from every PC, not only eight</td><td>IT</td></tr></tbody></table></div>
@@ -118,7 +137,7 @@
       </section>
 
       <section class="case-section" id="detection" aria-labelledby="detection-title">
-        <div class="case-section-label"><span>6</span><p>Detection</p></div>
+        <div class="case-section-label"><span>7</span><p>Detection</p></div>
         <div class="case-section-content">
           <h2 id="detection-title">What would catch it next time</h2>
           <div class="table-scroll" tabindex="0" role="region" aria-label="Detection coverage, scrollable table"><table class="data-table text-table"><thead><tr><th scope="col">Step</th><th scope="col">Rule</th><th scope="col">Tested result</th></tr></thead><tbody><tr><th scope="row">Password spray</th><td>KQL, by address and by new addresses</td><td>Found, no false alarms</td></tr><tr><th scope="row">Mail forwarding</th><td>KQL, rules and mailbox settings</td><td>Found, no false alarms</td></tr><tr><th scope="row">Bulk download</th><td>KQL, new address and volume</td><td>Found, no false alarms</td></tr><tr><th scope="row">Planted shortcut</th><td>KQL and Sigma, files that run</td><td>Found on both PCs</td></tr><tr><th scope="row">Hidden PowerShell</th><td>Sigma, started from the desktop</td><td>Found. First draft had 8 false alarms</td></tr><tr><th scope="row">Scheduled task</th><td>Sigma, by command and by event 4698</td><td>Found, no false alarms</td></tr><tr><th scope="row">DNS tunnel</th><td>KQL and Sigma</td><td>Found, no false alarms</td></tr></tbody></table></div>
@@ -127,7 +146,7 @@
       </section>
 
       <section class="case-section" id="framework" aria-labelledby="framework-title">
-        <div class="case-section-label"><span>7</span><p>Framework</p></div>
+        <div class="case-section-label"><span>8</span><p>Framework</p></div>
         <div class="case-section-content">
           <h2 id="framework-title">Where each gap sits in NIST’s framework</h2>
           <p>This lets an auditor or insurer match each fix to a control they already track. Outcomes are shortened from the Cybersecurity Framework 2.0. Control numbers are from SP 800-53.</p>
@@ -137,7 +156,7 @@
       </section>
 
       <section class="case-section" id="unknowns" aria-labelledby="unknowns-title">
-        <div class="case-section-label"><span>8</span><p>Unknowns</p></div>
+        <div class="case-section-label"><span>9</span><p>Unknowns</p></div>
         <div class="case-section-content">
           <h2 id="unknowns-title">What is still not known</h2>
           <ul class="brief-list">
@@ -146,7 +165,7 @@
             <li>What was in the mail that was forwarded between Thursday night and the removal of the rule.</li>
             <li>What the script could do besides send one file.</li>
           </ul>
-          <p>Red River is an invented company and every record here is fictional. The structure follows <a class="inline-link" href="https://doi.org/10.6028/NIST.SP.800-61r3" target="_blank" rel="noopener">NIST SP 800-61 Revision 3</a>, which organizes incident response around the same framework.</p>
+          <p>Red River is an invented company and every record here is fictional. The structure follows <a class="inline-link" href="https://doi.org/10.6028/NIST.SP.800-61r3" target="_blank" rel="noopener">NIST SP 800-61 Revision 3</a>.</p>
         </div>
       </section>
 

@@ -1,0 +1,510 @@
+@prefix kb: <https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/knowledge-base#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+kb:references_references a schema:WebPage ;
+    kb:linksTo kb:index ;
+    kb:sourceCount 25 ;
+    schema:name "References and Image Credits" ;
+    schema:wordCount 512 .
+
+kb:4-strength-and-mobility_core-training-for-running a kb:HealthAdvice,
+        schema:Article ;
+    kb:linksTo kb:1-running-basics_proper-running-form,
+        kb:2-weekly-training-plan_long-run-day,
+        kb:2-weekly-training-plan_training-overview,
+        kb:3-speed-workouts_interval-training,
+        kb:3-speed-workouts_tempo-runs,
+        kb:4-strength-and-mobility_index,
+        kb:4-strength-and-mobility_mobility-and-flexibility,
+        kb:4-strength-and-mobility_strength-training-for-runners ;
+    kb:sourceCount 0 ;
+    schema:isPartOf kb:4-strength-and-mobility_index ;
+    schema:name "Core Training for Running" ;
+    schema:wordCount 805 .
+
+kb:6-nutrition-and-hydration_fueling-for-running a kb:HealthAdvice,
+        schema:Article ;
+    kb:linksTo kb:2-weekly-training-plan_long-run-day,
+        kb:3-speed-workouts_interval-training,
+        kb:3-speed-workouts_tempo-runs,
+        kb:4-strength-and-mobility_strength-training-for-runners,
+        kb:5-recovery-and-injury-prevention_post-run-recovery,
+        kb:6-nutrition-and-hydration_hydration-for-runners,
+        kb:6-nutrition-and-hydration_index,
+        kb:6-nutrition-and-hydration_pre-and-post-run-nutrition,
+        kb:7-race-day-strategy_race-morning-preparation ;
+    kb:sourceCount 1 ;
+    schema:isPartOf kb:6-nutrition-and-hydration_index ;
+    schema:name "Fueling for Running" ;
+    schema:wordCount 790 .
+
+kb:7-race-day-strategy_finishing-the-5k-strong a schema:Article ;
+    kb:linksTo kb:1-running-basics_proper-running-form,
+        kb:2-weekly-training-plan_index,
+        kb:3-speed-workouts_hill-repeats,
+        kb:3-speed-workouts_interval-training,
+        kb:3-speed-workouts_tempo-runs,
+        kb:5-recovery-and-injury-prevention_post-run-recovery,
+        kb:7-race-day-strategy_index,
+        kb:7-race-day-strategy_race-day-pacing,
+        kb:7-race-day-strategy_race-morning-preparation ;
+    kb:sourceCount 0 ;
+    schema:isPartOf kb:7-race-day-strategy_index ;
+    schema:name "Finishing the 5K Strong" ;
+    schema:wordCount 978 .
+
+kb:5-recovery-and-injury-prevention_sleep-and-performance a kb:HealthAdvice,
+        schema:Article ;
+    kb:linksTo kb:2-weekly-training-plan_long-run-day,
+        kb:2-weekly-training-plan_rest-and-recovery,
+        kb:3-speed-workouts_interval-training,
+        kb:5-recovery-and-injury-prevention_common-running-injuries,
+        kb:5-recovery-and-injury-prevention_index,
+        kb:5-recovery-and-injury-prevention_post-run-recovery,
+        kb:7-race-day-strategy_race-morning-preparation ;
+    kb:sourceCount 1 ;
+    schema:isPartOf kb:5-recovery-and-injury-prevention_index ;
+    schema:name "Sleep and Performance" ;
+    schema:wordCount 950 .
+
+kb:4-strength-and-mobility_strength-training-for-runners a kb:HealthAdvice,
+        schema:Article ;
+    kb:linksTo kb:1-running-basics_proper-running-form,
+        kb:2-weekly-training-plan_easy-run-days,
+        kb:2-weekly-training-plan_long-run-day,
+        kb:2-weekly-training-plan_speed-workouts,
+        kb:2-weekly-training-plan_training-overview,
+        kb:4-strength-and-mobility_core-training-for-running,
+        kb:4-strength-and-mobility_index,
+        kb:4-strength-and-mobility_mobility-and-flexibility,
+        kb:5-recovery-and-injury-prevention_common-running-injuries,
+        kb:5-recovery-and-injury-prevention_post-run-recovery ;
+    kb:sourceCount 0 ;
+    schema:isPartOf kb:4-strength-and-mobility_index ;
+    schema:name "Strength Training for Runners" ;
+    schema:wordCount 746 .
+
+kb:5-recovery-and-injury-prevention_common-running-injuries a kb:HealthAdvice,
+        schema:Article ;
+    kb:linksTo kb:2-weekly-training-plan_rest-and-recovery,
+        kb:2-weekly-training-plan_training-overview,
+        kb:4-strength-and-mobility_index,
+        kb:4-strength-and-mobility_mobility-and-flexibility,
+        kb:4-strength-and-mobility_strength-training-for-runners,
+        kb:5-recovery-and-injury-prevention_index,
+        kb:5-recovery-and-injury-prevention_post-run-recovery,
+        kb:5-recovery-and-injury-prevention_sleep-and-performance ;
+    kb:sourceCount 4 ;
+    schema:isPartOf kb:5-recovery-and-injury-prevention_index ;
+    schema:name "Common Running Injuries" ;
+    schema:wordCount 779 .
+
+kb:6-nutrition-and-hydration_hydration-for-runners a kb:HealthAdvice,
+        schema:Article ;
+    kb:linksTo kb:1-running-basics_understanding-running-pace,
+        kb:5-recovery-and-injury-prevention_post-run-recovery,
+        kb:6-nutrition-and-hydration_fueling-for-running,
+        kb:6-nutrition-and-hydration_index,
+        kb:6-nutrition-and-hydration_pre-and-post-run-nutrition,
+        kb:7-race-day-strategy_race-morning-preparation ;
+    kb:sourceCount 1 ;
+    schema:isPartOf kb:6-nutrition-and-hydration_index ;
+    schema:name "Hydration for Runners" ;
+    schema:wordCount 1010 .
+
+kb:6-nutrition-and-hydration_pre-and-post-run-nutrition a kb:HealthAdvice,
+        schema:Article ;
+    kb:linksTo kb:2-weekly-training-plan_easy-run-days,
+        kb:2-weekly-training-plan_long-run-day,
+        kb:3-speed-workouts_interval-training,
+        kb:3-speed-workouts_tempo-runs,
+        kb:5-recovery-and-injury-prevention_post-run-recovery,
+        kb:6-nutrition-and-hydration_fueling-for-running,
+        kb:6-nutrition-and-hydration_hydration-for-runners,
+        kb:6-nutrition-and-hydration_index,
+        kb:7-race-day-strategy_race-morning-preparation ;
+    kb:sourceCount 0 ;
+    schema:isPartOf kb:6-nutrition-and-hydration_index ;
+    schema:name "Pre and Post-Run Nutrition" ;
+    schema:wordCount 859 .
+
+kb:4-strength-and-mobility_mobility-and-flexibility a kb:HealthAdvice,
+        schema:Article ;
+    kb:linksTo kb:1-running-basics_proper-running-form,
+        kb:2-weekly-training-plan_training-overview,
+        kb:3-speed-workouts_interval-training,
+        kb:4-strength-and-mobility_core-training-for-running,
+        kb:4-strength-and-mobility_index,
+        kb:4-strength-and-mobility_strength-training-for-runners,
+        kb:5-recovery-and-injury-prevention_common-running-injuries,
+        kb:5-recovery-and-injury-prevention_post-run-recovery ;
+    kb:sourceCount 0 ;
+    schema:isPartOf kb:4-strength-and-mobility_index ;
+    schema:name "Mobility and Flexibility" ;
+    schema:wordCount 785 .
+
+kb:index a schema:WebSite ;
+    kb:linksTo kb:1-running-basics_building-aerobic-endurance,
+        kb:1-running-basics_index,
+        kb:1-running-basics_proper-running-form,
+        kb:1-running-basics_understanding-running-pace,
+        kb:2-weekly-training-plan_easy-run-days,
+        kb:2-weekly-training-plan_index,
+        kb:2-weekly-training-plan_long-run-day,
+        kb:2-weekly-training-plan_rest-and-recovery,
+        kb:2-weekly-training-plan_speed-workouts,
+        kb:2-weekly-training-plan_training-overview,
+        kb:3-speed-workouts_hill-repeats,
+        kb:3-speed-workouts_index,
+        kb:3-speed-workouts_interval-training,
+        kb:3-speed-workouts_tempo-runs,
+        kb:4-strength-and-mobility_core-training-for-running,
+        kb:4-strength-and-mobility_index,
+        kb:4-strength-and-mobility_mobility-and-flexibility,
+        kb:4-strength-and-mobility_strength-training-for-runners,
+        kb:5-recovery-and-injury-prevention_common-running-injuries,
+        kb:5-recovery-and-injury-prevention_index,
+        kb:5-recovery-and-injury-prevention_post-run-recovery,
+        kb:5-recovery-and-injury-prevention_sleep-and-performance,
+        kb:6-nutrition-and-hydration_fueling-for-running,
+        kb:6-nutrition-and-hydration_hydration-for-runners,
+        kb:6-nutrition-and-hydration_index,
+        kb:6-nutrition-and-hydration_pre-and-post-run-nutrition,
+        kb:7-race-day-strategy_finishing-the-5k-strong,
+        kb:7-race-day-strategy_index,
+        kb:7-race-day-strategy_race-day-pacing,
+        kb:7-race-day-strategy_race-morning-preparation,
+        kb:references_references ;
+    kb:sourceCount 2 ;
+    schema:name "5K Race Preparation Knowledge Base" ;
+    schema:wordCount 1023 .
+
+kb:3-speed-workouts_hill-repeats a schema:Article ;
+    kb:linksTo kb:1-running-basics_proper-running-form,
+        kb:1-running-basics_understanding-running-pace,
+        kb:2-weekly-training-plan_easy-run-days,
+        kb:2-weekly-training-plan_rest-and-recovery,
+        kb:2-weekly-training-plan_speed-workouts,
+        kb:3-speed-workouts_index,
+        kb:3-speed-workouts_interval-training,
+        kb:3-speed-workouts_tempo-runs,
+        kb:4-strength-and-mobility_index ;
+    kb:sourceCount 0 ;
+    schema:isPartOf kb:3-speed-workouts_index ;
+    schema:name "Hill Repeats" ;
+    schema:wordCount 534 .
+
+kb:7-race-day-strategy_race-day-pacing a schema:Article ;
+    kb:linksTo kb:1-running-basics_building-aerobic-endurance,
+        kb:1-running-basics_understanding-running-pace,
+        kb:3-speed-workouts_hill-repeats,
+        kb:3-speed-workouts_index,
+        kb:3-speed-workouts_interval-training,
+        kb:3-speed-workouts_tempo-runs,
+        kb:7-race-day-strategy_finishing-the-5k-strong,
+        kb:7-race-day-strategy_index,
+        kb:7-race-day-strategy_race-morning-preparation ;
+    kb:sourceCount 0 ;
+    schema:isPartOf kb:7-race-day-strategy_index ;
+    schema:name "Race Day Pacing" ;
+    schema:wordCount 936 .
+
+kb:7-race-day-strategy_race-morning-preparation a schema:Article ;
+    kb:linksTo kb:4-strength-and-mobility_mobility-and-flexibility,
+        kb:6-nutrition-and-hydration_hydration-for-runners,
+        kb:6-nutrition-and-hydration_pre-and-post-run-nutrition,
+        kb:7-race-day-strategy_finishing-the-5k-strong,
+        kb:7-race-day-strategy_index,
+        kb:7-race-day-strategy_race-day-pacing ;
+    kb:sourceCount 0 ;
+    schema:isPartOf kb:7-race-day-strategy_index ;
+    schema:name "Race Morning Preparation" ;
+    schema:wordCount 877 .
+
+kb:2-weekly-training-plan_training-overview a schema:Article ;
+    kb:linksTo kb:1-running-basics_building-aerobic-endurance,
+        kb:1-running-basics_index,
+        kb:1-running-basics_proper-running-form,
+        kb:1-running-basics_understanding-running-pace,
+        kb:2-weekly-training-plan_easy-run-days,
+        kb:2-weekly-training-plan_index,
+        kb:2-weekly-training-plan_long-run-day,
+        kb:2-weekly-training-plan_rest-and-recovery,
+        kb:2-weekly-training-plan_speed-workouts,
+        kb:3-speed-workouts_index,
+        kb:4-strength-and-mobility_index,
+        kb:5-recovery-and-injury-prevention_index,
+        kb:6-nutrition-and-hydration_index ;
+    kb:sourceCount 0 ;
+    schema:isPartOf kb:2-weekly-training-plan_index ;
+    schema:name "Training Overview" ;
+    schema:wordCount 1030 .
+
+kb:7-race-day-strategy_index a schema:CollectionPage ;
+    kb:linksTo kb:1-running-basics_building-aerobic-endurance,
+        kb:1-running-basics_index,
+        kb:1-running-basics_understanding-running-pace,
+        kb:2-weekly-training-plan_index,
+        kb:3-speed-workouts_index,
+        kb:5-recovery-and-injury-prevention_post-run-recovery,
+        kb:6-nutrition-and-hydration_index,
+        kb:7-race-day-strategy_finishing-the-5k-strong,
+        kb:7-race-day-strategy_race-day-pacing,
+        kb:7-race-day-strategy_race-morning-preparation,
+        kb:index ;
+    kb:sourceCount 0 ;
+    schema:name "7.Race Day Strategy" ;
+    schema:wordCount 769 .
+
+kb:1-running-basics_building-aerobic-endurance a kb:HealthAdvice,
+        schema:Article ;
+    kb:linksTo kb:1-running-basics_index,
+        kb:1-running-basics_proper-running-form,
+        kb:1-running-basics_understanding-running-pace,
+        kb:2-weekly-training-plan_easy-run-days,
+        kb:2-weekly-training-plan_index,
+        kb:2-weekly-training-plan_long-run-day,
+        kb:3-speed-workouts_hill-repeats,
+        kb:3-speed-workouts_interval-training,
+        kb:3-speed-workouts_tempo-runs,
+        kb:5-recovery-and-injury-prevention_index,
+        kb:6-nutrition-and-hydration_index,
+        kb:7-race-day-strategy_race-day-pacing ;
+    kb:sourceCount 1 ;
+    schema:isPartOf kb:1-running-basics_index ;
+    schema:name "Building Aerobic Endurance" ;
+    schema:wordCount 1161 .
+
+kb:2-weekly-training-plan_speed-workouts a schema:Article ;
+    kb:linksTo kb:1-running-basics_understanding-running-pace,
+        kb:2-weekly-training-plan_easy-run-days,
+        kb:2-weekly-training-plan_index,
+        kb:2-weekly-training-plan_long-run-day,
+        kb:2-weekly-training-plan_rest-and-recovery,
+        kb:2-weekly-training-plan_training-overview,
+        kb:3-speed-workouts_hill-repeats,
+        kb:3-speed-workouts_index,
+        kb:3-speed-workouts_interval-training,
+        kb:3-speed-workouts_tempo-runs,
+        kb:5-recovery-and-injury-prevention_index,
+        kb:7-race-day-strategy_race-day-pacing ;
+    kb:sourceCount 0 ;
+    schema:isPartOf kb:2-weekly-training-plan_index ;
+    schema:name "Speed Workouts" ;
+    schema:wordCount 621 .
+
+kb:HealthAdvice rdfs:label "Page that gives advice about the reader's body" .
+
+kb:1-running-basics_index a schema:CollectionPage ;
+    kb:linksTo kb:2-weekly-training-plan_index,
+        kb:3-speed-workouts_index,
+        kb:4-strength-and-mobility_index,
+        kb:5-recovery-and-injury-prevention_index,
+        kb:6-nutrition-and-hydration_index,
+        kb:7-race-day-strategy_index,
+        kb:index ;
+    kb:sourceCount 0 ;
+    schema:name "1.Running Basics" ;
+    schema:wordCount 607 .
+
+kb:1-running-basics_proper-running-form a schema:Article ;
+    kb:linksTo kb:1-running-basics_building-aerobic-endurance,
+        kb:1-running-basics_index,
+        kb:1-running-basics_understanding-running-pace,
+        kb:3-speed-workouts_interval-training,
+        kb:4-strength-and-mobility_index ;
+    kb:sourceCount 1 ;
+    schema:isPartOf kb:1-running-basics_index ;
+    schema:name "Proper Running Form" ;
+    schema:wordCount 891 .
+
+kb:2-weekly-training-plan_rest-and-recovery a kb:HealthAdvice,
+        schema:Article ;
+    kb:linksTo kb:2-weekly-training-plan_easy-run-days,
+        kb:2-weekly-training-plan_index,
+        kb:2-weekly-training-plan_long-run-day,
+        kb:2-weekly-training-plan_speed-workouts,
+        kb:2-weekly-training-plan_training-overview,
+        kb:5-recovery-and-injury-prevention_index,
+        kb:5-recovery-and-injury-prevention_sleep-and-performance,
+        kb:6-nutrition-and-hydration_index ;
+    kb:sourceCount 0 ;
+    schema:isPartOf kb:2-weekly-training-plan_index ;
+    schema:name "Rest and Recovery" ;
+    schema:wordCount 545 .
+
+kb:5-recovery-and-injury-prevention_post-run-recovery a kb:HealthAdvice,
+        schema:Article ;
+    kb:linksTo kb:2-weekly-training-plan_rest-and-recovery,
+        kb:4-strength-and-mobility_mobility-and-flexibility,
+        kb:5-recovery-and-injury-prevention_common-running-injuries,
+        kb:5-recovery-and-injury-prevention_index,
+        kb:5-recovery-and-injury-prevention_sleep-and-performance,
+        kb:6-nutrition-and-hydration_hydration-for-runners,
+        kb:6-nutrition-and-hydration_pre-and-post-run-nutrition ;
+    kb:sourceCount 0 ;
+    schema:isPartOf kb:5-recovery-and-injury-prevention_index ;
+    schema:name "Post-Run Recovery" ;
+    schema:wordCount 787 .
+
+kb:2-weekly-training-plan_easy-run-days a schema:Article ;
+    kb:linksTo kb:1-running-basics_building-aerobic-endurance,
+        kb:1-running-basics_proper-running-form,
+        kb:1-running-basics_understanding-running-pace,
+        kb:2-weekly-training-plan_index,
+        kb:2-weekly-training-plan_long-run-day,
+        kb:2-weekly-training-plan_rest-and-recovery,
+        kb:2-weekly-training-plan_speed-workouts,
+        kb:2-weekly-training-plan_training-overview,
+        kb:5-recovery-and-injury-prevention_index ;
+    kb:sourceCount 0 ;
+    schema:isPartOf kb:2-weekly-training-plan_index ;
+    schema:name "Easy Run Days" ;
+    schema:wordCount 616 .
+
+kb:3-speed-workouts_index a schema:CollectionPage ;
+    kb:linksTo kb:1-running-basics_index,
+        kb:1-running-basics_understanding-running-pace,
+        kb:2-weekly-training-plan_easy-run-days,
+        kb:2-weekly-training-plan_index,
+        kb:2-weekly-training-plan_long-run-day,
+        kb:2-weekly-training-plan_speed-workouts,
+        kb:3-speed-workouts_hill-repeats,
+        kb:3-speed-workouts_interval-training,
+        kb:3-speed-workouts_tempo-runs,
+        kb:4-strength-and-mobility_index,
+        kb:5-recovery-and-injury-prevention_index,
+        kb:index ;
+    kb:sourceCount 0 ;
+    schema:name "3.Speed Workouts" ;
+    schema:wordCount 422 .
+
+kb:3-speed-workouts_tempo-runs a schema:Article ;
+    kb:linksTo kb:1-running-basics_building-aerobic-endurance,
+        kb:1-running-basics_understanding-running-pace,
+        kb:2-weekly-training-plan_easy-run-days,
+        kb:2-weekly-training-plan_long-run-day,
+        kb:2-weekly-training-plan_speed-workouts,
+        kb:3-speed-workouts_hill-repeats,
+        kb:3-speed-workouts_index,
+        kb:3-speed-workouts_interval-training,
+        kb:7-race-day-strategy_race-day-pacing ;
+    kb:sourceCount 0 ;
+    schema:isPartOf kb:3-speed-workouts_index ;
+    schema:name "Tempo Runs" ;
+    schema:wordCount 451 .
+
+kb:1-running-basics_understanding-running-pace a schema:Article ;
+    kb:linksTo kb:1-running-basics_building-aerobic-endurance,
+        kb:1-running-basics_index,
+        kb:1-running-basics_proper-running-form,
+        kb:2-weekly-training-plan_easy-run-days,
+        kb:2-weekly-training-plan_index,
+        kb:3-speed-workouts_index,
+        kb:3-speed-workouts_interval-training,
+        kb:3-speed-workouts_tempo-runs,
+        kb:5-recovery-and-injury-prevention_index,
+        kb:7-race-day-strategy_race-day-pacing ;
+    kb:sourceCount 0 ;
+    schema:isPartOf kb:1-running-basics_index ;
+    schema:name "Understanding Running Pace" ;
+    schema:wordCount 1159 .
+
+kb:2-weekly-training-plan_long-run-day a schema:Article ;
+    kb:linksTo kb:1-running-basics_building-aerobic-endurance,
+        kb:1-running-basics_understanding-running-pace,
+        kb:2-weekly-training-plan_easy-run-days,
+        kb:2-weekly-training-plan_index,
+        kb:2-weekly-training-plan_rest-and-recovery,
+        kb:2-weekly-training-plan_speed-workouts,
+        kb:2-weekly-training-plan_training-overview,
+        kb:5-recovery-and-injury-prevention_post-run-recovery,
+        kb:6-nutrition-and-hydration_index,
+        kb:7-race-day-strategy_race-day-pacing ;
+    kb:sourceCount 0 ;
+    schema:isPartOf kb:2-weekly-training-plan_index ;
+    schema:name "Long Run Day" ;
+    schema:wordCount 614 .
+
+kb:4-strength-and-mobility_index a schema:CollectionPage ;
+    kb:linksTo kb:1-running-basics_index,
+        kb:2-weekly-training-plan_index,
+        kb:4-strength-and-mobility_core-training-for-running,
+        kb:4-strength-and-mobility_mobility-and-flexibility,
+        kb:4-strength-and-mobility_strength-training-for-runners,
+        kb:5-recovery-and-injury-prevention_index,
+        kb:index ;
+    kb:sourceCount 0 ;
+    schema:name "4.Strength and Mobility" ;
+    schema:wordCount 532 .
+
+kb:6-nutrition-and-hydration_index a schema:CollectionPage ;
+    kb:linksTo kb:2-weekly-training-plan_index,
+        kb:2-weekly-training-plan_long-run-day,
+        kb:3-speed-workouts_interval-training,
+        kb:3-speed-workouts_tempo-runs,
+        kb:5-recovery-and-injury-prevention_index,
+        kb:5-recovery-and-injury-prevention_post-run-recovery,
+        kb:6-nutrition-and-hydration_fueling-for-running,
+        kb:6-nutrition-and-hydration_hydration-for-runners,
+        kb:6-nutrition-and-hydration_pre-and-post-run-nutrition,
+        kb:7-race-day-strategy_index,
+        kb:7-race-day-strategy_race-morning-preparation,
+        kb:index ;
+    kb:sourceCount 0 ;
+    schema:name "6.Nutrition and Hydration" ;
+    schema:wordCount 800 .
+
+kb:3-speed-workouts_interval-training a schema:Article ;
+    kb:linksTo kb:1-running-basics_building-aerobic-endurance,
+        kb:1-running-basics_proper-running-form,
+        kb:1-running-basics_understanding-running-pace,
+        kb:2-weekly-training-plan_easy-run-days,
+        kb:2-weekly-training-plan_rest-and-recovery,
+        kb:2-weekly-training-plan_speed-workouts,
+        kb:3-speed-workouts_hill-repeats,
+        kb:3-speed-workouts_index,
+        kb:3-speed-workouts_tempo-runs ;
+    kb:sourceCount 0 ;
+    schema:isPartOf kb:3-speed-workouts_index ;
+    schema:name "Interval Training" ;
+    schema:wordCount 547 .
+
+kb:5-recovery-and-injury-prevention_index a schema:CollectionPage ;
+    kb:linksTo kb:2-weekly-training-plan_index,
+        kb:2-weekly-training-plan_rest-and-recovery,
+        kb:4-strength-and-mobility_index,
+        kb:5-recovery-and-injury-prevention_common-running-injuries,
+        kb:5-recovery-and-injury-prevention_post-run-recovery,
+        kb:5-recovery-and-injury-prevention_sleep-and-performance,
+        kb:6-nutrition-and-hydration_index,
+        kb:index ;
+    kb:sourceCount 0 ;
+    schema:name "5.Recovery and Injury Prevention" ;
+    schema:wordCount 499 .
+
+kb:2-weekly-training-plan_index a schema:CollectionPage ;
+    kb:linksTo kb:1-running-basics_building-aerobic-endurance,
+        kb:1-running-basics_index,
+        kb:1-running-basics_proper-running-form,
+        kb:1-running-basics_understanding-running-pace,
+        kb:2-weekly-training-plan_easy-run-days,
+        kb:2-weekly-training-plan_long-run-day,
+        kb:2-weekly-training-plan_rest-and-recovery,
+        kb:2-weekly-training-plan_speed-workouts,
+        kb:2-weekly-training-plan_training-overview,
+        kb:3-speed-workouts_hill-repeats,
+        kb:3-speed-workouts_index,
+        kb:3-speed-workouts_interval-training,
+        kb:3-speed-workouts_tempo-runs,
+        kb:4-strength-and-mobility_index,
+        kb:5-recovery-and-injury-prevention_index,
+        kb:6-nutrition-and-hydration_index,
+        kb:7-race-day-strategy_index,
+        kb:index ;
+    kb:sourceCount 0 ;
+    schema:name "2.Weekly Training Plan" ;
+    schema:wordCount 849 .
+

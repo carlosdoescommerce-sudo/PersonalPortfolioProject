@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- head:start -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/notes/le-intel-readiness.html">
   <meta property="og:type" content="article">
@@ -113,6 +113,12 @@
     });
   }</code></pre>
           <p class="code-from">From <a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/readiness.js" target="_blank" rel="noopener">js/readiness.js</a></p>
+          <h3 class="brief-heading">Asking for a counterexample</h3>
+          <p>The solver is given two people who are the same except that the second has more of something. It is asked to find a case where the second one is further from qualifying. “No such case” is the proof.</p>
+          <pre class="code-block" tabindex="0"><code>better = {"more full-time work": And(q.full &gt;= p.full, q.part == p.part, q.school == p.school, q.field == p.field, q.cert == p.cert),
+...
+m = find(p.sane, q.sane, step, short(role, q, generous) &gt; short(role, p, generous))</code></pre>
+          <p class="code-from">From <a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/readiness_proofs.py" target="_blank" rel="noopener">analysis/readiness_proofs.py</a></p>
         </div>
       </section>
 
@@ -124,6 +130,8 @@
             <li>Cases read straight from each description are tested by hand: a bachelor’s plus two years, six years with no degree, a master’s with none.</li>
             <li>3,240 combinations of school, field, certificate and years are checked. More experience must never hurt, and the careful reading must never be easier than the generous one.</li>
             <li>The downloaded worksheet repeats the source link and the date the rules were read.</li>
+            <li>33 claims are proved with Z3 for the three jobs, for any number of years. The first version broke 3 of them.</li>
+            <li>The code is compared with the logic on 6,480 combinations of answers.</li>
           </ul>
         </div>
       </section>
@@ -137,6 +145,7 @@
             <li>Reserve years count as zero in the careful reading. That is harsh on purpose, so nobody is surprised later.</li>
             <li>Only three jobs, because every rule was read by hand. A wrong rule is worse than a missing one.</li>
             <li>Nothing is saved or sent. A person’s work history stays on their screen.</li>
+            <li>“Every way to get there” leaves out any set of credentials that adds a step and saves no time.</li>
           </ul>
         </div>
       </section>
@@ -145,13 +154,25 @@
         <div class="case-section-label"><span>5</span><p>Files</p></div>
         <div class="case-section-content">
           <h2 id="files-title">Read it or run it</h2>
-<div class="table-scroll" tabindex="0" role="region" aria-label="Files, scrollable table"><table class="data-table text-table"><thead><tr><th scope="col">File</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/readiness.js" target="_blank" rel="noopener">js/readiness.js</a></th><td>The rules and both readings</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/readiness-app.js" target="_blank" rel="noopener">js/readiness-app.js</a></th><td>The page</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/tests/readiness.test.js" target="_blank" rel="noopener">tests/readiness.test.js</a></th><td>The tests</td></tr></tbody></table></div>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Files, scrollable table"><table class="data-table text-table"><thead><tr><th scope="col">File</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/readiness.js" target="_blank" rel="noopener">js/readiness.js</a></th><td>The rules and both readings</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/readiness-app.js" target="_blank" rel="noopener">js/readiness-app.js</a></th><td>The page</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/tests/readiness.test.js" target="_blank" rel="noopener">tests/readiness.test.js</a></th><td>The tests</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/readiness_proofs.py" target="_blank" rel="noopener">analysis/readiness_proofs.py</a></th><td>The job rules as logic, and the proofs</td></tr></tbody></table></div>
           <h3 class="brief-heading">Run it</h3>
           <pre class="code-block" tabindex="0"><code>git clone https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject
 cd PersonalPortfolioProject
 node --test tests/readiness.test.js
 python3 -m http.server 8000
-# then open http://localhost:8000/le-intel-readiness.html</code></pre>
+# then open http://localhost:8000/le-intel-readiness.html
+python analysis/readiness_proofs.py      # needs z3-solver</code></pre>
+        </div>
+      </section>
+
+      <section class="case-section" id="references" aria-labelledby="references-title">
+        <div class="case-section-label"><span>6</span><p>References</p></div>
+        <div class="case-section-content">
+          <h2 id="references-title">What the methods rest on</h2>
+          <ul class="brief-list">
+            <li><a class="inline-link" href="https://doi.org/10.1007/978-3-540-78800-3_24" target="_blank" rel="noopener">de Moura and Bjørner, Z3: An Efficient SMT Solver, TACAS, 2008</a>. The solver behind the proofs.</li>
+            <li><a class="inline-link" href="https://services.austintexas.gov/hr/jobdesc/jobrptdesc.cfm?codeid=2789" target="_blank" rel="noopener">City of Austin, Crime Intelligence Analyst job description</a>. The rules that were written as logic.</li>
+          </ul>
         </div>
       </section>
 

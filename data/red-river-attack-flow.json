@@ -1,0 +1,364 @@
+{
+ "type": "bundle",
+ "id": "bundle--a9b3095d-8b4b-5ce6-9fcb-32354111430b",
+ "objects": [
+  {
+   "type": "extension-definition",
+   "id": "extension-definition--fb9c968a-745b-4ade-9b25-c324172197f4",
+   "spec_version": "2.1",
+   "name": "Attack Flow",
+   "description": "Extends STIX 2.1 with features to create Attack Flows.",
+   "created": "2022-08-02T19:34:35.143Z",
+   "modified": "2022-08-02T19:34:35.143Z",
+   "created_by_ref": "identity--d673f8cb-c168-42da-8ed4-0cb26725f86c",
+   "schema": "https://center-for-threat-informed-defense.github.io/attack-flow/stix/attack-flow-schema-2.0.0.json",
+   "version": "2.0.0",
+   "extension_types": [
+    "new-sdo"
+   ]
+  },
+  {
+   "type": "identity",
+   "spec_version": "2.1",
+   "id": "identity--d673f8cb-c168-42da-8ed4-0cb26725f86c",
+   "created": "2022-08-02T19:34:35.143Z",
+   "modified": "2022-08-02T19:34:35.143Z",
+   "name": "MITRE Center for Threat-Informed Defense",
+   "identity_class": "organization"
+  },
+  {
+   "type": "identity",
+   "spec_version": "2.1",
+   "id": "identity--599b4796-08a9-5237-82cb-498ea8ab9256",
+   "created": "2026-12-31T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "name": "Carlos Gomez portfolio",
+   "identity_class": "individual"
+  },
+  {
+   "type": "attack-flow",
+   "spec_version": "2.1",
+   "id": "attack-flow--74398845-f539-539b-b0d1-013fa5c1d049",
+   "created": "2026-12-31T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "created_by_ref": "identity--599b4796-08a9-5237-82cb-498ea8ab9256",
+   "name": "Red River break-in",
+   "description": "Fictional case. Times were converted from the company's local time, taken as US Central.",
+   "scope": "incident",
+   "start_refs": [
+    "attack-action--1b650f85-0c8b-5719-bc48-617639229758"
+   ],
+   "extensions": {
+    "extension-definition--fb9c968a-745b-4ade-9b25-c324172197f4": {
+     "extension_type": "new-sdo"
+    }
+   }
+  },
+  {
+   "type": "attack-action",
+   "spec_version": "2.1",
+   "id": "attack-action--1b650f85-0c8b-5719-bc48-617639229758",
+   "created": "2026-12-31T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "created_by_ref": "identity--599b4796-08a9-5237-82cb-498ea8ab9256",
+   "name": "Password spray",
+   "technique_id": "T1110.003",
+   "description": "One address, 203.0.113.44, tried 19 accounts.",
+   "execution_start": "2026-10-16T04:06:01.000Z",
+   "asset_refs": [
+    "attack-asset--ea900e73-0ec6-5b3e-b07b-e72a79014e2f"
+   ],
+   "effect_refs": [
+    "attack-condition--bd9d08f4-085e-50eb-a381-e3d5dae1dfbc"
+   ],
+   "execution_end": "2026-10-16T04:22:59.000Z",
+   "extensions": {
+    "extension-definition--fb9c968a-745b-4ade-9b25-c324172197f4": {
+     "extension_type": "new-sdo"
+    }
+   }
+  },
+  {
+   "type": "attack-action",
+   "spec_version": "2.1",
+   "id": "attack-action--45495270-c909-5243-a061-670345f34a36",
+   "created": "2026-12-31T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "created_by_ref": "identity--599b4796-08a9-5237-82cb-498ea8ab9256",
+   "name": "Sign in with a guessed password",
+   "technique_id": "T1078",
+   "description": "n.grady's password worked and no second step was asked for.",
+   "execution_start": "2026-10-16T04:22:59.000Z",
+   "asset_refs": [
+    "attack-asset--bc98db18-b32b-5805-b279-bd9f798e6325"
+   ],
+   "effect_refs": [
+    "attack-condition--6efb7889-934c-5138-b8d9-8df7babe4838"
+   ],
+   "extensions": {
+    "extension-definition--fb9c968a-745b-4ade-9b25-c324172197f4": {
+     "extension_type": "new-sdo"
+    }
+   }
+  },
+  {
+   "type": "attack-action",
+   "spec_version": "2.1",
+   "id": "attack-action--a15216a2-e3ea-5ada-82bf-e7b6a249cf02",
+   "created": "2026-12-31T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "created_by_ref": "identity--599b4796-08a9-5237-82cb-498ea8ab9256",
+   "name": "Forward mail to an outside address",
+   "technique_id": "T1114.003",
+   "description": "A new inbox rule copied mail to archive@mailbox.example and deleted it.",
+   "execution_start": "2026-10-16T04:27:40.000Z",
+   "asset_refs": [
+    "attack-asset--bc98db18-b32b-5805-b279-bd9f798e6325"
+   ],
+   "extensions": {
+    "extension-definition--fb9c968a-745b-4ade-9b25-c324172197f4": {
+     "extension_type": "new-sdo"
+    }
+   }
+  },
+  {
+   "type": "attack-action",
+   "spec_version": "2.1",
+   "id": "attack-action--d41822b5-63ef-5169-ae76-7e6c8586ec14",
+   "created": "2026-12-31T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "created_by_ref": "identity--599b4796-08a9-5237-82cb-498ea8ab9256",
+   "name": "Download files from the cloud",
+   "technique_id": "T1530",
+   "description": "31 files, including customers.csv, in about nine minutes.",
+   "execution_start": "2026-10-16T04:38:50.000Z",
+   "asset_refs": [
+    "attack-asset--900f4e3f-e766-5d0e-ac5f-33c2b23ec7b0",
+    "attack-asset--1348d0a0-0524-5045-8b90-0093d3728483"
+   ],
+   "extensions": {
+    "extension-definition--fb9c968a-745b-4ade-9b25-c324172197f4": {
+     "extension_type": "new-sdo"
+    }
+   }
+  },
+  {
+   "type": "attack-action",
+   "spec_version": "2.1",
+   "id": "attack-action--d42d4289-49e8-5263-b3d0-46ce9a9b0084",
+   "created": "2026-12-31T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "created_by_ref": "identity--599b4796-08a9-5237-82cb-498ea8ab9256",
+   "name": "Plant a disguised shortcut",
+   "technique_id": "T1080",
+   "description": "Price list Q4.pdf.lnk uploaded to a shared folder.",
+   "execution_start": "2026-10-16T04:51:06.000Z",
+   "asset_refs": [
+    "attack-asset--900f4e3f-e766-5d0e-ac5f-33c2b23ec7b0"
+   ],
+   "effect_refs": [
+    "attack-condition--6351757c-d3d4-5523-a2ce-87698a000a24"
+   ],
+   "extensions": {
+    "extension-definition--fb9c968a-745b-4ade-9b25-c324172197f4": {
+     "extension_type": "new-sdo"
+    }
+   }
+  },
+  {
+   "type": "attack-action",
+   "spec_version": "2.1",
+   "id": "attack-action--57257fba-745a-579e-b173-7cfb86c1dd4e",
+   "created": "2026-12-31T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "created_by_ref": "identity--599b4796-08a9-5237-82cb-498ea8ab9256",
+   "name": "Open the shortcut",
+   "technique_id": "T1204.002",
+   "description": "n.grady opened it. PowerShell started with no window.",
+   "execution_start": "2026-10-16T14:52:18.000Z",
+   "asset_refs": [
+    "attack-asset--95a81301-279c-5f16-9b87-3807bead1665"
+   ],
+   "effect_refs": [
+    "attack-action--8407e7e7-155b-56da-ba60-27c252a8deb1"
+   ],
+   "extensions": {
+    "extension-definition--fb9c968a-745b-4ade-9b25-c324172197f4": {
+     "extension_type": "new-sdo"
+    }
+   }
+  },
+  {
+   "type": "attack-action",
+   "spec_version": "2.1",
+   "id": "attack-action--8407e7e7-155b-56da-ba60-27c252a8deb1",
+   "created": "2026-12-31T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "created_by_ref": "identity--599b4796-08a9-5237-82cb-498ea8ab9256",
+   "name": "Create a scheduled task",
+   "technique_id": "T1053.005",
+   "description": "RedRiver Sync runs a script every 30 minutes.",
+   "execution_start": "2026-10-16T14:52:24.000Z",
+   "asset_refs": [
+    "attack-asset--95a81301-279c-5f16-9b87-3807bead1665"
+   ],
+   "effect_refs": [
+    "attack-action--44ac6768-0b41-5aa3-9d29-5fb0505097d0"
+   ],
+   "extensions": {
+    "extension-definition--fb9c968a-745b-4ade-9b25-c324172197f4": {
+     "extension_type": "new-sdo"
+    }
+   }
+  },
+  {
+   "type": "attack-action",
+   "spec_version": "2.1",
+   "id": "attack-action--44ac6768-0b41-5aa3-9d29-5fb0505097d0",
+   "created": "2026-12-31T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "created_by_ref": "identity--599b4796-08a9-5237-82cb-498ea8ab9256",
+   "name": "Send data out in DNS lookups",
+   "technique_id": "T1048.003",
+   "description": "130 lookups to sync-cdn.example carried 3,880 bytes.",
+   "execution_start": "2026-10-16T15:12:00.000Z",
+   "asset_refs": [
+    "attack-asset--1348d0a0-0524-5045-8b90-0093d3728483"
+   ],
+   "execution_end": "2026-10-16T15:27:50.000Z",
+   "extensions": {
+    "extension-definition--fb9c968a-745b-4ade-9b25-c324172197f4": {
+     "extension_type": "new-sdo"
+    }
+   }
+  },
+  {
+   "type": "attack-condition",
+   "spec_version": "2.1",
+   "id": "attack-condition--bd9d08f4-085e-50eb-a381-e3d5dae1dfbc",
+   "created": "2026-12-31T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "created_by_ref": "identity--599b4796-08a9-5237-82cb-498ea8ab9256",
+   "description": "The account has no second sign-in step.",
+   "on_true_refs": [
+    "attack-action--45495270-c909-5243-a061-670345f34a36"
+   ],
+   "extensions": {
+    "extension-definition--fb9c968a-745b-4ade-9b25-c324172197f4": {
+     "extension_type": "new-sdo"
+    }
+   }
+  },
+  {
+   "type": "attack-condition",
+   "spec_version": "2.1",
+   "id": "attack-condition--6efb7889-934c-5138-b8d9-8df7babe4838",
+   "created": "2026-12-31T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "created_by_ref": "identity--599b4796-08a9-5237-82cb-498ea8ab9256",
+   "description": "The attacker can use the mailbox and the shared files.",
+   "on_true_refs": [
+    "attack-action--a15216a2-e3ea-5ada-82bf-e7b6a249cf02",
+    "attack-action--d41822b5-63ef-5169-ae76-7e6c8586ec14",
+    "attack-action--d42d4289-49e8-5263-b3d0-46ce9a9b0084"
+   ],
+   "extensions": {
+    "extension-definition--fb9c968a-745b-4ade-9b25-c324172197f4": {
+     "extension_type": "new-sdo"
+    }
+   }
+  },
+  {
+   "type": "attack-condition",
+   "spec_version": "2.1",
+   "id": "attack-condition--6351757c-d3d4-5523-a2ce-87698a000a24",
+   "created": "2026-12-31T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "created_by_ref": "identity--599b4796-08a9-5237-82cb-498ea8ab9256",
+   "description": "The shared folder has copied the shortcut to RR-WS34 and RR-WS45.",
+   "on_true_refs": [
+    "attack-action--57257fba-745a-579e-b173-7cfb86c1dd4e"
+   ],
+   "extensions": {
+    "extension-definition--fb9c968a-745b-4ade-9b25-c324172197f4": {
+     "extension_type": "new-sdo"
+    }
+   }
+  },
+  {
+   "type": "attack-asset",
+   "spec_version": "2.1",
+   "id": "attack-asset--ea900e73-0ec6-5b3e-b07b-e72a79014e2f",
+   "created": "2026-12-31T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "created_by_ref": "identity--599b4796-08a9-5237-82cb-498ea8ab9256",
+   "name": "19 staff accounts",
+   "description": "The attacker had the list of names. How is not known.",
+   "extensions": {
+    "extension-definition--fb9c968a-745b-4ade-9b25-c324172197f4": {
+     "extension_type": "new-sdo"
+    }
+   }
+  },
+  {
+   "type": "attack-asset",
+   "spec_version": "2.1",
+   "id": "attack-asset--bc98db18-b32b-5805-b279-bd9f798e6325",
+   "created": "2026-12-31T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "created_by_ref": "identity--599b4796-08a9-5237-82cb-498ea8ab9256",
+   "name": "n.grady's mailbox",
+   "description": "One password, no second step.",
+   "extensions": {
+    "extension-definition--fb9c968a-745b-4ade-9b25-c324172197f4": {
+     "extension_type": "new-sdo"
+    }
+   }
+  },
+  {
+   "type": "attack-asset",
+   "spec_version": "2.1",
+   "id": "attack-asset--900f4e3f-e766-5d0e-ac5f-33c2b23ec7b0",
+   "created": "2026-12-31T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "created_by_ref": "identity--599b4796-08a9-5237-82cb-498ea8ab9256",
+   "name": "Shared company files",
+   "description": "Any signed-in user could add any type of file.",
+   "extensions": {
+    "extension-definition--fb9c968a-745b-4ade-9b25-c324172197f4": {
+     "extension_type": "new-sdo"
+    }
+   }
+  },
+  {
+   "type": "attack-asset",
+   "spec_version": "2.1",
+   "id": "attack-asset--95a81301-279c-5f16-9b87-3807bead1665",
+   "created": "2026-12-31T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "created_by_ref": "identity--599b4796-08a9-5237-82cb-498ea8ab9256",
+   "name": "RR-WS34",
+   "description": "n.grady's office PC.",
+   "extensions": {
+    "extension-definition--fb9c968a-745b-4ade-9b25-c324172197f4": {
+     "extension_type": "new-sdo"
+    }
+   }
+  },
+  {
+   "type": "attack-asset",
+   "spec_version": "2.1",
+   "id": "attack-asset--1348d0a0-0524-5045-8b90-0093d3728483",
+   "created": "2026-12-31T00:00:00.000Z",
+   "modified": "2026-12-31T00:00:00.000Z",
+   "created_by_ref": "identity--599b4796-08a9-5237-82cb-498ea8ab9256",
+   "name": "Customer list",
+   "description": "110 business customers, with regions and credit limits.",
+   "extensions": {
+    "extension-definition--fb9c968a-745b-4ade-9b25-c324172197f4": {
+     "extension_type": "new-sdo"
+    }
+   }
+  }
+ ]
+}

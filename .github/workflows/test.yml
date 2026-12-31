@@ -33,6 +33,35 @@ jobs:
       - run: python analysis/verify_sigma.py
       - run: python analysis/verify_role_match.py
       - run: python analysis/audit_knowledge_base.py
+  deeper:
+    # Proofs and comparisons with outside tools. Each one rebuilds its results, and the last step fails if any file changed.
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements-extra.txt
+      - run: python analysis/kql_vs_duckdb.py
+      - run: python analysis/readiness_proofs.py
+      - run: python analysis/red_river_flow.py
+      - run: python analysis/kb_graph.py
+      - run: python analysis/make_sbom.py
+      - run: npm install --no-save --ignore-scripts bridge.js@2.10.0 @kusto/language-service-next@12.4.1 yaml@2.9.1
+      - run: node analysis/check_kql.js
+      - name: PostgreSQL rules
+        run: |
+          sudo systemctl start postgresql
+          sudo -u postgres createuser --superuser runner
+          createdb runner
+          python analysis/records/test_schema.py
+      - run: git diff --exit-code -- data ':!data/records-schema.json'
   site:
     runs-on: ubuntu-latest
     timeout-minutes: 25

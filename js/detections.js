@@ -134,12 +134,72 @@ OfficeActivity
     }
   ];
 
+  // Hunting queries: questions to explore with, not alerts. They use the harder parts of the language.
+  const HUNTS = [
+    {
+      id: "story", name: "One user’s whole story",
+      why: "Puts three logs on one timeline. union stacks the tables, withsource says which log each row came from, and the lookup adds the owner of each address in the office.",
+      query: `let Who = "n.grady@redriver.example";
+let Asks = DnsEvents
+| join kind=inner (Assets | where Owner == Who) on $left.ClientIP == $right.IPAddress
+| summarize Lookups = count(), arg_min(TimeGenerated, Name) by bin(TimeGenerated, 1h)
+| where Lookups > 40
+| project TimeGenerated, What = strcat(Lookups, " lookups in an hour, starting with ", Name), From = "office PC";
+union withsource = Log
+    (SigninLogs | where UserPrincipalName == Who and TimeGenerated > datetime(2026-10-15 22:00)
+    | project TimeGenerated, What = strcat("Sign-in, result ", ResultType, ", ", AppDisplayName), From = IPAddress),
+    (OfficeActivity | where UserId == Who and TimeGenerated > datetime(2026-10-15 22:00)
+    | summarize Items = make_set(OfficeObjectId), TimeGenerated = min(TimeGenerated) by Operation, ClientIP
+    | project TimeGenerated, What = strcat(Operation, " x", array_length(Items)), From = ClientIP),
+    Asks
+| order by TimeGenerated asc
+| project TimeGenerated, What, From`
+    },
+    {
+      id: "rhythm", name: "Lookups with a machine’s rhythm",
+      why: "People browse in bursts. Programs repeat. This sorts each computer’s lookups by site, uses prev() to measure the gap to the one before, and compares the spread of the gaps with their average. A low number means a steady beat. The steadiest one here is a printer, so rhythm is a reason to look and not proof.",
+      query: `DnsEvents
+| extend Domain = extract(@"([^.]+\.[^.]+)$", 1, Name)
+| order by ClientIP asc, Domain asc, TimeGenerated asc
+| extend Gap = iff(prev(ClientIP) == ClientIP and prev(Domain) == Domain, (TimeGenerated - prev(TimeGenerated)) / 1s, real(null))
+| where isnotnull(Gap)
+| summarize Lookups = count(), AverageGap = avg(Gap), Spread = stdev(Gap) by ClientIP, Domain
+| where Lookups >= 20
+| extend Unevenness = round(Spread / AverageGap, 2)
+| top 10 by Unevenness asc`
+    },
+    {
+      id: "newplace", name: "First sign-in from a new place",
+      why: "arg_min keeps the earliest successful sign-in for each person and address, with every other column. Pairs first seen after the cut-off are new. Sorting by the kind of sign-in puts the ones without MFA on top, and the stolen account is the first row.",
+      query: `let CutOff = datetime(2026-10-15 20:00);
+SigninLogs
+| where ResultType == "0"
+| summarize Times = count(), arg_min(TimeGenerated, *) by UserPrincipalName, IPAddress
+| where TimeGenerated >= CutOff
+| extend NoMfa = AuthenticationRequirement == "singleFactorAuthentication"
+| project UserPrincipalName, IPAddress, TimeGenerated, Times, AppDisplayName, NoMfa
+| order by NoMfa desc, TimeGenerated asc`
+    },
+    {
+      id: "baseline", name: "Failures per hour against normal",
+      why: "make-series fills in the quiet hours with zeros. The query then compares each hour with that address’s own average, so a sudden jump stands out even when the total is small.",
+      query: `SigninLogs
+| make-series Failed = countif(ResultType != "0") default = 0 on TimeGenerated
+    from datetime(2026-10-12) to datetime(2026-10-17) step 1h by IPAddress
+| mv-expand TimeGenerated to typeof(datetime), Failed to typeof(long)
+| summarize Hours = count(), Average = avg(Failed), Worst = max(Failed), arg_max(Failed, TimeGenerated) by IPAddress
+| where Worst >= 5
+| project IPAddress, WorstHour = TimeGenerated, Worst, Average, TimesNormal = round(Worst / Average, 1)
+| order by Worst desc`
+    }
+  ];
+
   // Compares what a rule found with what it should have found.
   function check(rule, table) {
     const found = [...new Set(table.rows.map((r) => r[rule.key]))];
     const hits = found.filter((f) => rule.expect.includes(f)).length;
     return { found, hits, extra: found.length - hits, missed: rule.expect.length - hits, pass: hits === rule.expect.length && found.length === hits };
   }
-  const api = { RULES, check };
+  const api = { RULES, HUNTS, check };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.Detections = api;
 })(typeof self !== "undefined" ? self : this);

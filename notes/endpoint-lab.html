@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- head:start -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/notes/endpoint-lab.html">
   <meta property="og:type" content="article">
@@ -121,6 +121,11 @@
     });
   }</code></pre>
           <p class="code-from">From <a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/sigma.js" target="_blank" rel="noopener">js/sigma.js</a></p>
+          <h3 class="brief-heading">How surprising is this pair?</h3>
+          <p>The score is the number of bits of surprise in seeing this child start from this parent. A pair nobody has seen falls back on how common the child is anywhere, so a rare program from a busy parent scores highest.</p>
+          <pre class="code-block" tabindex="0"><code>const common = ((child.get(c) || 0) + 0.5) / (total + 0.5 * (child.size + 1));
+return -Math.log2(((pair.get(`${p}&gt;${c}`) || 0) + strength * common) / ((parent.get(p) || 0) + strength));</code></pre>
+          <p class="code-from">From <a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/habits.js" target="_blank" rel="noopener">js/habits.js</a></p>
         </div>
       </section>
 
@@ -134,6 +139,8 @@
             <li>Tests cover the modifiers, brackets, “all of” and “not”, plus misspelled names, which must give an error and not a silent miss.</li>
             <li>The 130 DNS events are copied from the packet capture by script. A test confirms the two files list the same names.</li>
             <li>Each kept rule must find exactly the PCs it should, with none extra.</li>
+            <li>Each normal computer is scored by a model that never saw it, and the alert line is set only on those scores.</li>
+            <li>Because a long recording can cross any line by accident, the number expected by luck is worked out for every row.</li>
           </ul>
         </div>
       </section>
@@ -147,6 +154,7 @@
             <li>Events are JSON for easy reading. Sysmon itself writes to the Windows event log as XML.</li>
             <li>The first draft of the PowerShell rule stays in the project, so a reader can see what it got wrong.</li>
             <li>The encoded command points at a script that does not exist. Nothing on this page can run anything.</li>
+            <li>Version numbers and random names are replaced with # before counting, or every update would look new.</li>
           </ul>
         </div>
       </section>
@@ -155,7 +163,7 @@
         <div class="case-section-label"><span>5</span><p>Files</p></div>
         <div class="case-section-content">
           <h2 id="files-title">Read it or run it</h2>
-<div class="table-scroll" tabindex="0" role="region" aria-label="Files, scrollable table"><table class="data-table text-table"><thead><tr><th scope="col">File</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/endpoint.js" target="_blank" rel="noopener">js/endpoint.js</a></th><td>Tree, decoder and stacking</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/sigma.js" target="_blank" rel="noopener">js/sigma.js</a></th><td>The Sigma engine</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/tree/main/detections/sigma" target="_blank" rel="noopener">detections/sigma</a></th><td>The six rules</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/sigma-variations.js" target="_blank" rel="noopener">js/sigma-variations.js</a></th><td>The eight changed attacks</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/endpoint-lab.js" target="_blank" rel="noopener">js/endpoint-lab.js</a></th><td>The page</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/make_endpoint_log.py" target="_blank" rel="noopener">analysis/make_endpoint_log.py</a></th><td>Builds the log</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/verify_sigma.py" target="_blank" rel="noopener">analysis/verify_sigma.py</a></th><td>Checks and converts the rules</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/tests/endpoint.test.js" target="_blank" rel="noopener">tests/endpoint.test.js</a></th><td>Automated tests</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/data/endpoint-log.json" target="_blank" rel="noopener">data/endpoint-log.json</a></th><td>The log</td></tr></tbody></table></div>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Files, scrollable table"><table class="data-table text-table"><thead><tr><th scope="col">File</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/endpoint.js" target="_blank" rel="noopener">js/endpoint.js</a></th><td>Tree, decoder and stacking</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/sigma.js" target="_blank" rel="noopener">js/sigma.js</a></th><td>The Sigma engine</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/tree/main/detections/sigma" target="_blank" rel="noopener">detections/sigma</a></th><td>The six rules</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/sigma-variations.js" target="_blank" rel="noopener">js/sigma-variations.js</a></th><td>The eight changed attacks</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/endpoint-lab.js" target="_blank" rel="noopener">js/endpoint-lab.js</a></th><td>The page</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/make_endpoint_log.py" target="_blank" rel="noopener">analysis/make_endpoint_log.py</a></th><td>Builds the log</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/verify_sigma.py" target="_blank" rel="noopener">analysis/verify_sigma.py</a></th><td>Checks and converts the rules</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/tests/endpoint.test.js" target="_blank" rel="noopener">tests/endpoint.test.js</a></th><td>Automated tests</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/data/endpoint-log.json" target="_blank" rel="noopener">data/endpoint-log.json</a></th><td>The log</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/habits.js" target="_blank" rel="noopener">js/habits.js</a></th><td>The surprise score in the browser</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/real_attacks/rarity.py" target="_blank" rel="noopener">analysis/real_attacks/rarity.py</a></th><td>The test on recorded attacks</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/data/program-habits.json" target="_blank" rel="noopener">data/program-habits.json</a></th><td>1,051 pairs from seven normal computers</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/data/process-rarity.json" target="_blank" rel="noopener">data/process-rarity.json</a></th><td>The results</td></tr></tbody></table></div>
           <h3 class="brief-heading">Run it</h3>
           <pre class="code-block" tabindex="0"><code>git clone https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject
 cd PersonalPortfolioProject
@@ -173,6 +181,7 @@ python analysis/verify_sigma.py</code></pre>
             <li><a class="inline-link" href="https://github.com/SigmaHQ/sigma-specification" target="_blank" rel="noopener">Sigma Rules Specification, version 2</a>. The rule format.</li>
             <li><a class="inline-link" href="https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon" target="_blank" rel="noopener">Microsoft, Sysmon</a>. What each event number means.</li>
             <li><a class="inline-link" href="https://attack.mitre.org/" target="_blank" rel="noopener">MITRE ATT&amp;CK</a>. Technique names and numbers.</li>
+            <li><a class="inline-link" href="https://github.com/NextronSystems/evtx-baseline" target="_blank" rel="noopener">Nextron Systems, evtx-baseline</a>. Logs from the seven normal computers.</li>
           </ul>
         </div>
       </section>

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- head:start -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/notes/detection-lab.html">
   <meta property="og:type" content="article">
@@ -98,6 +98,19 @@ if (step.kind === "leftanti") return { columns, rows: rows.filter((r) =&gt; !ind
   return { found, hits, extra: found.length - hits, missed: rule.expect.length - hits, pass: hits === rule.expect.length &amp;&amp; found.length === hits };
 }</code></pre>
           <p class="code-from">From <a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/detections.js" target="_blank" rel="noopener">js/detections.js</a></p>
+          <h3 class="brief-heading">Checked against Microsoft’s parser</h3>
+          <p>Microsoft publishes the parser that Sentinel’s editor uses. This loads it and asks for errors, first with my table and column types filled in. A made-up column has to be rejected, or the check stops.</p>
+          <pre class="code-block" tabindex="0"><code>const lab = Language.GlobalState.Default.WithDatabase(new Language.Symbols.DatabaseSymbol.ctor("lab", schemas));
+const strict = (q) =&gt; errors(Language.KustoCode.ParseAndAnalyze(q, lab));
+if (!strict("SigninLogs | where NoSuchColumn == 1").length) throw new Error("The check itself is broken: it let a wrong column through");</code></pre>
+          <p class="code-from">From <a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/check_kql.js" target="_blank" rel="noopener">analysis/check_kql.js</a></p>
+          <h3 class="brief-heading">The same question in two languages</h3>
+          <p>Each random query is built one step at a time in KQL and SQL together. Small differences between the two languages had to be written down first, such as whole number division and what happens when an empty value is compared.</p>
+          <pre class="code-block" tabindex="0"><code>if op == "/":  # Kusto cuts the decimals off when both sides are whole numbers. Dividing by zero gives nothing.
+    return f"({k1} / {k2})", f"trunc(({s1})::DOUBLE / nullif({s2}, 0))::BIGINT", True
+if op == "%":  # Kusto's remainder is never negative
+    return f"({k1} % {k2})", f"((({s1}) % nullif({s2}, 0) + abs({s2})) % abs(nullif({s2}, 0)))", True</code></pre>
+          <p class="code-from">From <a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/kql_vs_duckdb.py" target="_blank" rel="noopener">analysis/kql_vs_duckdb.py</a></p>
         </div>
       </section>
 
@@ -111,6 +124,7 @@ if (step.kind === "leftanti") return { columns, rows: rows.filter((r) =&gt; !ind
             <li>All eight rules are tested on every change to the repository, so an edit that breaks one shows up right away.</li>
             <li>One test runs the download rule without its context check, to prove that r.simms would have been a false alarm.</li>
             <li>Table and column names were checked against Microsoft’s SigninLogs reference.</li>
+            <li>5,000 random queries give the same rows as DuckDB 2.0.1. 3,843 of 3,896 valid public Sentinel rules can be read.</li>
           </ul>
         </div>
       </section>
@@ -120,7 +134,7 @@ if (step.kind === "leftanti") return { columns, rows: rows.filter((r) =&gt; !ind
         <div class="case-section-content">
           <h2 id="choices-title">Choices and trade-offs</h2>
           <ul class="brief-list">
-            <li>A subset: where, extend, project, project-away, summarize, distinct, order, top, take, count, join and let. Asking for anything else gives an error that names it.</li>
+            <li>Most of the language is here: joins, unions, lets, functions, time series, JSON and window functions. Plugins and machine learning functions are not. Asking for one gives an error that names it.</li>
             <li>Default join is innerunique, as in Kusto. That surprises people who know SQL, so the rules name their join type.</li>
             <li>Everything stays in memory, which is fine for about 1,200 rows and wrong for a real log platform.</li>
             <li>make_set() and dcount() are exact here. Kusto estimates dcount() on large tables.</li>
@@ -132,11 +146,12 @@ if (step.kind === "leftanti") return { columns, rows: rows.filter((r) =&gt; !ind
         <div class="case-section-label"><span>5</span><p>Files</p></div>
         <div class="case-section-content">
           <h2 id="files-title">Read it or run it</h2>
-<div class="table-scroll" tabindex="0" role="region" aria-label="Files, scrollable table"><table class="data-table text-table"><thead><tr><th scope="col">File</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/kql.js" target="_blank" rel="noopener">js/kql.js</a></th><td>Tokenizer, parser and evaluator</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/detections.js" target="_blank" rel="noopener">js/detections.js</a></th><td>The eight rules and their expected results</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/variations.js" target="_blank" rel="noopener">js/variations.js</a></th><td>The 15 changed attacks</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/soc-data.js" target="_blank" rel="noopener">js/soc-data.js</a></th><td>The four log tables</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/make_soc_tables.py" target="_blank" rel="noopener">analysis/make_soc_tables.py</a></th><td>Builds the tables from the sign-in log and the capture</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/tests/kql.test.js" target="_blank" rel="noopener">tests/kql.test.js</a></th><td>Automated tests</td></tr></tbody></table></div>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Files, scrollable table"><table class="data-table text-table"><thead><tr><th scope="col">File</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/kql.js" target="_blank" rel="noopener">js/kql.js</a></th><td>Tokenizer, parser and evaluator</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/detections.js" target="_blank" rel="noopener">js/detections.js</a></th><td>The eight rules and their expected results</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/variations.js" target="_blank" rel="noopener">js/variations.js</a></th><td>The 15 changed attacks</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/soc-data.js" target="_blank" rel="noopener">js/soc-data.js</a></th><td>The four log tables</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/make_soc_tables.py" target="_blank" rel="noopener">analysis/make_soc_tables.py</a></th><td>Builds the tables from the sign-in log and the capture</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/tests/kql.test.js" target="_blank" rel="noopener">tests/kql.test.js</a></th><td>Automated tests</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/check_kql.js" target="_blank" rel="noopener">analysis/check_kql.js</a></th><td>The comparison with Microsoft’s parser</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/kql_vs_duckdb.py" target="_blank" rel="noopener">analysis/kql_vs_duckdb.py</a></th><td>Random queries in KQL and SQL</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/data/kql-rules.json" target="_blank" rel="noopener">data/kql-rules.json</a></th><td>Coverage of the public rules</td></tr></tbody></table></div>
           <h3 class="brief-heading">Run it</h3>
           <pre class="code-block" tabindex="0"><code>git clone https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject
 cd PersonalPortfolioProject
-node --test tests/kql.test.js</code></pre>
+node --test tests/kql.test.js
+python analysis/kql_vs_duckdb.py</code></pre>
         </div>
       </section>
 
@@ -147,6 +162,8 @@ node --test tests/kql.test.js</code></pre>
           <ul class="brief-list">
             <li><a class="inline-link" href="https://learn.microsoft.com/en-us/kusto/query/" target="_blank" rel="noopener">Microsoft, Kusto Query Language overview</a>. The language the engine follows.</li>
             <li><a class="inline-link" href="https://attack.mitre.org/" target="_blank" rel="noopener">MITRE ATT&amp;CK</a>. Technique names and numbers.</li>
+            <li><a class="inline-link" href="https://github.com/Azure/Azure-Sentinel" target="_blank" rel="noopener">Microsoft Sentinel repository</a>. The public rules used for the first exam.</li>
+            <li><a class="inline-link" href="https://duckdb.org/docs/" target="_blank" rel="noopener">DuckDB documentation</a>. The database used for the third.</li>
           </ul>
         </div>
       </section>

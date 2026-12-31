@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- head:start -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/jail-records-sql.html">
   <meta property="og:type" content="article">
@@ -142,14 +142,39 @@
         </div>
       </section>
 
+      <section class="case-section" id="names" aria-labelledby="names-title">
+        <div class="case-section-label"><span>5</span><p>Matching</p></div>
+        <div class="case-section-content">
+          <h2 id="names-title">Is this the same person?</h2>
+          <p class="case-lead">Matching records by exact name found fewer than one in four people with two Spanish surnames. A better method found nine in ten.</p>
+          <p>Real systems disagree about names. A man is booked as José Luis García Hernández and the phone vendor has him as Jose Garcia. I made two lists of 4,500 invented bookings with that kind of mess: swapped names, missing accents, one surname dropped, typed dates and twins at one address. The right answers are known, so each method can be scored on 3,000 true matches.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Matching methods, scrollable table"><table class="data-table study-table"><thead><tr><th scope="col">How the lists are matched</th><th scope="col">Matches found</th><th scope="col"><span class="visually-hidden">Bar</span></th><th scope="col">Spanish names</th><th scope="col">Other names</th><th scope="col">Wrong matches</th></tr></thead><tbody><tr><th scope="row">Exact name and birth date</th><td>49.5%</td><td><svg class="cell-bar" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="10"/><rect class="fill" width="49.5" height="10"/></svg></td><td>22.9%</td><td>69.9%</td><td>0</td></tr><tr><th scope="row">Soundex and birth date</th><td>68.9%</td><td><svg class="cell-bar" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="10"/><rect class="fill" width="68.9" height="10"/></svg></td><td>52.2%</td><td>81.7%</td><td>0</td></tr><tr><th scope="row">Probability model, usual name rule</th><td>89.2%</td><td><svg class="cell-bar" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="10"/><rect class="fill" width="89.2" height="10"/></svg></td><td>82.8%</td><td>94.1%</td><td>114</td></tr><tr><th scope="row">Probability model, two surname rule</th><td>92.1%</td><td><svg class="cell-bar" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="10"/><rect class="fill top" width="92.1" height="10"/></svg></td><td>90.1%</td><td>93.6%</td><td>118</td></tr></tbody></table></div>
+          <p>An exact match finds 70% of people with other names and 23% of people with two Spanish surnames. Nobody chose that, but it means one group’s records quietly fall apart. A probability model called Fellegi-Sunter weighs every field, so a shared birth date and address can outvote a misspelled name. Adding a rule that knows a person can have two surnames, in any order, cut the gap from 11 points to 3.5.</p>
+          <p>The price is 118 wrong matches, mostly twins and fathers and sons at one address. So the model never joins records by itself when it is unsure. It sends 470 pairs to a person to look at.</p>
+        </div>
+      </section>
+
+      <section class="case-section" id="refuse" aria-labelledby="refuse-title">
+        <div class="case-section-label"><span>6</span><p>Prevention</p></div>
+        <div class="case-section-content">
+          <h2 id="refuse-title">A file that refuses bad entries</h2>
+          <p class="case-lead">An audit once a year is late. Here the database itself turns away an entry that breaks 28 CFR Part 23, and says which paragraph.</p>
+          <p>The audit above finds bad entries after they are in the file. I rebuilt the file in PostgreSQL so they can’t get in. Each paragraph of the rule became a constraint with the paragraph in its name, so a refused entry says which rule it broke. Of the 12 practice entries, 6 are accepted and 6 are refused. The audit passed five. The extra one was only flagged there because somebody shared it without a reason, and here that share is what gets refused.</p>
+          <p>Access works the same way. An analyst sees only the entries assigned to them, has to give a reason to open one, and can’t switch that off. Every look, share and deletion goes in a log where each line carries a seal made from the line before it. Change an old line and every seal after it breaks.</p>
+          <p>Then I tried to break it, 15 ways.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Attempts to get around the rules, scrollable table"><table class="data-table text-table"><thead><tr><th scope="col">What was tried</th><th scope="col">What the database said</th></tr></thead><tbody><tr><th scope="row">Analyst lists the whole file by hand</th><td>One entry, the only one assigned to them</td></tr><tr><th scope="row">Analyst reads the facts column directly</th><td>Permission denied for table entry</td></tr><tr><th scope="row">Analyst opens an assigned entry with no reason</th><td>Say why you need this entry</td></tr><tr><th scope="row">Analyst opens an entry that belongs to someone else</th><td>Nothing. The entry is not there for them</td></tr><tr><th scope="row">Analyst opens an entry after the assignment ended</th><td>Nothing. The entry is not there for them</td></tr><tr><th scope="row">Analyst adds an entry under another name</th><td>New row violates row-level security policy for table entry</td></tr><tr><th scope="row">Analyst shares an entry without a supervisor</th><td>Permission denied for table share</td></tr><tr><th scope="row">Supervisor blanks out the facts later</th><td>New row for relation entry violates check constraint 23.20(a) needs facts</td></tr><tr><th scope="row">Supervisor turns an entry into a belief</th><td>23.20(b) beliefs need a direct link to a crime</td></tr><tr><th scope="row">Supervisor deletes an entry quietly</th><td>Permission denied for table entry</td></tr><tr><th scope="row">Auditor reads the intelligence itself</th><td>Permission denied for table entry</td></tr><tr><th scope="row">Supervisor edits the audit log</th><td>Permission denied for table audit</td></tr><tr><th scope="row">Administrator edits the audit log</th><td>The audit log can only be added to</td></tr><tr><th scope="row">Administrator switches the guard off and rewrites one line</th><td>The check fails at line 3: the line was edited</td></tr><tr><th scope="row">Administrator removes a line</th><td>The check fails at line 6: a line is missing</td></tr></tbody></table></div>
+          <p>All 15 held. One gap remains that no database can close alone: an administrator who rewrites the whole log and recomputes every seal would pass the check. Keeping the latest seal somewhere the administrator can’t reach, even on paper, is what catches that.</p>
+        </div>
+      </section>
+
       <section class="case-section" id="limits" aria-labelledby="limits-title">
-        <div class="case-section-label"><span>5</span><p>Limits</p></div>
+        <div class="case-section-label"><span>7</span><p>Limits</p></div>
         <div class="case-section-content">
           <h2 id="limits-title">What the queries cannot decide</h2>
           <ul class="brief-list">
             <li>A query can see that the facts field is empty. It cannot judge whether the facts in a filled one add up to reasonable suspicion. A trained person has to.</li>
             <li>A missing record is not proof of a wrong act. Someone may have had a need to know and forgotten to write it down.</li>
-            <li>The database is small and nearly clean. One check found four times when a single phone shows two calls at once. Real systems disagree far more, about names, booking numbers and clocks, and matching them is most of the work.</li>
+            <li>The database is small and nearly clean. One check found four times when a single phone shows two calls at once. Real systems disagree far more, about names, booking numbers and clocks, and matching them is most of the work. That is what the matching test above is about. That is what the matching test above is about. That is what the matching test above is about.</li>
           </ul>
           <div class="case-actions"><a class="button button-primary" href="data/jail.sqlite" download>Download the database <span aria-hidden="true">↓</span></a></div>
         </div>

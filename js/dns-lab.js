@@ -1,5 +1,6 @@
 // DNS Packet Lab: the page around js/pcap.js. Files are read in the browser and never uploaded.
-const limits = { label: 40, unique: 40, txt: true };
+const limits = { way: "shape", label: 40, unique: 40, txt: true, carried: 2000, skip: true };
+const TRUSTED = "avshield.example"; // the antivirus service, which looks things up in the same way
 let packets = [];
 let groups = [];
 let chosen = null;
@@ -7,6 +8,9 @@ let chosenPacket = null;
 
 const clockOf = (time) => new Date(time * 1000).toISOString().slice(11, 19);
 function reasons(g) {
+  if (limits.way === "volume") {
+    return [[g.carried >= limits.carried, `${g.carried.toLocaleString("en-US")} characters sent`], [!limits.skip || g.domain !== TRUSTED, g.domain === TRUSTED ? "the known antivirus service" : "not a known service"]];
+  }
   return [
     [g.unique >= limits.unique, `${g.unique} different names`],
     [g.labelLength >= limits.label, `${g.labelLength.toFixed(0)} character labels`],
@@ -18,7 +22,7 @@ const flagged = (g) => reasons(g).every(([hit]) => hit);
 function verdict(g) {
   if (flagged(g)) return ["Tunnel pattern", true];
   if (g.failShare > 0.5) return ["Mostly failed lookups", false];
-  if (g.unique >= limits.unique) return ["Unique names, but not a tunnel", false];
+  if (g.unique >= limits.unique) return ["Many names, but under the limits", false];
   if (g.count >= 20 && g.jitter < 0.05) return ["Regular check-in", false];
   return ["Ordinary", false];
 }
@@ -36,7 +40,7 @@ function drawGroups() {
     th.append(button, make("small", g.client));
     const [text, hot] = verdict(g);
     const last = make("td"); last.append(make("span", text, hot ? "flag" : "quiet"));
-    tr.append(th, make("td", g.count), make("td", g.unique), make("td", g.labelLength.toFixed(1)), make("td", g.entropy.toFixed(2)),
+    tr.append(th, make("td", g.count), make("td", g.unique), make("td", g.labelLength.toFixed(1)), make("td", g.carried.toLocaleString("en-US")), make("td", g.entropy.toFixed(2)),
       make("td", `${Math.round(g.txtShare * 100)}%`), make("td", `${Math.round(g.failShare * 100)}%`), make("td", g.count > 1 ? `${g.gap.toFixed(1)} s` : "–"), last);
     return tr;
   }));
@@ -156,19 +160,30 @@ function open(buffer, name) {
   } catch (error) { status.textContent = error.message; }
 }
 async function loadLab() {
-  byId("load-status").textContent = "Loading the lab capture…";
+  const name = byId("capture-pick").value;
+  byId("load-status").textContent = "Loading the capture…";
   try {
-    const response = await fetch("data/dns-lab.pcap");
+    const response = await fetch(`data/${name}.pcap`);
     if (!response.ok) throw new Error();
-    open(await response.arrayBuffer(), "dns-lab.pcap");
-  } catch (error) { byId("load-status").textContent = "The lab capture could not be loaded. Download it below and open it with “Open a capture”."; }
+    open(await response.arrayBuffer(), `${name}.pcap`);
+  } catch (error) { byId("load-status").textContent = "The capture could not be loaded. Download it below and open it with “Open a capture”."; }
 }
 
 byId("file").addEventListener("change", async (e) => { const f = e.target.files[0]; if (f) open(await f.arrayBuffer(), f.name); });
-byId("lab-file").addEventListener("click", loadLab);
+byId("capture-pick").addEventListener("change", loadLab);
+function pickWay(way) {
+  limits.way = way;
+  document.querySelectorAll("[data-way]").forEach((el) => { el.hidden = el.dataset.way !== way; });
+  document.querySelectorAll("[data-pick-way]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.pickWay === way)));
+  if (groups.length) redraw();
+}
+document.querySelectorAll("[data-pick-way]").forEach((b) => b.addEventListener("click", () => pickWay(b.dataset.pickWay)));
+byId("carried-limit").addEventListener("input", (e) => { limits.carried = Number(e.target.value); byId("carried-value").textContent = limits.carried.toLocaleString("en-US"); redraw(); });
+byId("skip-known").addEventListener("change", (e) => { limits.skip = e.target.checked; redraw(); });
 byId("label-limit").addEventListener("input", (e) => { limits.label = Number(e.target.value); byId("label-value").textContent = limits.label; redraw(); });
 byId("unique-limit").addEventListener("input", (e) => { limits.unique = Number(e.target.value); byId("unique-value").textContent = limits.unique; redraw(); });
 byId("txt-limit").addEventListener("change", (e) => { limits.txt = e.target.checked; redraw(); });
 byId("show-all").addEventListener("change", drawGroups);
 onWidthChange(() => groups.length && redraw());
+pickWay("shape");
 loadLab();

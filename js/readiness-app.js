@@ -1,6 +1,6 @@
 "use strict";
 // Draws the posting checker. The rules live in readiness.js.
-const { ROLES, check, whatIf } = Readiness;
+const { ROLES, check, whatIf, routes } = Readiness;
 const PEOPLE = {
   reserve: { school: "bachelor", field: "unsure", full: 0, part: 3, certificate: "planned" },
   veteran: { school: "none", field: "yes", full: 6, part: 0, certificate: "no" },
@@ -39,6 +39,11 @@ function draw() {
   const changes = whatIf(role, p).sort((a, b) => b.saved - a.saved);
   byId("changes").replaceChildren(...changes.map((c) => {
     const tr = make("tr"); tr.append(Object.assign(make("th", c.label), { scope: "row" }), make("td", c.saved ? `Saves ${years(c.saved)}` : "Changes nothing"), make("td", c.then ? `${years(c.then)} short` : "Meets it"));
+    return tr;
+  }));
+  byId("routes").replaceChildren(...routes(role, p).map((w) => {
+    const tr = make("tr"); const label = w.add.length ? w.add.join(" and ") : "nothing but work";
+    tr.append(Object.assign(make("th", label.charAt(0).toUpperCase() + label.slice(1)), { scope: "row" }), make("td", w.work ? `${years(w.work)} more` : "None"));
     return tr;
   }));
   byId("compare").replaceChildren(...Object.values(ROLES).map((other) => {

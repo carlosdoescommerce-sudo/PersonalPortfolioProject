@@ -16,12 +16,19 @@ const BLANK = { question: "", hypotheses: ["", ""], evidence: [{ text: "", trust
 const KEY = "portfolio-hypotheses";
 const MARKS = [["C", "Fits"], ["N", "Neutral"], ["I", "Conflicts"]];
 const TRUST = [[3, "High"], [2, "Medium"], [1, "Low"]];
+const SOURCES = [["", "Own source"], ["A", "Source A"], ["B", "Source B"], ["C", "Source C"]];
 const copyOf = (value) => JSON.parse(JSON.stringify(value));
+
+// The same check for work saved in this browser and for a file somebody opens.
+function isBoard(b) {
+  return Boolean(b) && Array.isArray(b.hypotheses) && b.hypotheses.length >= 2 && b.hypotheses.length <= 6 && Array.isArray(b.evidence) && b.evidence.length > 0
+    && b.evidence.every((x) => x && typeof x.text === "string" && [1, 2, 3].includes(x.trust) && Array.isArray(x.marks) && x.marks.length === b.hypotheses.length && x.marks.every((m) => ["C", "N", "I"].includes(m)) && ["", "A", "B", "C", undefined].includes(x.source));
+}
 
 function load() {
   try {
     const saved = JSON.parse(localStorage.getItem(KEY));
-    if (saved && Array.isArray(saved.hypotheses) && Array.isArray(saved.evidence)) return saved;
+    if (isBoard(saved)) return saved;
   } catch (error) { /* start from the example */ }
   return copyOf(EXAMPLE);
 }
@@ -85,18 +92,9 @@ function drawRobust() {
   }));
 }
 
-// Second method: Bayes' rule. Each mark becomes the chance of seeing that evidence if the
-// explanation were true. Better sources move the chance further from an even 50%.
-const PULL = { 3: 0.4, 2: 0.25, 1: 0.1 };
-const LEAN = { C: 1, N: 0, I: -1 };
-const chanceOf = (mark, trust) => 0.5 + LEAN[mark] * PULL[trust];
-function probabilities(evidence = board.evidence) {
-  const logs = board.hypotheses.map((_, h) => evidence.reduce((sum, e) => sum + Math.log(chanceOf(e.marks[h], e.trust)), 0));
-  const top = Math.max(...logs);
-  const raw = logs.map((v) => Math.exp(v - top));
-  const total = raw.reduce((a, b) => a + b, 0);
-  return raw.map((v) => v / total);
-}
+// Second method: Bayes' rule. The math is in ach-math.js.
+const probabilities = (evidence = board.evidence) => AchMath.posterior(evidence, board.hypotheses.length);
+const lonePull = (e) => { const p = AchMath.posterior([{ ...e, source: "" }], board.hypotheses.length); return Math.max(...p) / Math.min(...p); };
 // The likelihood words in Intelligence Community Directive 203.
 function inWords(p) {
   return [[0.05, "almost no chance"], [0.2, "very unlikely"], [0.45, "unlikely"], [0.55, "roughly even chance"], [0.8, "likely"], [0.95, "very likely"]].find(([limit]) => p < limit)?.[1] || "almost certain";
@@ -109,16 +107,29 @@ function drawBayes() {
     tr.append(th, make("td", p < 0.01 ? "under 1%" : `${Math.round(p * 100)}%`), make("td", inWords(p)));
     return tr;
   }));
-  const strength = board.evidence.map((e, i) => {
-    const chances = e.marks.map((m) => chanceOf(m, e.trust));
-    return [Math.max(...chances) / Math.min(...chances), i];
-  }).sort((a, b) => b[0] - a[0]);
+  const strength = board.evidence.map((e, i) => [lonePull(e), i]).sort((a, b) => b[0] - a[0]);
   byId("weight-rows").replaceChildren(...strength.map(([ratio, i]) => {
     const tr = make("tr");
     const th = make("th", board.evidence[i].text || `Evidence ${i + 1}`); th.scope = "row";
-    tr.append(th, make("td", ratio === 1 ? "None" : `${ratio.toFixed(1)} to 1`));
+    tr.append(th, make("td", ratio < 1.005 ? "None" : `${ratio.toFixed(1)} to 1`));
     return tr;
   }));
+}
+
+// Collection planning: which item would settle the most if somebody checked it?
+function drawChecks() {
+  const list = AchMath.checkFirst(board.evidence, board.hypotheses.length);
+  const now = AchMath.entropy(probabilities());
+  const name = (i) => board.evidence[i].text || `Evidence ${i + 1}`;
+  byId("check-rows").replaceChildren(...list.map((c) => {
+    const tr = make("tr");
+    const th = make("th", c.items.map(name).join("; ")); th.scope = "row";
+    const win = c.ifBad.indexOf(Math.max(...c.ifBad));
+    tr.append(th, make("td", now > 1e-9 ? `${Math.round((c.gain / now) * 100)}%` : "0%"), make("td", c.flips < 0.005 ? "No" : `${Math.round(c.flips * 100)}%`), make("td", `${nameOf(win)}, ${Math.round(c.ifBad[win] * 100)}%`));
+    return tr;
+  }));
+  const top = list[0];
+  byId("check-lead").textContent = top.gain > 0.001 ? `Check this first: “${top.items.map(name).join("; ")}”.` : "Checking these items would not settle anything. Look for new evidence instead.";
 }
 
 function choose(options, value, label, onChange) {
@@ -170,7 +181,8 @@ function drawBoard() {
     th.append(field(e.text, `Evidence ${i + 1}`, `Evidence ${i + 1}`, (v) => { e.text = v; }));
     if (board.evidence.length > 1) th.append(remover(`Remove evidence ${i + 1}`, () => { board.evidence.splice(i, 1); }));
     const trust = make("td");
-    trust.append(choose(TRUST, e.trust, `Trust in evidence ${i + 1}`, (v) => { e.trust = Number(v); save(); drawResult(); }));
+    trust.append(choose(TRUST, e.trust, `Trust in evidence ${i + 1}`, (v) => { e.trust = Number(v); save(); drawResult(); }),
+      choose(SOURCES, e.source || "", `Source of evidence ${i + 1}`, (v) => { e.source = v; save(); drawResult(); }));
     tr.append(th, trust);
     e.marks.forEach((mark, h) => {
       const td = make("td", null, `mark-${mark}`);
@@ -206,6 +218,7 @@ function drawResult() {
     : "Every item helps separate at least two explanations.";
   drawRobust();
   drawBayes();
+  drawChecks();
 }
 
 function drawAll() { drawBoard(); drawResult(); }
@@ -222,8 +235,7 @@ byId("import").addEventListener("change", async (e) => {
   const status = byId("copy-status");
   try {
     const next = JSON.parse(await e.target.files[0].text());
-    const good = Array.isArray(next.hypotheses) && next.hypotheses.length >= 2 && next.hypotheses.length <= 6 && Array.isArray(next.evidence) && next.evidence.length
-      && next.evidence.every((x) => typeof x.text === "string" && [1, 2, 3].includes(x.trust) && Array.isArray(x.marks) && x.marks.length === next.hypotheses.length && x.marks.every((m) => "CNI".includes(m)));
+    const good = isBoard(next);
     if (!good) throw new Error();
     board = { question: String(next.question || ""), hypotheses: next.hypotheses.map(String), evidence: next.evidence };
     save(); drawAll(); status.textContent = "Opened.";

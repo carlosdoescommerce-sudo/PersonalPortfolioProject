@@ -1,0 +1,47 @@
+{
+ "rules": 803,
+ "before": 202,
+ "after": 146,
+ "writesBefore": 29,
+ "writesAfter": 1,
+ "mutation": [
+  {
+   "file": "js/pcap.js",
+   "before": [
+    308,
+    526
+   ],
+   "after": [
+    426,
+    531
+   ]
+  },
+  {
+   "file": "js/readiness.js",
+   "before": [
+    107,
+    256
+   ],
+   "after": [
+    289,
+    370
+   ]
+  },
+  {
+   "file": "workbench/safe-html.js",
+   "before": [
+    72,
+    112
+   ],
+   "after": [
+    93,
+    112
+   ]
+  }
+ ],
+ "tools": {
+  "semgrep": "1.190.0",
+  "semgrepRules": "58d30412abfcfc47500ad2c6ffd5915741b18916",
+  "stryker": "10.3.0"
+ }
+}

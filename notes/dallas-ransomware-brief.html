@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- head:start -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href="https://carlosdoescommerce-sudo.github.io/PersonalPortfolioProject/notes/dallas-ransomware-brief.html">
   <meta property="og:type" content="article">
@@ -65,7 +65,7 @@
         <div class="case-section-content">
           <h2 id="path-title">From input to answer</h2>
           <ol class="pipeline">
-            <li><strong>Collect</strong><span>Thirteen public sources, from the city’s own report to local news.</span></li>
+            <li><strong>Collect</strong><span>Fourteen public sources, from the city’s own report to local news and an archive of leak sites.</span></li>
             <li><strong>Sort claims</strong><span>Each event is marked confirmed, reported or claimed.</span></li>
             <li><strong>Compare</strong><span>Where sources disagree, the brief says which figure it uses and why.</span></li>
             <li><strong>Judge</strong><span>Likelihood goes in the judgment. Confidence is stated separately, with the reason.</span></li>
@@ -89,6 +89,15 @@
           <pre class="code-block" tabindex="0"><code>def fixed(kind, name):
     return dict(id=f"{kind}--{uuid.uuid5(SPACE, kind + name)}", created=MADE, modified=MADE)</code></pre>
           <p class="code-from">From <a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/make_stix.py" target="_blank" rel="noopener">analysis/make_stix.py</a></p>
+          <h3 class="brief-heading">Counting groups that haven’t ended yet</h3>
+          <p>Silence only counts as an ending if the group’s site went offline as well. Everyone else is treated as still going when last seen, which is what the Kaplan-Meier method is for.</p>
+          <pre class="code-block" tabindex="0"><code>quiet = (END - last).days &gt; QUIET
+ended = quiet and (g not in online or (online[g] - last).days &lt;= QUIET)
+...
+km = KaplanMeierFitter().fit(life, over)
+curve = km.survival_function_["KM_estimate"]
+band = km.confidence_interval_</code></pre>
+          <p class="code-from">From <a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/leak_sites.py" target="_blank" rel="noopener">analysis/leak_sites.py</a></p>
         </div>
       </section>
 
@@ -100,6 +109,8 @@
             <li>The bundle is read back with the official stix2 library, which rejects anything that breaks the STIX 2.1 rules.</li>
             <li>Dates, counts and dollar figures come from the city’s report where it gives them.</li>
             <li>A claim about ambulances sent to the wrong place was left out of the judgments, because only one source had it.</li>
+            <li>A first version counted every silence as an ending. Four groups that vanished from the archive were still being counted by Check Point’s researchers that same quarter, so the rule was changed.</li>
+            <li>The archive shows Royal listing the city’s website on May 19, 2023, the same day as the news reports, and Play listing Dallas County that October. Neither was used to write the timeline.</li>
           </ul>
         </div>
       </section>
@@ -112,6 +123,8 @@
             <li>Primary sources carry more weight than news, but the city was reporting on itself, and the source table says so.</li>
             <li>Dallas and the federal advisory are kept apart. Mixing them would make it look as if everything the group ever did happened in Dallas.</li>
             <li>Confidence values in the bundle are 95, 85 and 60. They are judgments, not measurements.</li>
+            <li>No victim names from the archive are stored here. They are people and organizations who were robbed.</li>
+            <li>The archive stopped in June 2025, so nothing here says how things stand now.</li>
           </ul>
         </div>
       </section>
@@ -120,12 +133,13 @@
         <div class="case-section-label"><span>5</span><p>Files</p></div>
         <div class="case-section-content">
           <h2 id="files-title">Read it or run it</h2>
-<div class="table-scroll" tabindex="0" role="region" aria-label="Files, scrollable table"><table class="data-table text-table"><thead><tr><th scope="col">File</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/make_stix.py" target="_blank" rel="noopener">analysis/make_stix.py</a></th><td>Builds and validates the bundle</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/data/dallas-royal-stix.json" target="_blank" rel="noopener">data/dallas-royal-stix.json</a></th><td>The bundle</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/brief.js" target="_blank" rel="noopener">js/brief.js</a></th><td>The timeline filter and print button</td></tr></tbody></table></div>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Files, scrollable table"><table class="data-table text-table"><thead><tr><th scope="col">File</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/make_stix.py" target="_blank" rel="noopener">analysis/make_stix.py</a></th><td>Builds and validates the bundle</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/data/dallas-royal-stix.json" target="_blank" rel="noopener">data/dallas-royal-stix.json</a></th><td>The bundle</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/js/brief.js" target="_blank" rel="noopener">js/brief.js</a></th><td>The timeline filter and print button</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/analysis/leak_sites.py" target="_blank" rel="noopener">analysis/leak_sites.py</a></th><td>How long groups last and what happens when one stops</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/data/leak-site-days.csv" target="_blank" rel="noopener">data/leak-site-days.csv</a></th><td>Posts per group and day</td></tr><tr><th scope="row"><a class="inline-link" href="https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject/blob/main/data/leak-sites.json" target="_blank" rel="noopener">data/leak-sites.json</a></th><td>The results</td></tr></tbody></table></div>
           <h3 class="brief-heading">Run it</h3>
           <pre class="code-block" tabindex="0"><code>git clone https://github.com/carlosdoescommerce-sudo/PersonalPortfolioProject
 cd PersonalPortfolioProject
 pip install stix2
-python analysis/make_stix.py</code></pre>
+python analysis/make_stix.py
+python analysis/leak_sites.py</code></pre>
         </div>
       </section>
 
@@ -137,6 +151,7 @@ python analysis/make_stix.py</code></pre>
             <li><a class="inline-link" href="https://www.dni.gov/files/documents/ICD/ICD-203.pdf" target="_blank" rel="noopener">Intelligence Community Directive 203, Analytic Standards</a>. Likelihood and confidence wording.</li>
             <li><a class="inline-link" href="https://docs.oasis-open.org/cti/stix/v2.1/stix-v2.1.html" target="_blank" rel="noopener">STIX Version 2.1, OASIS Standard</a>. The format of the download.</li>
             <li><a class="inline-link" href="https://attack.mitre.org/" target="_blank" rel="noopener">MITRE ATT&amp;CK</a>. Technique names and numbers.</li>
+            <li><a class="inline-link" href="https://doi.org/10.1080/01621459.1958.10501452" target="_blank" rel="noopener">Kaplan and Meier, Nonparametric Estimation from Incomplete Observations, Journal of the American Statistical Association 53(282), 1958</a>. Counting groups that had not ended yet.</li>
           </ul>
         </div>
       </section>
