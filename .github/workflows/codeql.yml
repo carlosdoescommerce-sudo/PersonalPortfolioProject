@@ -27,5 +27,10 @@ jobs:
           languages: ${{ matrix.language }}
           queries: security-extended
       - uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        id: analyze
         with:
           category: "/language:${{ matrix.language }}"
+      - name: List what it found
+        env:
+          FOLDER: ${{ steps.analyze.outputs.sarif-output }}
+        run: python3 analysis/list_findings.py "$FOLDER"
