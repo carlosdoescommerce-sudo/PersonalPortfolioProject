@@ -27,9 +27,9 @@ test("every page has a policy that only runs this site's scripts", () => {
 test("no page has inline scripts, event attributes or files from another site", () => {
   for (const page of pages) {
     const html = read(page);
-    assert.doesNotMatch(html, /<script(?![^>]*\ssrc=)/, `${page} has an inline script`);
+    assert.doesNotMatch(html, /<script(?![^>]*\ssrc=)/i, `${page} has an inline script`);
     assert.doesNotMatch(html, /<[a-z][^>]*\son[a-z]+=/i, `${page} has an event attribute`);
-    for (const [, tag] of html.matchAll(/<((?:script|img|iframe|link rel="(?:stylesheet|preconnect|icon)")[^>]*)>/g)) assert.doesNotMatch(tag, /(src|href)="(https?:)?\/\//, `${page}: ${tag}`);
+    for (const [, tag] of html.matchAll(/<((?:script|img|iframe|link rel="(?:stylesheet|preconnect|icon)")[^>]*)>/gi)) assert.doesNotMatch(tag, /(src|href)="(https?:)?\/\//, `${page}: ${tag}`);
   }
 });
 

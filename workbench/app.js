@@ -370,7 +370,9 @@ const readForm = () => ({ ...(work.draft?.at === undefined ? {} : { at: work.dra
 const syncForm = () => { if ($("#kind")) $("#likely").hidden = $("#kind").value === "fact"; };
 
 function drawAnalysis() {
-  SafeHtml.set($("#analysisTool"), { links: chartPanel, timeline: timelinePanel, origins: originsPanel, theories: theoriesPanel, findings: findingsPanel }[tool]());
+  const panel = { links: chartPanel, timeline: timelinePanel, origins: originsPanel, theories: theoriesPanel, findings: findingsPanel }[tool];
+  if (typeof panel !== "function") return;
+  SafeHtml.set($("#analysisTool"), panel());
   for (const a of document.querySelectorAll("[data-view]")) {
     a.href = url("analysis", { view: a.dataset.view });
     a.classList.toggle("on", a.dataset.view === tool);

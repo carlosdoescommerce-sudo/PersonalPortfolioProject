@@ -68,7 +68,7 @@ test("base32 and rebuilding", () => {
   assert.deepEqual(Pcap.base32Bytes("nbswy3dp"), [...Buffer.from("hello")]);
   assert.equal(Pcap.base32Bytes("a1"), null);
   const out = Pcap.rebuild(["0002mzxw6.x.example", "0000nbsq.x.example", "www.x.example"]);
-  assert.deepEqual([out.chunks, out.missing, out.text], [2, 1, "hefoo".replace("hefoo", "he" + "foo")]);
+  assert.deepEqual([out.chunks, out.missing, out.text], [2, 1, "hefoo"]);
 });
 
 const load = (f) => { const b = fs.readFileSync(path.join(__dirname, "../data", `${f}.pcap`)); return Pcap.profile(Pcap.readPcap(b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength)).packets); };

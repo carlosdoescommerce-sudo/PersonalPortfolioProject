@@ -14,7 +14,8 @@ const SafeHtml = (() => {
     style: /^(?:(?:left|width|top|height):-?[\d.]+%;?)+$/,
     type: /^(?:button|checkbox|radio|submit|text)$/
   };
-  const plain = (v) => v.replace(/&amp;/g, "&").replace(/&#39;/g, "'").replace(/&quot;/g, "\"");
+  // One pass, the way a browser reads it. Decoding twice would check different text from the text that runs.
+  const plain = (v) => v.replace(/&(?:amp|quot|#39);/g, (code) => ({ "&amp;": "&", "&quot;": "\"", "&#39;": "'" })[code]);
 
   function check(html) {
     const stop = (why) => { throw new TypeError(`The page text was refused: ${why}`); };
